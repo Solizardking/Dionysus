@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: Apache-2.0
+// Fictional labels only. Neither service runs.
+fn profile_name(moss: bool) -> str {
+    if moss { "Moss" } else { "Pip" }
+}
+
+fn capability(lines: bool) -> str {
+    if lines { "count-lines" } else { "count-words" }
+}
+
+// Compare both fields with the snapshot, even when only one has changed.
+fn matches(name: str, claim: str, saved_name: str, saved_claim: str) -> bool {
+    name == saved_name && claim == saved_claim
+}

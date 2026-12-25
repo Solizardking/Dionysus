@@ -1,0 +1,668 @@
+{
+  "schema": "crust/program-proof/v1",
+  "program": "revelation",
+  "network": "both",
+  "source_sha256": "fc4d0c7e83b78b6c09cf7ac89ce4ae6b536b0dcbf786e6b67ec564cf5a3b2ad3",
+  "elf_sha256": "b607eb8cb37c291e6a8a9d264dcc4a5a2e0786a8b7705f8ab0ad20262109f5d1",
+  "elf_bytes": 30512,
+  "toolchain": {
+    "crust": "0.1.0",
+    "compiler_sha256": "f9ef37227143f10508c03384b0e5c53a73ae6c1fc527ba34dd3841debbf8c57e",
+    "z3": "5.5.0"
+  },
+  "bytes": {
+    "status": "proved",
+    "paths": 1078,
+    "queries": 39561,
+    "lemmas": {
+      "normalized division": {
+        "paths": 98,
+        "queries": 4710
+      },
+      "128/64 division": {
+        "paths": 35,
+        "queries": 1392
+      },
+      "128-bit product": {
+        "paths": 2,
+        "queries": 100
+      }
+    }
+  },
+  "rules": [
+    {
+      "instruction": "register",
+      "rule": "ensure agent.authority == authority && agent.asset == asset",
+      "line": 81,
+      "status": "proved"
+    },
+    {
+      "instruction": "register",
+      "rule": "ensure agent.allowance == 0 && agent.jobs_paid == 0 && agent.earned == 0 && agent.launched == 0",
+      "line": 83,
+      "status": "proved"
+    },
+    {
+      "instruction": "register",
+      "rule": "always active <= 1 && launched <= 1 (agent: Agent)",
+      "line": 26,
+      "status": "proved"
+    },
+    {
+      "instruction": "publish",
+      "rule": "ensure agent.version == old(agent.version) + 1",
+      "line": 91,
+      "status": "proved"
+    },
+    {
+      "instruction": "publish",
+      "rule": "ensure agent.operator == old(agent.operator) && agent.allowance == old(agent.allowance)",
+      "line": 92,
+      "status": "proved"
+    },
+    {
+      "instruction": "publish",
+      "rule": "always asset == old(asset) && authority == old(authority) (agent: Agent)",
+      "line": 25,
+      "status": "proved"
+    },
+    {
+      "instruction": "publish",
+      "rule": "always active <= 1 && launched <= 1 (agent: Agent)",
+      "line": 26,
+      "status": "proved"
+    },
+    {
+      "instruction": "publish",
+      "rule": "always launched >= old(launched) && version >= old(version) (agent: Agent)",
+      "line": 27,
+      "status": "proved"
+    },
+    {
+      "instruction": "publish",
+      "rule": "always jobs_paid >= old(jobs_paid) && earned >= old(earned) (agent: Agent)",
+      "line": 28,
+      "status": "proved"
+    },
+    {
+      "instruction": "publish",
+      "rule": "always old(launched) == 0 || (mint == old(mint) && curve == old(curve)) (agent: Agent)",
+      "line": 30,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_operator",
+      "rule": "ensure agent.operator == operator && agent.allowance == allowance",
+      "line": 101,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_operator",
+      "rule": "always asset == old(asset) && authority == old(authority) (agent: Agent)",
+      "line": 25,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_operator",
+      "rule": "always active <= 1 && launched <= 1 (agent: Agent)",
+      "line": 26,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_operator",
+      "rule": "always launched >= old(launched) && version >= old(version) (agent: Agent)",
+      "line": 27,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_operator",
+      "rule": "always jobs_paid >= old(jobs_paid) && earned >= old(earned) (agent: Agent)",
+      "line": 28,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_operator",
+      "rule": "always old(launched) == 0 || (mint == old(mint) && curve == old(curve)) (agent: Agent)",
+      "line": 30,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_active",
+      "rule": "ensure agent.active == active",
+      "line": 109,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_active",
+      "rule": "always asset == old(asset) && authority == old(authority) (agent: Agent)",
+      "line": 25,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_active",
+      "rule": "always active <= 1 && launched <= 1 (agent: Agent)",
+      "line": 26,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_active",
+      "rule": "always launched >= old(launched) && version >= old(version) (agent: Agent)",
+      "line": 27,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_active",
+      "rule": "always jobs_paid >= old(jobs_paid) && earned >= old(earned) (agent: Agent)",
+      "line": 28,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_active",
+      "rule": "always old(launched) == 0 || (mint == old(mint) && curve == old(curve)) (agent: Agent)",
+      "line": 30,
+      "status": "proved"
+    },
+    {
+      "instruction": "spend",
+      "rule": "ensure agent.allowance + amount == old(agent.allowance)",
+      "line": 120,
+      "status": "proved"
+    },
+    {
+      "instruction": "spend",
+      "rule": "ensure agent.lamports + amount == old(agent.lamports)",
+      "line": 121,
+      "status": "proved"
+    },
+    {
+      "instruction": "spend",
+      "rule": "always asset == old(asset) && authority == old(authority) (agent: Agent)",
+      "line": 25,
+      "status": "proved"
+    },
+    {
+      "instruction": "spend",
+      "rule": "always active <= 1 && launched <= 1 (agent: Agent)",
+      "line": 26,
+      "status": "proved"
+    },
+    {
+      "instruction": "spend",
+      "rule": "always launched >= old(launched) && version >= old(version) (agent: Agent)",
+      "line": 27,
+      "status": "proved"
+    },
+    {
+      "instruction": "spend",
+      "rule": "always jobs_paid >= old(jobs_paid) && earned >= old(earned) (agent: Agent)",
+      "line": 28,
+      "status": "proved"
+    },
+    {
+      "instruction": "spend",
+      "rule": "always old(launched) == 0 || (mint == old(mint) && curve == old(curve)) (agent: Agent)",
+      "line": 30,
+      "status": "proved"
+    },
+    {
+      "instruction": "withdraw",
+      "rule": "ensure authority.lamports == old(authority.lamports) + amount",
+      "line": 128,
+      "status": "proved"
+    },
+    {
+      "instruction": "withdraw",
+      "rule": "always asset == old(asset) && authority == old(authority) (agent: Agent)",
+      "line": 25,
+      "status": "proved"
+    },
+    {
+      "instruction": "withdraw",
+      "rule": "always active <= 1 && launched <= 1 (agent: Agent)",
+      "line": 26,
+      "status": "proved"
+    },
+    {
+      "instruction": "withdraw",
+      "rule": "always launched >= old(launched) && version >= old(version) (agent: Agent)",
+      "line": 27,
+      "status": "proved"
+    },
+    {
+      "instruction": "withdraw",
+      "rule": "always jobs_paid >= old(jobs_paid) && earned >= old(earned) (agent: Agent)",
+      "line": 28,
+      "status": "proved"
+    },
+    {
+      "instruction": "withdraw",
+      "rule": "always old(launched) == 0 || (mint == old(mint) && curve == old(curve)) (agent: Agent)",
+      "line": 30,
+      "status": "proved"
+    },
+    {
+      "instruction": "post_job",
+      "rule": "ensure client.lamports + price == old(client.lamports)",
+      "line": 143,
+      "status": "proved"
+    },
+    {
+      "instruction": "post_job",
+      "rule": "always lamports >= job_rent() + price (job: Job)",
+      "line": 44,
+      "status": "proved"
+    },
+    {
+      "instruction": "deliver",
+      "rule": "ensure job.result == result && job.lamports == old(job.lamports)",
+      "line": 153,
+      "status": "proved"
+    },
+    {
+      "instruction": "deliver",
+      "rule": "always agent == old(agent) && client == old(client) && task == old(task) && price == old(price) (job: Job)",
+      "line": 42,
+      "status": "proved"
+    },
+    {
+      "instruction": "deliver",
+      "rule": "always stage <= 1 && stage >= old(stage) (job: Job)",
+      "line": 43,
+      "status": "proved"
+    },
+    {
+      "instruction": "deliver",
+      "rule": "always lamports >= job_rent() + price (job: Job)",
+      "line": 44,
+      "status": "proved"
+    },
+    {
+      "instruction": "accept",
+      "rule": "ensure agent.lamports == old(agent.lamports) + old(job.price)",
+      "line": 166,
+      "status": "proved"
+    },
+    {
+      "instruction": "accept",
+      "rule": "ensure agent.earned == old(agent.earned) + old(job.price)",
+      "line": 167,
+      "status": "proved"
+    },
+    {
+      "instruction": "accept",
+      "rule": "ensure client.lamports + old(job.price) == old(client.lamports) + old(job.lamports)",
+      "line": 168,
+      "status": "proved"
+    },
+    {
+      "instruction": "accept",
+      "rule": "always agent == old(agent) && client == old(client) && task == old(task) && price == old(price) (job: Job)",
+      "line": 42,
+      "status": "proved"
+    },
+    {
+      "instruction": "accept",
+      "rule": "always stage <= 1 && stage >= old(stage) (job: Job)",
+      "line": 43,
+      "status": "proved"
+    },
+    {
+      "instruction": "accept",
+      "rule": "always lamports >= job_rent() + price (job: Job)",
+      "line": 44,
+      "status": "proved"
+    },
+    {
+      "instruction": "accept",
+      "rule": "always asset == old(asset) && authority == old(authority) (agent: Agent)",
+      "line": 25,
+      "status": "proved"
+    },
+    {
+      "instruction": "accept",
+      "rule": "always active <= 1 && launched <= 1 (agent: Agent)",
+      "line": 26,
+      "status": "proved"
+    },
+    {
+      "instruction": "accept",
+      "rule": "always launched >= old(launched) && version >= old(version) (agent: Agent)",
+      "line": 27,
+      "status": "proved"
+    },
+    {
+      "instruction": "accept",
+      "rule": "always jobs_paid >= old(jobs_paid) && earned >= old(earned) (agent: Agent)",
+      "line": 28,
+      "status": "proved"
+    },
+    {
+      "instruction": "accept",
+      "rule": "always old(launched) == 0 || (mint == old(mint) && curve == old(curve)) (agent: Agent)",
+      "line": 30,
+      "status": "proved"
+    },
+    {
+      "instruction": "cancel",
+      "rule": "ensure client.lamports == old(client.lamports) + old(job.lamports)",
+      "line": 175,
+      "status": "proved"
+    },
+    {
+      "instruction": "cancel",
+      "rule": "always agent == old(agent) && client == old(client) && task == old(task) && price == old(price) (job: Job)",
+      "line": 42,
+      "status": "proved"
+    },
+    {
+      "instruction": "cancel",
+      "rule": "always stage <= 1 && stage >= old(stage) (job: Job)",
+      "line": 43,
+      "status": "proved"
+    },
+    {
+      "instruction": "cancel",
+      "rule": "always lamports >= job_rent() + price (job: Job)",
+      "line": 44,
+      "status": "proved"
+    },
+    {
+      "instruction": "refund",
+      "rule": "ensure client.lamports == old(client.lamports) + old(job.lamports)",
+      "line": 184,
+      "status": "proved"
+    },
+    {
+      "instruction": "refund",
+      "rule": "always agent == old(agent) && client == old(client) && task == old(task) && price == old(price) (job: Job)",
+      "line": 42,
+      "status": "proved"
+    },
+    {
+      "instruction": "refund",
+      "rule": "always stage <= 1 && stage >= old(stage) (job: Job)",
+      "line": 43,
+      "status": "proved"
+    },
+    {
+      "instruction": "refund",
+      "rule": "always lamports >= job_rent() + price (job: Job)",
+      "line": 44,
+      "status": "proved"
+    },
+    {
+      "instruction": "launch",
+      "rule": "ensure old(agent.launched) == 0",
+      "line": 207,
+      "status": "proved"
+    },
+    {
+      "instruction": "launch",
+      "rule": "ensure vault.amount >= coin.supply",
+      "line": 208,
+      "status": "proved"
+    },
+    {
+      "instruction": "launch",
+      "rule": "always left <= supply() (curve: Curve)",
+      "line": 58,
+      "status": "proved"
+    },
+    {
+      "instruction": "launch",
+      "rule": "always lamports >= curve_rent() + sol + agent_fees + protocol_fees (curve: Curve)",
+      "line": 59,
+      "status": "proved"
+    },
+    {
+      "instruction": "launch",
+      "rule": "always (base_sol() + sol) * (base_tokens() + left) >= base_sol() * (base_tokens() + supply()) (curve: Curve)",
+      "line": 61,
+      "status": "proved"
+    },
+    {
+      "instruction": "launch",
+      "rule": "always asset == old(asset) && authority == old(authority) (agent: Agent)",
+      "line": 25,
+      "status": "proved"
+    },
+    {
+      "instruction": "launch",
+      "rule": "always active <= 1 && launched <= 1 (agent: Agent)",
+      "line": 26,
+      "status": "proved"
+    },
+    {
+      "instruction": "launch",
+      "rule": "always launched >= old(launched) && version >= old(version) (agent: Agent)",
+      "line": 27,
+      "status": "proved"
+    },
+    {
+      "instruction": "launch",
+      "rule": "always jobs_paid >= old(jobs_paid) && earned >= old(earned) (agent: Agent)",
+      "line": 28,
+      "status": "proved"
+    },
+    {
+      "instruction": "launch",
+      "rule": "always old(launched) == 0 || (mint == old(mint) && curve == old(curve)) (agent: Agent)",
+      "line": 30,
+      "status": "proved"
+    },
+    {
+      "instruction": "buy",
+      "rule": "ensure buyer.lamports == old(buyer.lamports) - amount",
+      "line": 225,
+      "status": "proved"
+    },
+    {
+      "instruction": "buy",
+      "rule": "ensure to.amount >= old(to.amount) + minimum",
+      "line": 226,
+      "status": "proved"
+    },
+    {
+      "instruction": "buy",
+      "rule": "ensure old(vault.amount) - vault.amount == old(curve.left) - curve.left",
+      "line": 227,
+      "status": "proved"
+    },
+    {
+      "instruction": "buy",
+      "rule": "always agent == old(agent) && protocol == old(protocol) && mint == old(mint) && vault == old(vault) (curve: Curve)",
+      "line": 57,
+      "status": "proved"
+    },
+    {
+      "instruction": "buy",
+      "rule": "always left <= supply() (curve: Curve)",
+      "line": 58,
+      "status": "proved"
+    },
+    {
+      "instruction": "buy",
+      "rule": "always lamports >= curve_rent() + sol + agent_fees + protocol_fees (curve: Curve)",
+      "line": 59,
+      "status": "proved"
+    },
+    {
+      "instruction": "buy",
+      "rule": "always (base_sol() + sol) * (base_tokens() + left) >= base_sol() * (base_tokens() + supply()) (curve: Curve)",
+      "line": 61,
+      "status": "proved"
+    },
+    {
+      "instruction": "sell",
+      "rule": "ensure seller.lamports >= old(seller.lamports) + minimum",
+      "line": 244,
+      "status": "proved"
+    },
+    {
+      "instruction": "sell",
+      "rule": "ensure from.amount == old(from.amount) - amount",
+      "line": 245,
+      "status": "proved"
+    },
+    {
+      "instruction": "sell",
+      "rule": "ensure vault.amount - old(vault.amount) == curve.left - old(curve.left)",
+      "line": 246,
+      "status": "proved"
+    },
+    {
+      "instruction": "sell",
+      "rule": "always agent == old(agent) && protocol == old(protocol) && mint == old(mint) && vault == old(vault) (curve: Curve)",
+      "line": 57,
+      "status": "proved"
+    },
+    {
+      "instruction": "sell",
+      "rule": "always left <= supply() (curve: Curve)",
+      "line": 58,
+      "status": "proved"
+    },
+    {
+      "instruction": "sell",
+      "rule": "always lamports >= curve_rent() + sol + agent_fees + protocol_fees (curve: Curve)",
+      "line": 59,
+      "status": "proved"
+    },
+    {
+      "instruction": "sell",
+      "rule": "always (base_sol() + sol) * (base_tokens() + left) >= base_sol() * (base_tokens() + supply()) (curve: Curve)",
+      "line": 61,
+      "status": "proved"
+    },
+    {
+      "instruction": "claim_agent_fees",
+      "rule": "ensure agent.lamports == old(agent.lamports) + old(curve.agent_fees)",
+      "line": 257,
+      "status": "proved"
+    },
+    {
+      "instruction": "claim_agent_fees",
+      "rule": "ensure agent.earned == old(agent.earned) && agent.jobs_paid == old(agent.jobs_paid)",
+      "line": 258,
+      "status": "proved"
+    },
+    {
+      "instruction": "claim_agent_fees",
+      "rule": "ensure curve.sol == old(curve.sol) && curve.protocol_fees == old(curve.protocol_fees)",
+      "line": 259,
+      "status": "proved"
+    },
+    {
+      "instruction": "claim_agent_fees",
+      "rule": "always agent == old(agent) && protocol == old(protocol) && mint == old(mint) && vault == old(vault) (curve: Curve)",
+      "line": 57,
+      "status": "proved"
+    },
+    {
+      "instruction": "claim_agent_fees",
+      "rule": "always left <= supply() (curve: Curve)",
+      "line": 58,
+      "status": "proved"
+    },
+    {
+      "instruction": "claim_agent_fees",
+      "rule": "always lamports >= curve_rent() + sol + agent_fees + protocol_fees (curve: Curve)",
+      "line": 59,
+      "status": "proved"
+    },
+    {
+      "instruction": "claim_agent_fees",
+      "rule": "always (base_sol() + sol) * (base_tokens() + left) >= base_sol() * (base_tokens() + supply()) (curve: Curve)",
+      "line": 61,
+      "status": "proved"
+    },
+    {
+      "instruction": "claim_agent_fees",
+      "rule": "always asset == old(asset) && authority == old(authority) (agent: Agent)",
+      "line": 25,
+      "status": "proved"
+    },
+    {
+      "instruction": "claim_agent_fees",
+      "rule": "always active <= 1 && launched <= 1 (agent: Agent)",
+      "line": 26,
+      "status": "proved"
+    },
+    {
+      "instruction": "claim_agent_fees",
+      "rule": "always launched >= old(launched) && version >= old(version) (agent: Agent)",
+      "line": 27,
+      "status": "proved"
+    },
+    {
+      "instruction": "claim_agent_fees",
+      "rule": "always jobs_paid >= old(jobs_paid) && earned >= old(earned) (agent: Agent)",
+      "line": 28,
+      "status": "proved"
+    },
+    {
+      "instruction": "claim_agent_fees",
+      "rule": "always old(launched) == 0 || (mint == old(mint) && curve == old(curve)) (agent: Agent)",
+      "line": 30,
+      "status": "proved"
+    },
+    {
+      "instruction": "claim_protocol_fees",
+      "rule": "ensure protocol.lamports == old(protocol.lamports) + old(curve.protocol_fees)",
+      "line": 268,
+      "status": "proved"
+    },
+    {
+      "instruction": "claim_protocol_fees",
+      "rule": "ensure curve.sol == old(curve.sol) && curve.agent_fees == old(curve.agent_fees)",
+      "line": 269,
+      "status": "proved"
+    },
+    {
+      "instruction": "claim_protocol_fees",
+      "rule": "always agent == old(agent) && protocol == old(protocol) && mint == old(mint) && vault == old(vault) (curve: Curve)",
+      "line": 57,
+      "status": "proved"
+    },
+    {
+      "instruction": "claim_protocol_fees",
+      "rule": "always left <= supply() (curve: Curve)",
+      "line": 58,
+      "status": "proved"
+    },
+    {
+      "instruction": "claim_protocol_fees",
+      "rule": "always lamports >= curve_rent() + sol + agent_fees + protocol_fees (curve: Curve)",
+      "line": 59,
+      "status": "proved"
+    },
+    {
+      "instruction": "claim_protocol_fees",
+      "rule": "always (base_sol() + sol) * (base_tokens() + left) >= base_sol() * (base_tokens() + supply()) (curve: Curve)",
+      "line": 61,
+      "status": "proved"
+    },
+    {
+      "instruction": "anyone sends SOL to it",
+      "rule": "always lamports >= job_rent() + price (Job)",
+      "line": 44,
+      "status": "proved"
+    },
+    {
+      "instruction": "anyone sends SOL to it",
+      "rule": "always lamports >= curve_rent() + sol + agent_fees + protocol_fees (Curve)",
+      "line": 59,
+      "status": "proved"
+    }
+  ],
+  "limits": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+  ],
+  "status": "proved",
+  "seconds": 49.3
+}

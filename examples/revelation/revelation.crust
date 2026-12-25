@@ -1,0 +1,270 @@
+// Revelation: an agent registry, an agent treasury, paid jobs and one bonding curve per agent.
+//
+// Identity comes from Metaplex. An agent's `authority` is meant to be its MPL Core asset signer, an
+// address that signs only through Core's own `execute`. Control then follows the NFT when it is sold.
+// This program cannot derive that address, so readers must compare it: see resolve.py.
+//
+// Experimental and unaudited. Not affiliated with Metaplex. Do not fund it.
+program revelation;
+
+account Agent {
+    asset: key,          // the MPL Core asset this record claims to describe
+    authority: key,      // who controls it: that asset's signer, or the claim is worthless
+    operator: key,       // the hot key the agent runs with
+    profile: key,        // SHA-256 of the public registration document
+    evidence: key,       // SHA-256 of a proof or test receipt. A label: nothing here checks it
+    mint: key,
+    curve: key,
+    active: u64,
+    version: u64,
+    allowance: u64,      // lamports the operator may still spend
+    launched: u64,
+    jobs_paid: u64,
+    earned: u64,
+
+    always asset == old(asset) && authority == old(authority);
+    always active <= 1 && launched <= 1;
+    always launched >= old(launched) && version >= old(version);
+    always jobs_paid >= old(jobs_paid) && earned >= old(earned);
+    // One token per agent, for good.
+    always old(launched) == 0 || (mint == old(mint) && curve == old(curve));
+}
+
+// A client's SOL, held until the client accepts the work or gets it back.
+account Job {
+    agent: key,
+    client: key,
+    task: key,           // SHA-256 of what was asked for
+    result: key,         // SHA-256 of what was delivered
+    price: u64,
+    stage: u64,          // 0 open, 1 delivered
+
+    always agent == old(agent) && client == old(client) && task == old(task) && price == old(price);
+    always stage <= 1 && stage >= old(stage);
+    always lamports >= job_rent() + price;
+}
+
+account Curve {
+    agent: key,
+    protocol: key,
+    mint: key,
+    vault: key,
+    sol: u64,            // lamports that back the tokens people hold
+    left: u64,           // tokens still for sale
+    agent_fees: u64,
+    protocol_fees: u64,
+
+    always agent == old(agent) && protocol == old(protocol) && mint == old(mint) && vault == old(vault);
+    always left <= supply();
+    always lamports >= curve_rent() + sol + agent_fees + protocol_fees;
+    // Enough SOL to buy back every token that was ever sold, at the curve's own price.
+    always (base_sol() + sol) * (base_tokens() + left) >= base_sol() * (base_tokens() + supply());
+}
+
+// One billion tokens with 6 decimals, and an opening price set by 30 virtual SOL.
+fn supply() -> u64 { 1000000000000000 }
+fn base_sol() -> u64 { 30000000000 }
+fn base_tokens() -> u64 { 73000000000000 }
+// What Crust keeps back in accounts of these sizes: 6,960 lamports for each byte plus 128.
+fn job_rent() -> u64 { 1948800 }
+fn curve_rent() -> u64 { 2060160 }
+// Half a percent to the agent and half to the protocol, each rounded down.
+fn half_fee(amount: u64) -> u64 { amount / 200 }
+
+// --- registry ---
+
+instruction register(agent: new Agent, authority: signer, asset: key, profile: key) {
+    agent.asset = asset;
+    agent.authority = authority;
+    agent.profile = profile;
+    agent.active = 1;
+    ensure agent.authority == authority && agent.asset == asset;
+    // A new agent has no operator budget and no track record.
+    ensure agent.allowance == 0 && agent.jobs_paid == 0 && agent.earned == 0 && agent.launched == 0;
+}
+
+instruction publish(agent: mut Agent, authority: signer, profile: key, evidence: key) {
+    require authority == agent.authority;
+    agent.profile = profile;
+    agent.evidence = evidence;
+    agent.version = agent.version + 1;
+    ensure agent.version == old(agent.version) + 1;
+    ensure agent.operator == old(agent.operator) && agent.allowance == old(agent.allowance);
+}
+
+// Replaces the operator and its budget together, so an old budget never passes to a new key.
+// A buyer of the NFT should call this first.
+instruction set_operator(agent: mut Agent, authority: signer, operator: key, allowance: u64) {
+    require authority == agent.authority;
+    agent.operator = operator;
+    agent.allowance = allowance;
+    ensure agent.operator == operator && agent.allowance == allowance;
+}
+
+// Pausing stops new jobs, deliveries, spending and a launch. It never blocks refunds or trades.
+instruction set_active(agent: mut Agent, authority: signer, active: u64) {
+    require authority == agent.authority;
+    require active <= 1;
+    agent.active = active;
+    ensure agent.active == active;
+}
+
+// --- treasury: the SOL held by the Agent account itself ---
+
+instruction spend(agent: mut Agent, operator: signer, to: mut wallet, amount: u64) {
+    require operator == agent.operator;
+    require agent.active == 1;
+    require amount > 0 && amount <= agent.allowance;
+    agent.allowance = agent.allowance - amount;
+    send amount from agent to to;
+    ensure agent.allowance + amount == old(agent.allowance);
+    ensure agent.lamports + amount == old(agent.lamports);
+}
+
+instruction withdraw(agent: mut Agent, authority: mut signer, amount: u64) {
+    require authority == agent.authority;
+    require amount > 0;
+    send amount from agent to authority;
+    ensure authority.lamports == old(authority.lamports) + amount;
+}
+
+// --- jobs ---
+
+instruction post_job(job: new Job, agent: Agent, client: mut signer, task: key, price: u64) {
+    require agent.active == 1;
+    require price > 0;
+    // Without this, a job opened short of its rent could not pay its full price.
+    require job.lamports >= job_rent();
+    job.agent = agent.address;
+    job.client = client;
+    job.task = task;
+    job.price = price;
+    send price from client to job;
+    ensure client.lamports + price == old(client.lamports);
+}
+
+instruction deliver(job: mut Job, agent: Agent, operator: signer, result: key) {
+    require job.agent == agent.address;
+    require operator == agent.operator;
+    require agent.active == 1;
+    require job.stage == 0;
+    job.result = result;
+    job.stage = 1;
+    ensure job.result == result && job.lamports == old(job.lamports);
+}
+
+// The only way an agent's record of paid work can grow.
+instruction accept(job: mut Job, agent: mut Agent, client: mut signer) {
+    require job.agent == agent.address;
+    require job.client == client;
+    require job.stage == 1;
+    let price = job.price;
+    agent.jobs_paid = agent.jobs_paid + 1;
+    agent.earned = agent.earned + price;
+    send price from job to agent;
+    close job to client;
+    ensure agent.lamports == old(agent.lamports) + old(job.price);
+    ensure agent.earned == old(agent.earned) + old(job.price);
+    ensure client.lamports + old(job.price) == old(client.lamports) + old(job.lamports);
+}
+
+instruction cancel(job: mut Job, client: mut signer) {
+    require job.client == client;
+    require job.stage == 0;
+    close job to client;
+    ensure client.lamports == old(client.lamports) + old(job.lamports);
+}
+
+// The agent's side can always give the money back, delivered or not. It can only go to the client.
+instruction refund(job: mut Job, agent: Agent, authority: signer, client: mut wallet) {
+    require job.agent == agent.address;
+    require authority == agent.authority;
+    require client == job.client;
+    close job to client;
+    ensure client.lamports == old(client.lamports) + old(job.lamports);
+}
+
+// --- agent token ---
+
+// The whole supply goes on the curve. The mint can never make more, and nobody can freeze it.
+instruction launch(curve: new Curve, agent: mut Agent, authority: signer, coin: fixed mint,
+                   from: mut tokens of authority, vault: mut tokens of curve, protocol: key) {
+    require authority == agent.authority;
+    require agent.active == 1;
+    require agent.launched == 0;
+    require coin.supply == supply() && coin.decimals == 6;
+    require vault.mint == coin.address;
+    require curve.lamports >= curve_rent();
+    curve.agent = agent.address;
+    curve.protocol = protocol;
+    curve.mint = coin.address;
+    curve.vault = vault.address;
+    curve.left = supply();
+    agent.launched = 1;
+    agent.mint = coin.address;
+    agent.curve = curve.address;
+    send supply() from from to vault;
+    ensure old(agent.launched) == 0;
+    ensure vault.amount >= coin.supply;
+}
+
+instruction buy(curve: mut Curve, buyer: mut signer, vault: mut tokens of curve,
+                to: mut tokens of buyer, amount: u64, minimum: u64) {
+    require vault.address == curve.vault;
+    let fee = half_fee(amount);
+    let net = amount - fee - fee;
+    let out = muldiv(net, base_tokens() + curve.left, base_sol() + curve.sol + net);
+    require out > 0 && out >= minimum;
+    require out <= curve.left;
+    curve.sol = curve.sol + net;
+    curve.left = curve.left - out;
+    curve.agent_fees = curve.agent_fees + fee;
+    curve.protocol_fees = curve.protocol_fees + fee;
+    send amount from buyer to curve;
+    send out from vault to to;
+    ensure buyer.lamports == old(buyer.lamports) - amount;
+    ensure to.amount >= old(to.amount) + minimum;
+    ensure old(vault.amount) - vault.amount == old(curve.left) - curve.left;
+}
+
+instruction sell(curve: mut Curve, seller: mut signer, vault: mut tokens of curve,
+                 from: mut tokens of seller, amount: u64, minimum: u64) {
+    require vault.address == curve.vault;
+    require amount > 0 && amount <= supply() - curve.left;
+    let gross = muldiv(amount, base_sol() + curve.sol, base_tokens() + curve.left + amount);
+    let fee = half_fee(gross);
+    let out = gross - fee - fee;
+    require out > 0 && out >= minimum;
+    curve.sol = curve.sol - gross;
+    curve.left = curve.left + amount;
+    curve.agent_fees = curve.agent_fees + fee;
+    curve.protocol_fees = curve.protocol_fees + fee;
+    send amount from from to vault;
+    send out from curve to seller;
+    ensure seller.lamports >= old(seller.lamports) + minimum;
+    ensure from.amount == old(from.amount) - amount;
+    ensure vault.amount - old(vault.amount) == curve.left - old(curve.left);
+}
+
+// Anyone can push fees out. The agent's half can only go into that agent's treasury. It is not
+// counted in `earned`, so trading volume can never look like paid work.
+instruction claim_agent_fees(curve: mut Curve, agent: mut Agent) {
+    require agent.address == curve.agent;
+    let due = curve.agent_fees;
+    require due > 0;
+    curve.agent_fees = 0;
+    send due from curve to agent;
+    ensure agent.lamports == old(agent.lamports) + old(curve.agent_fees);
+    ensure agent.earned == old(agent.earned) && agent.jobs_paid == old(agent.jobs_paid);
+    ensure curve.sol == old(curve.sol) && curve.protocol_fees == old(curve.protocol_fees);
+}
+
+instruction claim_protocol_fees(curve: mut Curve, protocol: mut wallet) {
+    require protocol == curve.protocol;
+    let due = curve.protocol_fees;
+    require due > 0;
+    curve.protocol_fees = 0;
+    send due from curve to protocol;
+    ensure protocol.lamports == old(protocol.lamports) + old(curve.protocol_fees);
+    ensure curve.sol == old(curve.sol) && curve.agent_fees == old(curve.agent_fees);
+}

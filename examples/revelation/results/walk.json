@@ -1,0 +1,538 @@
+{
+ "schema": "crust/revelation-walk/v1",
+ "program_sha256": "b607eb8cb37c291e6a8a9d264dcc4a5a2e0786a8b7705f8ab0ad20262109f5d1",
+ "source_sha256": "fc4d0c7e83b78b6c09cf7ac89ce4ae6b536b0dcbf786e6b67ec564cf5a3b2ad3",
+ "curve": {
+  "random_trades": 2000,
+  "accepted": 1910,
+  "refused": 90,
+  "differences": 0,
+  "median_compute_units": {
+   "buy": 7192,
+   "sell": 6037
+  }
+ },
+ "metaplex_programs": {
+  "core": {
+   "program": "CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d",
+   "sha256": "51d41542456639a01820c747e72b9d3b4ca258930a5bbb7e78db0cda133dc209"
+  },
+  "identity": {
+   "program": "1DREGFgysWYxLnRnKQnwrxnJQeSMk2HmGaC6whw2B2p",
+   "sha256": "5fd9efad22e3b4bb4af928a2d067030180314befb66e641b07f4f54527c2c578"
+  }
+ },
+ "curve_under_metaplex": {
+  "random_trades": 200,
+  "accepted": 191,
+  "refused": 9,
+  "differences": 0,
+  "median_compute_units": {
+   "buy": 4256,
+   "sell": 3039
+  }
+ },
+ "steps_passed": 46,
+ "attacks_refused": 37,
+ "steps": [
+  {
+   "group": "service",
+   "step": "register an agent",
+   "result": "ok",
+   "compute_units": 249
+  },
+  {
+   "group": "service",
+   "step": "a stranger edits the profile",
+   "result": "refused: authority == agent.authority",
+   "compute_units": 54
+  },
+  {
+   "group": "service",
+   "step": "publish a proof receipt",
+   "result": "ok",
+   "compute_units": 84
+  },
+  {
+   "group": "service",
+   "step": "a stranger names an operator",
+   "result": "refused: authority == agent.authority",
+   "compute_units": 63
+  },
+  {
+   "group": "service",
+   "step": "name an operator with a 0.5 SOL budget",
+   "result": "ok",
+   "compute_units": 82
+  },
+  {
+   "group": "service",
+   "step": "a client posts a 2 SOL job",
+   "result": "ok",
+   "compute_units": 1499
+  },
+  {
+   "group": "service",
+   "step": "accept before delivery",
+   "result": "refused: job.stage == 1",
+   "compute_units": 129
+  },
+  {
+   "group": "service",
+   "step": "a stranger cancels it",
+   "result": "refused: job.client == client",
+   "compute_units": 89
+  },
+  {
+   "group": "service",
+   "step": "a stranger delivers",
+   "result": "refused: operator == agent.operator",
+   "compute_units": 90
+  },
+  {
+   "group": "service",
+   "step": "the operator delivers",
+   "result": "ok",
+   "compute_units": 113
+  },
+  {
+   "group": "service",
+   "step": "the operator swaps the result",
+   "result": "refused: job.stage == 0",
+   "compute_units": 103
+  },
+  {
+   "group": "service",
+   "step": "the client cancels after delivery",
+   "result": "refused: job.stage == 0",
+   "compute_units": 100
+  },
+  {
+   "group": "service",
+   "step": "a stranger accepts",
+   "result": "refused: job.client == client",
+   "compute_units": 118
+  },
+  {
+   "group": "service",
+   "step": "a second record names the same asset (allowed, and resolves as unlinked)",
+   "result": "ok",
+   "compute_units": 249
+  },
+  {
+   "group": "service",
+   "step": "the payment is pointed at another agent",
+   "result": "refused: job.agent == agent.address",
+   "compute_units": 106
+  },
+  {
+   "group": "service",
+   "step": "the client accepts and the agent is paid",
+   "result": "ok",
+   "compute_units": 181
+  },
+  {
+   "group": "service",
+   "step": "the client accepts twice",
+   "result": "refused: account",
+   "compute_units": 50
+  },
+  {
+   "group": "service",
+   "step": "post job2",
+   "result": "ok",
+   "compute_units": 1499
+  },
+  {
+   "group": "service",
+   "step": "the client cancels an open job",
+   "result": "ok",
+   "compute_units": 127
+  },
+  {
+   "group": "service",
+   "step": "post job3",
+   "result": "ok",
+   "compute_units": 1499
+  },
+  {
+   "group": "service",
+   "step": "deliver job3",
+   "result": "ok",
+   "compute_units": 113
+  },
+  {
+   "group": "service",
+   "step": "the refund is pointed at a thief",
+   "result": "refused: client == job.client",
+   "compute_units": 162
+  },
+  {
+   "group": "service",
+   "step": "the agent refunds delivered work",
+   "result": "ok",
+   "compute_units": 198
+  },
+  {
+   "group": "service",
+   "step": "the operator spends 0.4 SOL",
+   "result": "ok",
+   "compute_units": 87
+  },
+  {
+   "group": "service",
+   "step": "the operator goes over budget",
+   "result": "refused: amount > 0 && amount <= agent.allowance",
+   "compute_units": 69
+  },
+  {
+   "group": "service",
+   "step": "a stranger spends",
+   "result": "refused: operator == agent.operator",
+   "compute_units": 53
+  },
+  {
+   "group": "service",
+   "step": "pause the agent",
+   "result": "ok",
+   "compute_units": 88
+  },
+  {
+   "group": "service",
+   "step": "the operator spends while paused",
+   "result": "refused: agent.active == 1",
+   "compute_units": 64
+  },
+  {
+   "group": "service",
+   "step": "a client posts to a paused agent",
+   "result": "refused: agent.active == 1",
+   "compute_units": 282
+  },
+  {
+   "group": "service",
+   "step": "a stranger withdraws",
+   "result": "refused: authority == agent.authority",
+   "compute_units": 102
+  },
+  {
+   "group": "service",
+   "step": "the owner withdraws",
+   "result": "ok",
+   "compute_units": 126
+  },
+  {
+   "group": "service",
+   "step": "unpause",
+   "result": "ok",
+   "compute_units": 88
+  },
+  {
+   "group": "service",
+   "step": "a job account one lamport short of its rent",
+   "result": "refused: job.lamports >= job_rent()",
+   "compute_units": 289
+  },
+  {
+   "group": "token",
+   "step": "launch a mint that can still grow",
+   "result": "refused: account",
+   "compute_units": 295
+  },
+  {
+   "group": "token",
+   "step": "launch a mint that can be frozen",
+   "result": "refused: account",
+   "compute_units": 298
+  },
+  {
+   "group": "token",
+   "step": "launch less than the full supply",
+   "result": "refused: coin.supply == supply()",
+   "compute_units": 6481
+  },
+  {
+   "group": "token",
+   "step": "launch the agent's token",
+   "result": "ok",
+   "compute_units": 6231
+  },
+  {
+   "group": "token",
+   "step": "launch a second token for the same agent",
+   "result": "refused: agent.launched == 0",
+   "compute_units": 3474
+  },
+  {
+   "group": "token",
+   "step": "buy 1 SOL",
+   "result": "ok",
+   "compute_units": 7258
+  },
+  {
+   "group": "token",
+   "step": "buy from a fake vault",
+   "result": "refused: vault.address == curve.vault",
+   "compute_units": 4758
+  },
+  {
+   "group": "token",
+   "step": "buy with a minimum above the quote",
+   "result": "refused: out > 0 && out >= minimum",
+   "compute_units": 4915
+  },
+  {
+   "group": "token",
+   "step": "sell more than was ever sold",
+   "result": "refused: amount > 0 && amount <= supply() - curve.left",
+   "compute_units": 4723
+  },
+  {
+   "group": "token",
+   "step": "sell everything back",
+   "result": "ok",
+   "compute_units": 6045
+  },
+  {
+   "group": "token",
+   "step": "exit: trader 2 sells everything",
+   "result": "ok",
+   "compute_units": 6055
+  },
+  {
+   "group": "token",
+   "step": "exit: trader 1 sells everything",
+   "result": "ok",
+   "compute_units": 6050
+  },
+  {
+   "group": "token",
+   "step": "exit: trader 3 sells everything",
+   "result": "ok",
+   "compute_units": 6039
+  },
+  {
+   "group": "token",
+   "step": "exit: trader 0 sells everything",
+   "result": "ok",
+   "compute_units": 6034
+  },
+  {
+   "group": "token",
+   "step": "fees are pointed at another agent",
+   "result": "refused: agent.address == curve.agent",
+   "compute_units": 110
+  },
+  {
+   "group": "token",
+   "step": "anyone pushes the agent's fees to its treasury",
+   "result": "ok",
+   "compute_units": 138
+  },
+  {
+   "group": "token",
+   "step": "the protocol's fees go to its wallet",
+   "result": "ok",
+   "compute_units": 133
+  },
+  {
+   "group": "metaplex",
+   "step": "Metaplex Core creates the agent NFT for Alice",
+   "result": "ok",
+   "compute_units": 7932
+  },
+  {
+   "group": "metaplex",
+   "step": "Metaplex registers its identity",
+   "result": "ok",
+   "compute_units": 47300
+  },
+  {
+   "group": "metaplex",
+   "step": "a thief registers through Alice's NFT",
+   "result": "refused: CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d failed: custom program error: 0x1a",
+   "compute_units": 8431
+  },
+  {
+   "group": "metaplex",
+   "step": "Alice registers in Revelation, signed by the NFT",
+   "result": "ok",
+   "compute_units": 11238
+  },
+  {
+   "group": "metaplex",
+   "step": "a thief makes a record that names the same NFT",
+   "result": "ok",
+   "compute_units": 249
+  },
+  {
+   "group": "metaplex",
+   "step": "Alice names an operator",
+   "result": "ok",
+   "compute_units": 11072
+  },
+  {
+   "group": "metaplex",
+   "step": "a client posts a job",
+   "result": "ok",
+   "compute_units": 1499
+  },
+  {
+   "group": "metaplex",
+   "step": "the operator delivers",
+   "result": "ok",
+   "compute_units": 113
+  },
+  {
+   "group": "metaplex",
+   "step": "the client accepts",
+   "result": "ok",
+   "compute_units": 181
+  },
+  {
+   "group": "metaplex token",
+   "step": "launch a mint that can still grow",
+   "result": "refused: account",
+   "compute_units": 12817
+  },
+  {
+   "group": "metaplex token",
+   "step": "launch a mint that can be frozen",
+   "result": "refused: account",
+   "compute_units": 12820
+  },
+  {
+   "group": "metaplex token",
+   "step": "launch less than the full supply",
+   "result": "refused: coin.supply == supply()",
+   "compute_units": 16003
+  },
+  {
+   "group": "metaplex token",
+   "step": "launch the agent's token",
+   "result": "ok",
+   "compute_units": 16322
+  },
+  {
+   "group": "metaplex token",
+   "step": "launch a second token for the same agent",
+   "result": "refused: agent.launched == 0",
+   "compute_units": 15996
+  },
+  {
+   "group": "metaplex token",
+   "step": "buy 1 SOL",
+   "result": "ok",
+   "compute_units": 4258
+  },
+  {
+   "group": "metaplex token",
+   "step": "buy from a fake vault",
+   "result": "refused: vault.address == curve.vault",
+   "compute_units": 1758
+  },
+  {
+   "group": "metaplex token",
+   "step": "buy with a minimum above the quote",
+   "result": "refused: out > 0 && out >= minimum",
+   "compute_units": 1915
+  },
+  {
+   "group": "metaplex token",
+   "step": "sell more than was ever sold",
+   "result": "refused: amount > 0 && amount <= supply() - curve.left",
+   "compute_units": 1723
+  },
+  {
+   "group": "metaplex token",
+   "step": "sell everything back",
+   "result": "ok",
+   "compute_units": 3045
+  },
+  {
+   "group": "metaplex token",
+   "step": "exit: trader 1 sells everything",
+   "result": "ok",
+   "compute_units": 3050
+  },
+  {
+   "group": "metaplex token",
+   "step": "exit: trader 0 sells everything",
+   "result": "ok",
+   "compute_units": 3039
+  },
+  {
+   "group": "metaplex token",
+   "step": "exit: trader 3 sells everything",
+   "result": "ok",
+   "compute_units": 3034
+  },
+  {
+   "group": "metaplex token",
+   "step": "exit: trader 2 sells everything",
+   "result": "ok",
+   "compute_units": 2975
+  },
+  {
+   "group": "metaplex token",
+   "step": "fees are pointed at another agent",
+   "result": "refused: agent.address == curve.agent",
+   "compute_units": 110
+  },
+  {
+   "group": "metaplex token",
+   "step": "anyone pushes the agent's fees to its treasury",
+   "result": "ok",
+   "compute_units": 138
+  },
+  {
+   "group": "metaplex token",
+   "step": "the protocol's fees go to its wallet",
+   "result": "ok",
+   "compute_units": 133
+  },
+  {
+   "group": "metaplex",
+   "step": "Alice sells the NFT to Bob",
+   "result": "ok",
+   "compute_units": 6630
+  },
+  {
+   "group": "metaplex",
+   "step": "Alice tries to raise the budget after the sale",
+   "result": "refused: CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d failed: custom program error: 0x1a",
+   "compute_units": 8298
+  },
+  {
+   "group": "metaplex",
+   "step": "KNOWN GAP: Alice's operator still spends until Bob replaces it",
+   "result": "ok",
+   "compute_units": 87
+  },
+  {
+   "group": "metaplex",
+   "step": "Bob clears the operator",
+   "result": "ok",
+   "compute_units": 11056
+  },
+  {
+   "group": "metaplex",
+   "step": "the old operator spends",
+   "result": "refused: operator == agent.operator",
+   "compute_units": 53
+  },
+  {
+   "group": "metaplex",
+   "step": "Alice withdraws the treasury",
+   "result": "refused: CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d failed: custom program error: 0x1a",
+   "compute_units": 8297
+  },
+  {
+   "group": "metaplex",
+   "step": "Bob withdraws to the NFT's own wallet",
+   "result": "ok",
+   "compute_units": 11093
+  }
+ ],
+ "evidence_level": "local LiteSVM execution, no network and no real funds"
+}

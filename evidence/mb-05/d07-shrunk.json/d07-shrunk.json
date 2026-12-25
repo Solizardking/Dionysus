@@ -1,0 +1,43 @@
+{
+  "config": {
+    "kind": "single",
+    "pool": 100000000000,
+    "wrong_mint": {},
+    "now0": 0
+  },
+  "placements": [
+    {
+      "user": "user",
+      "market": 1,
+      "nonce": 0,
+      "salt": 9,
+      "collateral": 0,
+      "entry_price": 100000000,
+      "expires_at": 1000010,
+      "direction": 0
+    }
+  ],
+  "ops": [
+    {
+      "op": "at",
+      "t": 1000011
+    },
+    {
+      "op": "oracle",
+      "market": 1,
+      "price": 101000000,
+      "publish_time": 1000010,
+      "conf": 1,
+      "exponent": 8,
+      "posted_slot": 1,
+      "full": true
+    },
+    {
+      "op": "settle",
+      "user": "user",
+      "market": 1,
+      "nonce": 0,
+      "salt": 9
+    }
+  ]
+}

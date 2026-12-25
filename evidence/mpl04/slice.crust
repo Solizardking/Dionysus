@@ -1,0 +1,28 @@
+// Finite projections of the teaching fixtures. No account or key operations.
+// Plugin codes: absent, sample allow-list, empty list, bad shares.
+fn plugin_result(plugin: u64, listed: bool) -> u64 {
+    if plugin == 0 { 1 } else {
+        if plugin == 1 { if listed { 1 } else { 0 } } else { 0 }
+    }
+}
+
+fn royalty(asset: u64, collection: u64, listed: bool) -> u64 {
+    if asset == 0 { plugin_result(collection, listed) }
+    else { plugin_result(asset, listed) }
+}
+
+// 1 = changed URI only, 2 = immutable, 3 = wrong or unresolved authority.
+fn metadata(immutable: bool, matches: bool, authority: bool) -> u64 {
+    if immutable { 2 } else {
+        if matches { if authority { 1 } else { 3 } } else { 3 }
+    }
+}
+
+// 1 = one expected row, 2 = duplicate, 3 = mismatch, 4 = role, 5 = empty.
+fn identity(existing: bool, matches: bool, authority: bool, blank: bool) -> u64 {
+    if existing { 2 } else {
+        if matches {
+            if authority { if blank { 5 } else { 1 } } else { 4 }
+        } else { 3 }
+    }
+}

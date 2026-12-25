@@ -177,6 +177,7 @@ def _sbpf_emitters():
     from compiler.sbpf_payment import compile_payment
     from compiler.sbpf_wide_expr import compile_wide_expr
     from compiler.sbpf_draft_amm import compile_draft_amm
+    from compiler.sbpf_arena_amm import compile_arena_amm
     from compiler.sbpf_schedule_b import compile_schedule_b
     from compiler.sbpf_x402_release import compile_x402_release
     from compiler.sbpf_pq_gate import compile_pq_gate
@@ -202,6 +203,7 @@ def _sbpf_emitters():
         "sbpf-payment": compile_payment,
         "sbpf-ctc1-vault": compile_vault,
         "sbpf-draft-amm": compile_draft_amm,
+        "sbpf-arena-amm": compile_arena_amm,
         "sbpf-schedule-b": compile_schedule_b,
         "sbpf-x402-release": compile_x402_release,
         "sbpf-pq-gate": compile_pq_gate,
@@ -226,8 +228,8 @@ def _emit_sbpf(target, source, out, network="both") -> int:
     except (OSError, UnicodeError) as exc:
         print(f"crust: {exc}", file=sys.stderr)
         return 3
-    if target in ("sbpf-payment", "sbpf-ctc1-vault", "sbpf-draft-amm", "sbpf-schedule-b",
-                  "sbpf-x402-release", "sbpf-pq-gate", "sbpf-pq-registry-gate"):
+    if target in ("sbpf-payment", "sbpf-ctc1-vault", "sbpf-draft-amm", "sbpf-arena-amm",
+                  "sbpf-schedule-b", "sbpf-x402-release", "sbpf-pq-gate", "sbpf-pq-registry-gate"):
         print("Local fixture only. Do not deploy or fund.", file=sys.stderr)
     print(f"{out}: {len(artifact)} bytes (experimental sBPF v3: {target})")
     return 0

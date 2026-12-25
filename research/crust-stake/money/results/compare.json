@@ -1,0 +1,62 @@
+{
+ "schema": "crust/stake-money-compare/v1",
+ "source_sha256": "d71b52fdec11ae6f84277ca00f7870cc69e5a8748ddb4b88cf84f6b1a75f7fa6",
+ "crust_elf_sha256": "693820ec6da5a5cb305fb366692d0d58f51669f46d4370a17f2039c6c77984b7",
+ "stake_program": "Stake11111111111111111111111111111111111111",
+ "stake_program_sha256": "3d2d39c596ce8be2d47816b4ee5db9fc759d80fde54b08c930ad0b6daed64c2c",
+ "operations": {
+  "split": {
+   "runs": 2000,
+   "both_accepted": 365,
+   "both_refused": 1635,
+   "differences": 0,
+   "median_compute_units": {
+    "crust_model": 165,
+    "deployed_program": 17014
+   }
+  },
+  "merge": {
+   "runs": 2000,
+   "both_accepted": 890,
+   "both_refused": 1110,
+   "differences": 0,
+   "median_compute_units": {
+    "crust_model": 171,
+    "deployed_program": 16475
+   }
+  },
+  "move_stake": {
+   "runs": 2000,
+   "both_accepted": 414,
+   "both_refused": 1586,
+   "differences": 0,
+   "median_compute_units": {
+    "crust_model": 204,
+    "deployed_program": 21328
+   }
+  },
+  "move_lamports": {
+   "runs": 2000,
+   "both_accepted": 256,
+   "both_refused": 1744,
+   "differences": 0,
+   "median_compute_units": {
+    "crust_model": 181,
+    "deployed_program": 10256
+   }
+  },
+  "withdraw": {
+   "runs": 2000,
+   "both_accepted": 647,
+   "both_refused": 1353,
+   "differences": 0,
+   "median_compute_units": {
+    "crust_model": 126,
+    "deployed_program": 7384
+   }
+  }
+ },
+ "planted_mistakes_found": 5,
+ "note": "The compute units are not a like-for-like speed test: the deployed program also reads clock, stake history and lockups.",
+ "evidence_level": "local LiteSVM execution, no network and no real funds"
+}

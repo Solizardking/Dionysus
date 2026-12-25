@@ -15,6 +15,10 @@ From a checkout of the pinned compiler, after obtaining the research files from 
     .venv/bin/python crust program /path/to/stake_model.crust --out-dir /tmp/stake-model
     .venv/bin/python crust program /path/to/stake_model.crust --receipt /path/to/stake_model.proof.json
 
+## The money rules, compared with the real program
+
+[`money/`](money/README.md) goes further: it moves SOL, and its split, merge, move and withdraw are run beside the deployed Stake Program.
+
 ## Proposed bounty track (not funded or open)
 
 - STK-01 (0.25 SOL proposed): independent reproducibility of the synthetic model, exact source/ELF/receipt verification, and benign arithmetic-boundary fixtures.

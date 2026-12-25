@@ -1,0 +1,140 @@
+// The money rules of Solana's Stake Program, in Crust: split, merge, move and withdraw.
+//
+// This is a model with its own accounts, not a replacement. Real staking needs warmup, cooldown, rewards,
+// vote accounts and lockups. None of them is here: a delegation is active at once, and ends at once.
+// compare.py runs the same operations on the Stake Program that is deployed on mainnet.
+program stake_money;
+
+account Stake {
+    staker: key,         // may delegate, split, merge and move
+    withdrawer: key,     // may take SOL out
+    voter: key,
+    stake: u64,          // delegated lamports. Zero means not delegated
+    credits: u64,        // vote credits already paid for
+
+    // Delegated SOL and the rent reserve are always really there.
+    always lamports >= reserve() + stake;
+    always stake == 0 || stake >= least();
+}
+
+fn reserve() -> u64 { 2282880 }      // rent for the 200 bytes of a real stake account
+fn least() -> u64 { 1000000000 }        // the deployed program's minimum delegation
+
+instruction initialize(position: new Stake, staker: key, withdrawer: key) {
+    require position.lamports >= reserve();
+    position.staker = staker;
+    position.withdrawer = withdrawer;
+    ensure position.stake == 0;
+}
+
+instruction delegate(position: mut Stake, staker: signer, voter: key, credits: u64) {
+    require staker == position.staker;
+    require position.stake == 0;
+    let amount = position.lamports - reserve();
+    require amount >= least();
+    position.voter = voter;
+    position.credits = credits;
+    position.stake = amount;
+    ensure position.lamports == old(position.lamports);
+}
+
+instruction deactivate(position: mut Stake, staker: signer) {
+    require staker == position.staker;
+    require position.stake > 0;
+    position.stake = 0;
+    ensure position.lamports == old(position.lamports);
+}
+
+instruction set_staker(position: mut Stake, authority: signer, staker: key) {
+    require authority == position.staker || authority == position.withdrawer;
+    position.staker = staker;
+    ensure position.withdrawer == old(position.withdrawer) && position.stake == old(position.stake);
+}
+
+instruction set_withdrawer(position: mut Stake, withdrawer: signer, next: key) {
+    require withdrawer == position.withdrawer;
+    position.withdrawer = next;
+    ensure position.staker == old(position.staker) && position.stake == old(position.stake);
+}
+
+// Part of an account goes into a new one with the same owners.
+instruction split(source: mut Stake, dest: new Stake, staker: signer, amount: u64) {
+    require staker == source.staker;
+    require amount > 0 && amount < source.lamports;
+    dest.staker = source.staker;
+    dest.withdrawer = source.withdrawer;
+    dest.voter = source.voter;
+    dest.credits = source.credits;
+    if source.stake > 0 {
+        // Each lamport split takes one delegated lamport with it, so the new account brings its own rent.
+        require dest.lamports >= reserve();
+        require amount <= source.stake;
+        require source.stake - amount >= least() && amount >= least();
+        source.stake = source.stake - amount;
+        dest.stake = amount;
+    } else {
+        require source.lamports - amount >= reserve();
+        require dest.lamports + amount >= reserve();
+    }
+    send amount from source to dest;
+    ensure source.stake + dest.stake == old(source.stake);
+    ensure source.lamports + amount == old(source.lamports);
+    ensure dest.staker == source.staker && dest.withdrawer == source.withdrawer;
+}
+
+// The source closes. Its rent becomes free SOL in the destination: it is not delegated.
+instruction merge(dest: mut Stake, source: mut Stake, staker: signer) {
+    require staker == dest.staker;
+    require source.staker == dest.staker && source.withdrawer == dest.withdrawer;
+    require (source.stake == 0) == (dest.stake == 0);
+    // The real program averages different credits. This one refuses them.
+    require dest.stake == 0 || (source.voter == dest.voter && source.credits == dest.credits);
+    dest.stake = dest.stake + source.stake;
+    close source to dest;
+    ensure dest.stake == old(dest.stake) + old(source.stake);
+    ensure dest.lamports == old(dest.lamports) + old(source.lamports);
+    ensure dest.withdrawer == old(dest.withdrawer);
+}
+
+instruction move_stake(source: mut Stake, dest: mut Stake, staker: signer, amount: u64) {
+    require staker == source.staker;
+    require source.staker == dest.staker && source.withdrawer == dest.withdrawer;
+    require amount > 0 && amount <= source.stake;
+    require source.stake == amount || source.stake - amount >= least();
+    require dest.stake == 0 || (source.voter == dest.voter && source.credits == dest.credits);
+    require dest.stake > 0 || amount >= least();
+    dest.voter = source.voter;
+    dest.credits = source.credits;
+    source.stake = source.stake - amount;
+    dest.stake = dest.stake + amount;
+    send amount from source to dest;
+    ensure source.stake + dest.stake == old(source.stake) + old(dest.stake);
+    ensure source.lamports + dest.lamports == old(source.lamports) + old(dest.lamports);
+}
+
+// Moves only SOL that is neither delegated nor rent.
+instruction move_lamports(source: mut Stake, dest: mut Stake, staker: signer, amount: u64) {
+    require staker == source.staker;
+    require source.staker == dest.staker && source.withdrawer == dest.withdrawer;
+    require amount > 0 && amount <= source.lamports - reserve() - source.stake;
+    send amount from source to dest;
+    ensure source.stake == old(source.stake) && dest.stake == old(dest.stake);
+    ensure source.lamports + dest.lamports == old(source.lamports) + old(dest.lamports);
+}
+
+instruction withdraw(position: mut Stake, withdrawer: signer, to: mut wallet, amount: u64) {
+    require withdrawer == position.withdrawer;
+    require amount <= position.lamports - reserve() - position.stake;
+    send amount from position to to;
+    ensure position.stake == old(position.stake);
+    ensure to.lamports == old(to.lamports) + amount;
+}
+
+// Taking everything closes the account, so nothing may still be delegated.
+instruction withdraw_all(position: mut Stake, withdrawer: signer, to: mut wallet) {
+    require withdrawer == position.withdrawer;
+    require position.stake == 0;
+    close position to to;
+    ensure old(position.stake) == 0;
+    ensure to.lamports == old(to.lamports) + old(position.lamports);
+}

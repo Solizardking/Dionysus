@@ -1,0 +1,330 @@
+{
+  "schema": "crust/program-proof/v1",
+  "program": "stake_money",
+  "network": "both",
+  "source_sha256": "d71b52fdec11ae6f84277ca00f7870cc69e5a8748ddb4b88cf84f6b1a75f7fa6",
+  "elf_sha256": "693820ec6da5a5cb305fb366692d0d58f51669f46d4370a17f2039c6c77984b7",
+  "elf_bytes": 9408,
+  "toolchain": {
+    "crust": "0.1.0",
+    "compiler_sha256": "f9ef37227143f10508c03384b0e5c53a73ae6c1fc527ba34dd3841debbf8c57e",
+    "z3": "5.5.0"
+  },
+  "bytes": {
+    "status": "proved",
+    "paths": 546,
+    "queries": 12017
+  },
+  "rules": [
+    {
+      "instruction": "initialize",
+      "rule": "ensure position.stake == 0",
+      "line": 27,
+      "status": "proved"
+    },
+    {
+      "instruction": "initialize",
+      "rule": "always lamports >= reserve() + stake (position: Stake)",
+      "line": 16,
+      "status": "proved"
+    },
+    {
+      "instruction": "initialize",
+      "rule": "always stake == 0 || stake >= least() (position: Stake)",
+      "line": 17,
+      "status": "proved"
+    },
+    {
+      "instruction": "delegate",
+      "rule": "ensure position.lamports == old(position.lamports)",
+      "line": 38,
+      "status": "proved"
+    },
+    {
+      "instruction": "delegate",
+      "rule": "always lamports >= reserve() + stake (position: Stake)",
+      "line": 16,
+      "status": "proved"
+    },
+    {
+      "instruction": "delegate",
+      "rule": "always stake == 0 || stake >= least() (position: Stake)",
+      "line": 17,
+      "status": "proved"
+    },
+    {
+      "instruction": "deactivate",
+      "rule": "ensure position.lamports == old(position.lamports)",
+      "line": 45,
+      "status": "proved"
+    },
+    {
+      "instruction": "deactivate",
+      "rule": "always lamports >= reserve() + stake (position: Stake)",
+      "line": 16,
+      "status": "proved"
+    },
+    {
+      "instruction": "deactivate",
+      "rule": "always stake == 0 || stake >= least() (position: Stake)",
+      "line": 17,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_staker",
+      "rule": "ensure position.withdrawer == old(position.withdrawer) && position.stake == old(position.stake)",
+      "line": 51,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_staker",
+      "rule": "always lamports >= reserve() + stake (position: Stake)",
+      "line": 16,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_staker",
+      "rule": "always stake == 0 || stake >= least() (position: Stake)",
+      "line": 17,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_withdrawer",
+      "rule": "ensure position.staker == old(position.staker) && position.stake == old(position.stake)",
+      "line": 57,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_withdrawer",
+      "rule": "always lamports >= reserve() + stake (position: Stake)",
+      "line": 16,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_withdrawer",
+      "rule": "always stake == 0 || stake >= least() (position: Stake)",
+      "line": 17,
+      "status": "proved"
+    },
+    {
+      "instruction": "split",
+      "rule": "ensure source.stake + dest.stake == old(source.stake)",
+      "line": 80,
+      "status": "proved"
+    },
+    {
+      "instruction": "split",
+      "rule": "ensure source.lamports + amount == old(source.lamports)",
+      "line": 81,
+      "status": "proved"
+    },
+    {
+      "instruction": "split",
+      "rule": "ensure dest.staker == source.staker && dest.withdrawer == source.withdrawer",
+      "line": 82,
+      "status": "proved"
+    },
+    {
+      "instruction": "split",
+      "rule": "always lamports >= reserve() + stake (source: Stake)",
+      "line": 16,
+      "status": "proved"
+    },
+    {
+      "instruction": "split",
+      "rule": "always stake == 0 || stake >= least() (source: Stake)",
+      "line": 17,
+      "status": "proved"
+    },
+    {
+      "instruction": "split",
+      "rule": "always lamports >= reserve() + stake (dest: Stake)",
+      "line": 16,
+      "status": "proved"
+    },
+    {
+      "instruction": "split",
+      "rule": "always stake == 0 || stake >= least() (dest: Stake)",
+      "line": 17,
+      "status": "proved"
+    },
+    {
+      "instruction": "merge",
+      "rule": "ensure dest.stake == old(dest.stake) + old(source.stake)",
+      "line": 94,
+      "status": "proved"
+    },
+    {
+      "instruction": "merge",
+      "rule": "ensure dest.lamports == old(dest.lamports) + old(source.lamports)",
+      "line": 95,
+      "status": "proved"
+    },
+    {
+      "instruction": "merge",
+      "rule": "ensure dest.withdrawer == old(dest.withdrawer)",
+      "line": 96,
+      "status": "proved"
+    },
+    {
+      "instruction": "merge",
+      "rule": "always lamports >= reserve() + stake (dest: Stake)",
+      "line": 16,
+      "status": "proved"
+    },
+    {
+      "instruction": "merge",
+      "rule": "always stake == 0 || stake >= least() (dest: Stake)",
+      "line": 17,
+      "status": "proved"
+    },
+    {
+      "instruction": "merge",
+      "rule": "always lamports >= reserve() + stake (source: Stake)",
+      "line": 16,
+      "status": "proved"
+    },
+    {
+      "instruction": "merge",
+      "rule": "always stake == 0 || stake >= least() (source: Stake)",
+      "line": 17,
+      "status": "proved"
+    },
+    {
+      "instruction": "move_stake",
+      "rule": "ensure source.stake + dest.stake == old(source.stake) + old(dest.stake)",
+      "line": 111,
+      "status": "proved"
+    },
+    {
+      "instruction": "move_stake",
+      "rule": "ensure source.lamports + dest.lamports == old(source.lamports) + old(dest.lamports)",
+      "line": 112,
+      "status": "proved"
+    },
+    {
+      "instruction": "move_stake",
+      "rule": "always lamports >= reserve() + stake (source: Stake)",
+      "line": 16,
+      "status": "proved"
+    },
+    {
+      "instruction": "move_stake",
+      "rule": "always stake == 0 || stake >= least() (source: Stake)",
+      "line": 17,
+      "status": "proved"
+    },
+    {
+      "instruction": "move_stake",
+      "rule": "always lamports >= reserve() + stake (dest: Stake)",
+      "line": 16,
+      "status": "proved"
+    },
+    {
+      "instruction": "move_stake",
+      "rule": "always stake == 0 || stake >= least() (dest: Stake)",
+      "line": 17,
+      "status": "proved"
+    },
+    {
+      "instruction": "move_lamports",
+      "rule": "ensure source.stake == old(source.stake) && dest.stake == old(dest.stake)",
+      "line": 121,
+      "status": "proved"
+    },
+    {
+      "instruction": "move_lamports",
+      "rule": "ensure source.lamports + dest.lamports == old(source.lamports) + old(dest.lamports)",
+      "line": 122,
+      "status": "proved"
+    },
+    {
+      "instruction": "move_lamports",
+      "rule": "always lamports >= reserve() + stake (source: Stake)",
+      "line": 16,
+      "status": "proved"
+    },
+    {
+      "instruction": "move_lamports",
+      "rule": "always stake == 0 || stake >= least() (source: Stake)",
+      "line": 17,
+      "status": "proved"
+    },
+    {
+      "instruction": "move_lamports",
+      "rule": "always lamports >= reserve() + stake (dest: Stake)",
+      "line": 16,
+      "status": "proved"
+    },
+    {
+      "instruction": "move_lamports",
+      "rule": "always stake == 0 || stake >= least() (dest: Stake)",
+      "line": 17,
+      "status": "proved"
+    },
+    {
+      "instruction": "withdraw",
+      "rule": "ensure position.stake == old(position.stake)",
+      "line": 129,
+      "status": "proved"
+    },
+    {
+      "instruction": "withdraw",
+      "rule": "ensure to.lamports == old(to.lamports) + amount",
+      "line": 130,
+      "status": "proved"
+    },
+    {
+      "instruction": "withdraw",
+      "rule": "always lamports >= reserve() + stake (position: Stake)",
+      "line": 16,
+      "status": "proved"
+    },
+    {
+      "instruction": "withdraw",
+      "rule": "always stake == 0 || stake >= least() (position: Stake)",
+      "line": 17,
+      "status": "proved"
+    },
+    {
+      "instruction": "withdraw_all",
+      "rule": "ensure old(position.stake) == 0",
+      "line": 138,
+      "status": "proved"
+    },
+    {
+      "instruction": "withdraw_all",
+      "rule": "ensure to.lamports == old(to.lamports) + old(position.lamports)",
+      "line": 139,
+      "status": "proved"
+    },
+    {
+      "instruction": "withdraw_all",
+      "rule": "always lamports >= reserve() + stake (position: Stake)",
+      "line": 16,
+      "status": "proved"
+    },
+    {
+      "instruction": "withdraw_all",
+      "rule": "always stake == 0 || stake >= least() (position: Stake)",
+      "line": 17,
+      "status": "proved"
+    },
+    {
+      "instruction": "anyone sends SOL to it",
+      "rule": "always lamports >= reserve() + stake (Stake)",
+      "line": 16,
+      "status": "proved"
+    }
+  ],
+  "limits": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+  ],
+  "status": "proved",
+  "seconds": 16.6
+}

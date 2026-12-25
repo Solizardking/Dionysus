@@ -1,0 +1,27 @@
+// SPDX-License-Identifier: Apache-2.0
+// 0 absent, 1 visible, 2 hidden. Actions in order: register, hide,
+// relist, edit from revision 1, edit from revision 2.
+fn next_phase(phase: u64, action: u64) -> u64 {
+    assert(phase <= 2 && action <= 4);
+    if phase == 0 {
+        if action == 0 { 1 } else { 0 }
+    } else {
+        if action == 1 { 2 } else {
+            if action == 2 { 1 } else { phase }
+        }
+    }
+}
+
+fn next_revision(revision: u64, action: u64) -> u64 {
+    assert(revision <= 3 && action <= 4);
+    if revision == 0 && action == 0 { 1 } else {
+        if action >= 3 && action == revision + 2 { revision + 1 } else { revision }
+    }
+}
+
+// Directory result: a pointer to a fictional card. Zero means no result.
+fn lookup(phase: u64, revision: u64) -> u64 {
+    assert(phase <= 2 && revision <= 3);
+    assert((phase == 0) == (revision == 0));
+    if phase == 1 { revision } else { 0 }
+}

@@ -1,0 +1,15 @@
+{
+  "fixture_sha256": "f450cb7f2862d9c12918478190fc11ec0f15cc0644e2c394fb3121b3a401ef9e",
+  "generated": {
+    "edges": 35,
+    "prefixes": 3906,
+    "trace_sha256": "0a6d5e9437802404d5ad129e202f080347f68fce374169cadea3fcaeb5fb966b"
+  },
+  "interpreter": {
+    "edges": 35,
+    "prefixes": 3906,
+    "trace_sha256": "0a6d5e9437802404d5ad129e202f080347f68fce374169cadea3fcaeb5fb966b"
+  },
+  "model_sha256": "a75a8a587131959df7dc2998da6468fc82e7473edf8fe2f432affe2d70ee032a",
+  "mutations_detected_per_backend": 5
+}

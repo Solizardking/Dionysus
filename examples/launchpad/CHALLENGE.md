@@ -41,6 +41,25 @@ Put `--jobs 2` in place of `--no-proof` to prove all 103 rules as well. We measu
 
 Then tell us what you got. The release links to the thread. We most want to hear about anything that differs.
 
+### Check refusal codes on a compiler change
+
+Keep the verified `out/launchpad.so` from step 1. From the checkout with your compiler change, run
+
+```sh
+python3 -m native.launchpad_replay --cases 20000 --round-3 /path/to/round-3/out/launchpad.so
+```
+
+The replay checks the reference ELF and source against [the frozen report](results/round-3.json).
+It compares Crust with Round 3 on each refused trade and all 71 executions of the 52 named cases.
+The 19 buy cases run a second time with a writable buyer where present. A different error stops
+the run and identifies the case. The other programs keep their own error codes.
+
+`round_3_check` groups refused trades by the returned code and shows the corresponding source
+`require`. CU measure the whole program call, including work before the refusal. The totals cover
+the 20,000 trades only. They exclude the payment transfer, named cases and fee claim.
+Use the split between accepted and refused trades when comparing builds. This sample deliberately
+includes many refusals. CU changes are reported separately and do not fail the check.
+
 ## 2. Get a buy under 100
 
 **The goal:** the median accepted buy takes 99 compute units or less, on the same 20,000 trades.

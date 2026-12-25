@@ -327,10 +327,47 @@ class LaunchpadTest(unittest.TestCase):
         missing = {n: r for n, r in receipts.items() if n != "mainnet"}
         self.assertTrue(pq_verifier_network_errors(rust, features, missing, edgenet_hash))
 
+    def test_the_same_refusal_counts_can_hide_different_errors(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from native import launchpad_replay as R
+
+        def refused(vm, side, s, op, amount, minimum):
+            state = {**s, "full": 0, "cash": s["sol"] + s["creator_fees"] + s["protocol_fees"]}
+            return False, 329, state, 0, next(side.errors)
+
+        # Swap two errors while leaving acceptance, state, CU and even the error histogram alone.
+        sides = [SimpleNamespace(name=name, errors=iter(errors)) for name, errors in (
+            ("mainnet", [1, 1]), ("crust", [6015, 6016]), ("round_3", [6016, 6015]))]
+        with patch.object(R, "attempt", refused), self.assertRaisesRegex(R.Failed, "case 0 .*6016.*6015"):
+            R.compare(sides, None, 2, profile={})
+
+    @unittest.skipUnless(HAS_VM, "needs solders")
+    def test_both_buy_passes_need_the_same_program_errors(self):
+        from native import launchpad_replay as R
+        build = compile_program(SOURCE, optimize=True)
+        vm = R.Vm({"crust": build.elf})
+        codes = {}
+        self.assertEqual(R.refusals(vm, R.Crust(vm, build.program), codes=codes), (52, []))
+        self.assertEqual(len(codes), 71)
+        paying = next(name for name in codes if name.endswith("(paying)"))
+        R.check_codes(codes, codes.copy())
+        for code in (codes[paying] + 1, "InstructionError", None, 0):
+            with self.subTest(code=code), self.assertRaisesRegex(R.Failed, "paying"):
+                R.check_codes(codes, {**codes, paying: code})
+        with self.assertRaises(R.Failed):
+            R.check_codes(codes, {k: v for k, v in codes.items() if k != paying})
+
+    def test_round_3_needs_the_published_compiler_output(self):
+        from native import launchpad_replay as R
+        with self.assertRaisesRegex(R.Failed, "Round 3 ELF"):
+            R.run(cases=20000, round_3=HERE / "results/round-3.json")
+
     @unittest.skipUnless(HAS_VM, "needs solders")
     def test_it_trades_like_the_mainnet_program(self):
         from native.launchpad_replay import run
         got = run(cases=1500)
+        self.assertNotIn("round_3_check", got)
         self.assertEqual(got["parity"]["disagreements"], 0)
         for op in ("buy", "sell"):
             self.assertLess(got["compute_units"]["crust"][op]["median"], got["compute_units"]["mainnet"][op]["median"])

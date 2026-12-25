@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run the Crust launchpad next to the curve program that is live on Solana mainnet, in one local VM.
 
-    python3 -m native.launchpad_replay [--rust PATH] [--rust-tuned PATH] [--cases N] [--out PATH]
+    python3 -m native.launchpad_replay [--rust PATH] [--rust-tuned PATH] [--cases N] [--out PATH] [--round-3 PATH]
 
 ``parity`` sends the same random trades to both programs from the same state and compares every number
 that matters: tokens, SOL, reserves, both fee balances, and whether the trade was accepted.
@@ -236,11 +236,23 @@ def attempt(vm, side, s, op, amount, minimum):
     return code == 0, units - 150 * (len(steps) - 1), after, vm.get(who)[1] - 10**16, code
 
 
-def compare(sides, vm, cases, rng_seed=20261223):
+def check_codes(expected, actual):
+    """Only compare Crust to Crust. Other implementations have their own error numbers."""
+    if expected.keys() != actual.keys():
+        raise Failed("the sets of refused calls differ from Round 3")
+    for case, code in expected.items():
+        got = actual[case]
+        # Vm.send returns 0 for success and text for runtime errors.
+        if type(code) is not int or code <= 0 or type(got) is not int or got != code:
+            raise Failed(f"{case}: Round 3 returned {code}, crust returned {got}")
+
+
+def compare(sides, vm, cases, rng_seed=20261223, *, profile=None):
     rng = random.Random(rng_seed)
     counts = {"buy": [0, 0], "sell": [0, 0]}
     filled, units = 0, {side.name: {"buy": [], "sell": []} for side in sides}
     more = {side.name: {"buys_from_0.001_sol": [], "refused_buys": [], "refused_sells": []} for side in sides}
+    codes = {"round_3": {}, "crust": {}}
     for n in range(cases):
         s = draw_state(rng)
         op, amount, minimum = draw_trade(rng, s)
@@ -262,6 +274,11 @@ def compare(sides, vm, cases, rng_seed=20261223):
         else:
             for side, row in zip(sides, rows):
                 more[side.name][f"refused_{op}s"].append(row[1])
+                if profile is not None and side.name in codes:
+                    codes[side.name][f"case {n} {op}"] = row[4]
+                    profile.setdefault((op, row[4]), {}).setdefault(side.name, []).append(row[1])
+    if profile is not None:
+        check_codes(codes["round_3"], codes["crust"])
     if not (filled and all(min(c) > cases // 50 for c in counts.values())):
         raise Failed(f"the sample is too one-sided: {counts}, {filled} filled")
     return {"cases": cases, "seed": rng_seed, "disagreements": 0, "filled_the_curve": filled,
@@ -359,7 +376,7 @@ def bad_calls(vm, side):
 SOLANA_RULES = ("ExternalAccountDataModified", "ReadonlyDataModified", "ExternalAccountLamportSpend", "ReadonlyLamportChange")
 
 
-def refusals(vm, side):
+def refusals(vm, side, *, codes=None):
     """Send every bad call. Returns (how many there were, which ones Solana refused instead of the program). Fails on the
     first one that goes through.
 
@@ -387,6 +404,8 @@ def refusals(vm, side):
             plant()
             ix = way(call())
             code, _ = vm.send([ix], [vm.trader] if any(m.is_signer for m in ix.accounts) else [])
+            if codes is not None:
+                codes[f"{what} ({'paying' if way is paying else 'plain'})"] = code
             if code == 0:
                 raise Failed(f"{side.name} accepted a call it has to refuse: {what}")
             if isinstance(code, str) and "InstructionError" not in code:
@@ -401,22 +420,53 @@ def middle(rows):
     return {"median": rows[len(rows) // 2], "worst": rows[-1], "trades": len(rows)}
 
 
-def run(cases=2000, rust=None, rust_tuned=None):
+def run(cases=2000, rust=None, rust_tuned=None, *, round_3=None):
+    source_hash = hashlib.sha256(SOURCE.read_bytes()).hexdigest()
     build = compile_program(SOURCE.read_text(encoding="utf-8"), optimize=True)
     programs = {"mainnet": mainnet_elf(), "crust": build.elf, **{n: Path(p).read_bytes() for n, p in (("rust", rust), ("rust_tuned", rust_tuned)) if p}}
+    profile, named = None, {}
+    if round_3 is not None:
+        frozen = json.loads((HERE / "results/round-3.json").read_text(encoding="utf-8"))
+        programs["round_3"] = Path(round_3).read_bytes()
+        if hashlib.sha256(programs["round_3"]).hexdigest() != frozen["programs"]["crust"]["elf_sha256"]:
+            raise Failed("expected the published Round 3 ELF")
+        if source_hash != frozen["source_sha256"] or cases != frozen["parity"]["cases"]:
+            raise Failed("use the Round 3 source and --cases 20000")
+        profile, named = {}, {"round_3": {}, "crust": {}}
     vm = Vm(programs)
+    if round_3 is not None and vm.runtime != frozen["runtime"]:
+        raise Failed(f"expected {frozen['runtime']} for Round 3")
     sides = [Mainnet(vm), *(Crust(vm, build.program, n) for n in programs if n != "mainnet")]
-    parity, units, more = compare(sides, vm, cases)
+    parity, units, more = compare(sides, vm, cases, profile=profile)
     claim = claims(sides, vm)
-    refused = {side.name: refusals(vm, side) for side in sides if side.name != "mainnet"}
-    return {"schema": "crust/launchpad-replay/v1", "runtime": vm.runtime, "network": "local", "deployed": False,
-            "source_sha256": hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
-            "programs": {n: {"elf_sha256": hashlib.sha256(e).hexdigest(), "elf_bytes": len(e)} for n, e in programs.items()},
-            "parity": parity, "bad_calls_refused": {n: count for n, (count, _) in refused.items()},
-            "left_to_solana": {n: left for n, (_, left) in refused.items()},
-            "compute_units": {n: {"buy": middle(u["buy"]), "sell": middle(u["sell"]), "claim_fees": claim[n]}
-                              for n, u in units.items()},
-            "more_compute_units": {n: {k: middle(rows) for k, rows in m.items()} for n, m in more.items()}}
+    refused = {side.name: refusals(vm, side, codes=named.get(side.name)) for side in sides if side.name != "mainnet"}
+    report = {
+        "schema": "crust/launchpad-replay/v1", "runtime": vm.runtime, "network": "local", "deployed": False,
+        "source_sha256": source_hash,
+        "programs": {n: {"elf_sha256": hashlib.sha256(e).hexdigest(), "elf_bytes": len(e)} for n, e in programs.items()},
+        "parity": parity, "bad_calls_refused": {n: count for n, (count, _) in refused.items()},
+        "left_to_solana": {n: left for n, (_, left) in refused.items()},
+        "compute_units": {n: {"buy": middle(u["buy"]), "sell": middle(u["sell"]), "claim_fees": claim[n]}
+                          for n, u in units.items()},
+        "more_compute_units": {n: {k: middle(rows) for k, rows in m.items()} for n, m in more.items()}}
+    if round_3 is not None:
+        check_codes(named["round_3"], named["crust"])
+        if parity != frozen["parity"]:
+            raise Failed("trade results differ from the Round 3 corpus")
+        if refused["round_3"][0] != frozen["bad_calls_refused"]["crust"] or len(named["round_3"]) != 71:
+            raise Failed("expected 52 named refusals including 19 second buy passes")
+        rules = {r.code: r.text for r in build.program.requires}
+        # Sum actual trade costs. The large-buy bucket is already included in accepted buys.
+        totals = {name: {"accepted": sum(units[name]["buy"]) + sum(units[name]["sell"]),
+                         "refused": sum(more[name]["refused_buys"]) + sum(more[name]["refused_sells"])}
+                  for name in named}
+        report["round_3_check"] = {
+            "named_executions": len(named["crust"]), "trade_cu": totals,
+            "refused_trades": sum(len(c["crust"]) for c in profile.values()),
+            "by_code": [{"op": op, "code": code, "require": rules.get(code),
+                         **{name: {**middle(rows), "total": sum(rows)} for name, rows in costs.items()}}
+                        for (op, code), costs in sorted(profile.items())]}
+    return report
 
 
 def main():
@@ -424,9 +474,10 @@ def main():
     ap.add_argument("--rust")
     ap.add_argument("--rust-tuned")
     ap.add_argument("--cases", type=int, default=2000)
+    ap.add_argument("--round-3", metavar="PATH", help="check each refusal against the frozen Crust ELF with --cases 20000")
     ap.add_argument("--out")
     args = ap.parse_args()
-    text = json.dumps(run(args.cases, args.rust, args.rust_tuned), indent=2) + "\n"
+    text = json.dumps(run(args.cases, args.rust, args.rust_tuned, round_3=args.round_3), indent=2) + "\n"
     if args.out:
         Path(args.out).write_text(text, encoding="utf-8")
     print(text, end="")

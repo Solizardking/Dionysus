@@ -1,0 +1,90 @@
+{
+  "schema": "crust/program-proof/v1",
+  "program": "stk03_bookkeeping",
+  "network": "both",
+  "source_sha256": "a8e08e50c6b23e07e604bd0fb19797d701475b892ac14a3f4959c2cc9c47e779",
+  "elf_sha256": "23671877e58f12217b2e86710c0f2bd8ad58cecff669ec48ffa434b2dae3ed2a",
+  "elf_bytes": 1704,
+  "toolchain": {
+    "crust": "0.1.0",
+    "compiler_sha256": "f9ef37227143f10508c03384b0e5c53a73ae6c1fc527ba34dd3841debbf8c57e",
+    "z3": "5.5.0"
+  },
+  "bytes": {
+    "status": "proved",
+    "paths": 80,
+    "queries": 1316
+  },
+  "rules": [
+    {
+      "instruction": "start",
+      "rule": "ensure record.allocated == 0",
+      "line": 17,
+      "status": "proved"
+    },
+    {
+      "instruction": "start",
+      "rule": "always allocated <= capacity (record: BookkeepingRecord)",
+      "line": 11,
+      "status": "proved"
+    },
+    {
+      "instruction": "allocate",
+      "rule": "ensure record.allocated == old(record.allocated) + units",
+      "line": 25,
+      "status": "proved"
+    },
+    {
+      "instruction": "allocate",
+      "rule": "ensure record.capacity == old(record.capacity)",
+      "line": 26,
+      "status": "proved"
+    },
+    {
+      "instruction": "allocate",
+      "rule": "always holder == old(holder) (record: BookkeepingRecord)",
+      "line": 10,
+      "status": "proved"
+    },
+    {
+      "instruction": "allocate",
+      "rule": "always allocated <= capacity (record: BookkeepingRecord)",
+      "line": 11,
+      "status": "proved"
+    },
+    {
+      "instruction": "deallocate",
+      "rule": "ensure record.allocated == old(record.allocated) - units",
+      "line": 34,
+      "status": "proved"
+    },
+    {
+      "instruction": "deallocate",
+      "rule": "ensure record.capacity == old(record.capacity)",
+      "line": 35,
+      "status": "proved"
+    },
+    {
+      "instruction": "deallocate",
+      "rule": "always holder == old(holder) (record: BookkeepingRecord)",
+      "line": 10,
+      "status": "proved"
+    },
+    {
+      "instruction": "deallocate",
+      "rule": "always allocated <= capacity (record: BookkeepingRecord)",
+      "line": 11,
+      "status": "proved"
+    }
+  ],
+  "limits": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+  ],
+  "status": "proved",
+  "seconds": 20.5
+}

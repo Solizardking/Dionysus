@@ -1,0 +1,58 @@
+{
+  "clean_rerun_identical": true,
+  "counts": {
+    "random": {
+      "accepted_ops": 61514,
+      "seed": 20261225,
+      "trials": 50000
+    },
+    "sequences": {
+      "accepted_ops": 597387,
+      "cases": 1120000
+    },
+    "transitions": {
+      "accepted": 1632,
+      "cases": 8364,
+      "rejected": 6732
+    }
+  },
+  "crust_head": "79be3203626ea26ce7e49b5c08194f75b02b8ada",
+  "files": {
+    "REPORT.md": "eb5abf23cdbb58a5150f6e7cfe5206c488f352fe48ef00bf80d32a262ee2f107",
+    "bookkeeping.crust": "a8e08e50c6b23e07e604bd0fb19797d701475b892ac14a3f4959c2cc9c47e779",
+    "reference.py": "adb3bbe3e24ecbd6044c62fed0a3061fa97f4a718f89ec7e9422342033b3e800",
+    "stk03_bookkeeping.proof.json": "2b89b9e34896c200b4f358b41a8d76ce7a0167aeab742c208c7e9a31feb5c45a"
+  },
+  "issue": 549,
+  "native_compile": {
+    "compiler_revision": "70cb54b6d86a9ab56465de844a9b5a422a8e7ef7",
+    "crust": "0.1.0",
+    "gate1_stake_model": {
+      "elf_bytes": 1704,
+      "elf_sha256": "a345411dfc02d1cc5db6bcab27114fe87e3085a061e05314cd90a3c7a5ffe952",
+      "matches_pinned_receipt": true,
+      "rules": "10/10",
+      "status": "proved"
+    },
+    "gate2_bookkeeping": {
+      "elf_bytes": 1704,
+      "elf_sha256": "23671877e58f12217b2e86710c0f2bd8ad58cecff669ec48ffa434b2dae3ed2a",
+      "proof_receipt": "stk03_bookkeeping.proof.json",
+      "rules": "10/10",
+      "source_sha256": "a8e08e50c6b23e07e604bd0fb19797d701475b892ac14a3f4959c2cc9c47e779",
+      "status": "proved"
+    },
+    "sandboxed": true,
+    "z3": "5.5.0"
+  },
+  "negative_controls_caught": [
+    "no_bound_check",
+    "release_without_debit",
+    "wrong_owner_allowed",
+    "zero_units_allowed"
+  ],
+  "output_sha256": "71433e3acf7153a50d8572a8f459378ef816999726dd0c030b8a8ed5bed7ad6e",
+  "pinned_proof_elf_sha256": "a345411dfc02d1cc5db6bcab27114fe87e3085a061e05314cd90a3c7a5ffe952",
+  "slot": "STK-03",
+  "stake_model_source_sha256": "69c52bc3137a20bc1f7f1ae5ac92217f13857307c5e27ec6919c1ef4c7e322e4"
+}

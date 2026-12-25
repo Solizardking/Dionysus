@@ -1,0 +1,36 @@
+// STK-03 original bookkeeping model, mirroring stake_model.crust semantics.
+// Fictional integer units only: no funds, no real stake account access.
+program stk03_bookkeeping;
+
+account BookkeepingRecord {
+    holder: key,
+    capacity: u64,
+    allocated: u64,
+
+    always holder == old(holder);
+    always allocated <= capacity;
+}
+
+instruction start(record: new BookkeepingRecord, holder: signer, capacity: u64) {
+    record.holder = holder;
+    record.capacity = capacity;
+    ensure record.allocated == 0;
+}
+
+instruction allocate(record: mut BookkeepingRecord, holder: signer, units: u64) {
+    require holder == record.holder;
+    require units > 0;
+    require units <= record.capacity - record.allocated;
+    record.allocated = record.allocated + units;
+    ensure record.allocated == old(record.allocated) + units;
+    ensure record.capacity == old(record.capacity);
+}
+
+instruction deallocate(record: mut BookkeepingRecord, holder: signer, units: u64) {
+    require holder == record.holder;
+    require units > 0;
+    require units <= record.allocated;
+    record.allocated = record.allocated - units;
+    ensure record.allocated == old(record.allocated) - units;
+    ensure record.capacity == old(record.capacity);
+}

@@ -1,0 +1,7 @@
+[package]
+name = "ca10-real-libm-oracle"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+libm = { path = "<path-to-libm>/libm", default-features = false, features = ["force-soft-floats"] }

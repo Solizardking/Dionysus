@@ -1,0 +1,237 @@
+{
+  "schema": "crust-anything/ca10-real-libm-crate-check/v2",
+  "libm_source_repo": "https://github.com/rust-lang/libm",
+  "libm_pinned_commit": "8f7436d260f000f054042545bb6e4c0d99fe35b2",
+  "crust_commit": "1a2ecefad54d9f152a39fa6856fe0cb1174a474d",
+  "crust_artifact_sha256": "41be06aec0cbde1f4e78dc551f12d7d8df6d44b4dcea3a0729705f840dc36f79",
+  "rustc_version": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "cargo_version": "cargo 1.101.0 (6b5fa4792 2026-12-16)",
+  "target": "x86_64-unknown-linux-gnu",
+  "cargo_features": "default-features = false, features = [\"force-soft-floats\"]",
+  "cargo_net_offline": true,
+  "profile": "release",
+  "query_count": 9012,
+  "queries_sha256": "9f5825fa349962b66bc1ce329a321f248e66ce386e16869e7bc7d0f37ef79498",
+  "rust_outputs_sha256": "4778aefd57531c7247e356811a2602eede489125dbe66445eade8dff4b9459c6",
+  "functions_tested": 30,
+  "widths": [
+    32,
+    64
+  ],
+  "comparisons": 9012,
+  "exact_bit_matches": 9012,
+  "mismatches": 0,
+  "per_function": {
+    "ceilf": {
+      "width": 32,
+      "comparisons": 54,
+      "exact_bit_matches": 54,
+      "mismatches": 0,
+      "output_sha256": "803f791c1f389e1a4d49d2070d283d4a2ca48db63fd7d5590415305c947ea560"
+    },
+    "ceil": {
+      "width": 64,
+      "comparisons": 54,
+      "exact_bit_matches": 54,
+      "mismatches": 0,
+      "output_sha256": "d867301bcd0e808b8c534841865769cf2697279220942f4d950415177eec37d4"
+    },
+    "copysignf": {
+      "width": 32,
+      "comparisons": 516,
+      "exact_bit_matches": 516,
+      "mismatches": 0,
+      "output_sha256": "cc734526aac67ff19ab9b0d50a8a404c1bd8e0fec0f74bbc09c06eaf571c41c4"
+    },
+    "copysign": {
+      "width": 64,
+      "comparisons": 516,
+      "exact_bit_matches": 516,
+      "mismatches": 0,
+      "output_sha256": "02ff1b9d6690b30f15c67551576c060b452dac9fae4b84832126b4fe8e273576"
+    },
+    "fabsf": {
+      "width": 32,
+      "comparisons": 54,
+      "exact_bit_matches": 54,
+      "mismatches": 0,
+      "output_sha256": "1b2c2f861759463fed7d5dafd7cbb52f22e7003ba41a12e4b8237b7c1e8b3826"
+    },
+    "fabs": {
+      "width": 64,
+      "comparisons": 54,
+      "exact_bit_matches": 54,
+      "mismatches": 0,
+      "output_sha256": "0d83f13a82dfcbf493d009cdf333de200b76e0023515c2ea7dd2c75311124a7d"
+    },
+    "floor": {
+      "width": 64,
+      "comparisons": 54,
+      "exact_bit_matches": 54,
+      "mismatches": 0,
+      "output_sha256": "2f86aeb4f2ca69ffb7d12ea4948b48399ef2dd03d004287d4d20de07db2358d7"
+    },
+    "floorf": {
+      "width": 32,
+      "comparisons": 54,
+      "exact_bit_matches": 54,
+      "mismatches": 0,
+      "output_sha256": "b835e085d8dd4207053b3bf8692c1561f8ce79f1f332716a15f11676bca97ed3"
+    },
+    "fminf": {
+      "width": 32,
+      "comparisons": 516,
+      "exact_bit_matches": 516,
+      "mismatches": 0,
+      "output_sha256": "b04c3d1f9f539dcacac5d7831d81e127a3892a9a134b44a16653e1c2535a09a1"
+    },
+    "fmin": {
+      "width": 64,
+      "comparisons": 516,
+      "exact_bit_matches": 516,
+      "mismatches": 0,
+      "output_sha256": "d4ba52eab27441107717c75da487b71a65f2bd1825c97862e0fdc11e5eeabb52"
+    },
+    "fmaxf": {
+      "width": 32,
+      "comparisons": 516,
+      "exact_bit_matches": 516,
+      "mismatches": 0,
+      "output_sha256": "7de18e85e16f4fbbc99f326477c6b6889c554139fb3319a5c8053db8fbf89dbc"
+    },
+    "fmax": {
+      "width": 64,
+      "comparisons": 516,
+      "exact_bit_matches": 516,
+      "mismatches": 0,
+      "output_sha256": "59f26a0d5a09a17a57e9c106eddc4b8bf44d115129fe3b61aaab23087644578a"
+    },
+    "fminimum": {
+      "width": 64,
+      "comparisons": 516,
+      "exact_bit_matches": 516,
+      "mismatches": 0,
+      "output_sha256": "bcb0c400945fa4da6cd69f8396f1b58f50943b599822a8234fd8e0388bd6ac36"
+    },
+    "fminimumf": {
+      "width": 32,
+      "comparisons": 516,
+      "exact_bit_matches": 516,
+      "mismatches": 0,
+      "output_sha256": "20a926fc0c24533a3e6fc4b8e53a5f9e44a25881607abd72b512f33e4daa8dd8"
+    },
+    "fmaximumf": {
+      "width": 32,
+      "comparisons": 516,
+      "exact_bit_matches": 516,
+      "mismatches": 0,
+      "output_sha256": "95063312958734d8bb525357ce6e1b7a6c7eb470d04bc8bcdd7704b1b39ce3b2"
+    },
+    "fmaximum": {
+      "width": 64,
+      "comparisons": 516,
+      "exact_bit_matches": 516,
+      "mismatches": 0,
+      "output_sha256": "ad0ffac466826fc824ebc3b22bac5a7964d800b0dd9cf447792842e0792b86a3"
+    },
+    "fminimum_numf": {
+      "width": 32,
+      "comparisons": 516,
+      "exact_bit_matches": 516,
+      "mismatches": 0,
+      "output_sha256": "224bd7ad93c7ab05cb82a6b9b785bcfbb23d495e809aa04ec1ab8761b8d1359c"
+    },
+    "fminimum_num": {
+      "width": 64,
+      "comparisons": 516,
+      "exact_bit_matches": 516,
+      "mismatches": 0,
+      "output_sha256": "9b2f21944df48f2886c9066c77dcf62fd79c535320da56da18b26d0a16af09c3"
+    },
+    "fmaximum_numf": {
+      "width": 32,
+      "comparisons": 516,
+      "exact_bit_matches": 516,
+      "mismatches": 0,
+      "output_sha256": "d9d88583ff949eb15ac93691dd134ef82a50da9bb02f8f75bf432cb1e0b95bc7"
+    },
+    "fmaximum_num": {
+      "width": 64,
+      "comparisons": 516,
+      "exact_bit_matches": 516,
+      "mismatches": 0,
+      "output_sha256": "96a1dbbeae69eea809a57f489c0f4b84ada7399cf85e0def962b305f453b488d"
+    },
+    "nextafter": {
+      "width": 64,
+      "comparisons": 516,
+      "exact_bit_matches": 516,
+      "mismatches": 0,
+      "output_sha256": "ed171924ee4a27a6c7da124b8078cab523691a134ae0665bc5d4b207094f260e"
+    },
+    "nextafterf": {
+      "width": 32,
+      "comparisons": 516,
+      "exact_bit_matches": 516,
+      "mismatches": 0,
+      "output_sha256": "73703558e60be75d81553030d0ca5b13bb2a497f777425072cf7c56ecab8f23b"
+    },
+    "rintf": {
+      "width": 32,
+      "comparisons": 54,
+      "exact_bit_matches": 54,
+      "mismatches": 0,
+      "output_sha256": "1967681699c743d026472dd2bea4287171ada15e29728dfa863542ca6090dd00"
+    },
+    "rint": {
+      "width": 64,
+      "comparisons": 54,
+      "exact_bit_matches": 54,
+      "mismatches": 0,
+      "output_sha256": "4a262f313141c135cebee1fb018e67182e218c6172878aa065320798b1188f84"
+    },
+    "roundf": {
+      "width": 32,
+      "comparisons": 54,
+      "exact_bit_matches": 54,
+      "mismatches": 0,
+      "output_sha256": "6ea167231f508ed3f6c4e971f325841f33674c0114d589ec06da789a98fc47bb"
+    },
+    "round": {
+      "width": 64,
+      "comparisons": 54,
+      "exact_bit_matches": 54,
+      "mismatches": 0,
+      "output_sha256": "869c7cc4b151a19f1944afbffa250e53b48848bf1b622dfc97e4db06dd4a8a33"
+    },
+    "roundevenf": {
+      "width": 32,
+      "comparisons": 54,
+      "exact_bit_matches": 54,
+      "mismatches": 0,
+      "output_sha256": "1967681699c743d026472dd2bea4287171ada15e29728dfa863542ca6090dd00"
+    },
+    "roundeven": {
+      "width": 64,
+      "comparisons": 54,
+      "exact_bit_matches": 54,
+      "mismatches": 0,
+      "output_sha256": "4a262f313141c135cebee1fb018e67182e218c6172878aa065320798b1188f84"
+    },
+    "truncf": {
+      "width": 32,
+      "comparisons": 54,
+      "exact_bit_matches": 54,
+      "mismatches": 0,
+      "output_sha256": "fd1f3ea592ba497b39e7531f5c34c2e9ddadf8f0cb1c9dea0ecc828c3a86402f"
+    },
+    "trunc": {
+      "width": 64,
+      "comparisons": 54,
+      "exact_bit_matches": 54,
+      "mismatches": 0,
+      "output_sha256": "5e26ad41f444c9792bcfa90b235a86b21179433a88137485a76447163b93b74b"
+    }
+  },
+  "note": "Compiled directly against unmodified rust-lang/libm crate in a temp dir (zero runtime deps; build.rs audited: emits cfg flags only). Includes fractional boundaries, subnormals, signed zeros, infinities, and sNaN/qNaN payloads. The 14 feature-gated f16 candidates (#[cfg(f16_enabled)], unstable-float) are inactive on stable rustc force-soft-floats and are tested separately against a Python IEEE-754 reference."
+}

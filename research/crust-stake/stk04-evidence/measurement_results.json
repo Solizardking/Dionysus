@@ -1,0 +1,81 @@
+{
+  "environment": {
+    "platform": "Linux-7.3.10-300.fc45.x86_64-x86_64-with-glibc2.44",
+    "machine": "x86_64",
+    "processor": "",
+    "python_version": "3.15.3",
+    "python_implementation": "CPython",
+    "hostname_hash": "812628b804adc465"
+  },
+  "sizes": [
+    {
+      "artifact": "stake_model.so",
+      "bytes": 1704,
+      "sha256": "a345411dfc02d1cc5db6bcab27114fe87e3085a061e05314cd90a3c7a5ffe952"
+    }
+  ],
+  "timing_small": {
+    "workload": "python_small",
+    "iterations": 100,
+    "warmup_iterations": 20,
+    "total_seconds": 0.005266311,
+    "mean_seconds": 5.266311e-05,
+    "median_seconds": 5.0827e-05,
+    "stdev_seconds": 7.1640348541738806e-06,
+    "min_seconds": 5.0403e-05,
+    "max_seconds": 9.8688e-05,
+    "operations_per_second": 1898862.4105184823
+  },
+  "timing_large": {
+    "workload": "python_large",
+    "iterations": 50,
+    "warmup_iterations": 10,
+    "total_seconds": 0.026036016,
+    "mean_seconds": 0.00052072032,
+    "median_seconds": 0.0005080485,
+    "stdev_seconds": 4.634421863485349e-05,
+    "min_seconds": 0.00050388,
+    "max_seconds": 0.000732265,
+    "operations_per_second": 1920416.7027705004
+  },
+  "timing_crust": {
+    "workload": "crust_elf_load",
+    "iterations": 50,
+    "warmup_iterations": 10,
+    "total_seconds": 0.000421062,
+    "mean_seconds": 8.42124e-06,
+    "median_seconds": 8.355e-06,
+    "stdev_seconds": 2.751060322486438e-07,
+    "min_seconds": 8.252e-06,
+    "max_seconds": 9.934e-06,
+    "operations_per_second": 118747.35787128737
+  },
+  "comparisons": [
+    {
+      "workload": "elf_size_bytes",
+      "crust_value": 1704,
+      "reference_value": null,
+      "ratio": null,
+      "difference": null,
+      "comparable": false,
+      "notes": "ELF size only; no Python equivalent (Python is interpreted)"
+    },
+    {
+      "workload": "execution_time_seconds",
+      "crust_value": 8.42124e-06,
+      "reference_value": 0.00052072032,
+      "ratio": 0.01617228995403905,
+      "difference": -0.00051229908,
+      "comparable": false,
+      "notes": "NOT directly comparable: Python is interpreted, Crust ELF would need runtime. ELF load time \u2260 execution time."
+    }
+  ],
+  "fixtures_count": 15,
+  "limitations": [
+    "Python timing measures interpreted execution, not native code.",
+    "Crust ELF execution requires runtime (LiteSVM) not available offline.",
+    "ELF load time is not comparable to execution time.",
+    "Sizes are comparable (bytes on disk), timing is not directly comparable.",
+    "This measures synthetic bookkeeping only, not real stake operations."
+  ]
+}

@@ -24,7 +24,7 @@ The template is not ready for provisioning until the maintainer validates isolat
 
 ## Static prototype
 
-Open `prototype/index.html` in a normal browser from a local checkout. It uses only built-in HTML and CSS and a local sample JSON file. No JavaScript, remote resources, authentication, browser agent, external requests or execution. The demo receipt and policy preview are deliberately fictional and cannot approve anything.
+Open `prototype/index.html` in a normal browser from a local checkout. The v0.2 compute workspace uses responsive HTML/CSS, native radio controls for three console views (Terminal, Receipt, Plan), expandable approval information and a local sample JSON file. The terminal is explicitly an illustrative transcript, and all compute/session/telemetry states are disconnected. Template cards are plans, not provisioned resources. No JavaScript, remote resources, authentication, browser agent, external requests or execution. The demo receipt and policy preview are deliberately fictional and cannot approve anything.
 
 Browser Use's documented structured outputs, cost and observability reporting and scoped permission features are future research topics, not capabilities of this prototype. Railway's existing provider configuration remains unchanged.
 
@@ -34,6 +34,6 @@ Browser Use's documented structured outputs, cost and observability reporting an
 
 ## Deliverable and acceptance
 
-First demonstrate a static example page and a receipt viewer with deterministic synthetic data. Verify that a direct human user can read evidence and understand its limitations. The policy model is independent of browser execution; approval in the model does not grant actual permissions. Before expansion, review the security boundary, retention, redaction and consent requirements.
+First demonstrate a static compute workspace and a receipt viewer with deterministic synthetic data. Check desktop and mobile layout, keyboard navigation, all three console views and the sample JSON download before calling the frontend reviewed. Verify that a direct human user can read evidence and understand its limitations. The policy model is independent of browser execution; approval in the model does not grant actual permissions. Before expansion, review the security boundary, retention, redaction and consent requirements.
 
 No template build, cloud execution, deployment, external communication or spending is performed by this proposal. Existing compiler and computer templates remain unchanged.

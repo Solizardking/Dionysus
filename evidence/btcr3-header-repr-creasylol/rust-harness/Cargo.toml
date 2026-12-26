@@ -1,0 +1,9 @@
+[package]
+name = "btcr3-rust-harness"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+bitcoin-primitives = { git = "https://github.com/Solizardking/rust-bitcoin", rev = "8f7d59aeb2d8765d84d76d90d9903ecc659eaf5e" }
+bitcoin-consensus-encoding = { git = "https://github.com/Solizardking/rust-bitcoin", rev = "8f7d59aeb2d8765d84d76d90d9903ecc659eaf5e" }

@@ -1,0 +1,68 @@
+// BTC-R3: bounded inert block-header field representation.
+// Synthetic records only. No validation, consensus, wallet, signing,
+// transaction construction, broadcast, or network behaviour is claimed.
+// Fields are carried as u64 values holding the raw 32-bit patterns.
+
+fn header_len() -> u64 {
+    80
+}
+
+fn fits_u32(value: u64) -> bool {
+    value <= 4294967295
+}
+
+// Version is an i32 in the reference; here only its raw u32 pattern is kept,
+// so every 32-bit pattern (including negative versions) is representable.
+fn valid_version_bits(value: u64) -> bool {
+    fits_u32(value)
+}
+
+fn valid_time(value: u64) -> bool {
+    fits_u32(value)
+}
+
+fn valid_bits(value: u64) -> bool {
+    fits_u32(value)
+}
+
+fn valid_nonce(value: u64) -> bool {
+    fits_u32(value)
+}
+
+fn valid_header_fields(version: u64, time: u64, bits: u64, nonce: u64) -> bool {
+    if valid_version_bits(version) {
+        if valid_time(time) {
+            if valid_bits(bits) {
+                valid_nonce(nonce)
+            } else {
+                false
+            }
+        } else {
+            false
+        }
+    } else {
+        false
+    }
+}
+
+// CompactSize encoded length for a count/length value.
+fn compact_size_len(value: u64) -> u64 {
+    if value <= 252 {
+        1
+    } else {
+        if value <= 65535 {
+            3
+        } else {
+            if value <= 4294967295 {
+                5
+            } else {
+                9
+            }
+        }
+    }
+}
+
+// A header record is exactly 80 bytes; anything else is unsupported here.
+fn supported_header_record_len(len: u64) -> bool {
+    len == 80
+}

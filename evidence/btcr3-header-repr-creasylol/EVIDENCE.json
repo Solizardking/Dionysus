@@ -1,0 +1,13 @@
+{
+  "slot": "BTC-R3",
+  "issue": 553,
+  "scope": "inert synthetic block-header representation + CompactSize lengths",
+  "headers_checked": 538,
+  "compact_values_checked": 12,
+  "python_rust_byte_identical": 538,
+  "crust_model_checks": "all passed",
+  "negative_controls": "79-byte and 81-byte records refused by Python and rust-bitcoin; out-of-u32 fields refused by Crust model",
+  "encoded_headers_sha256": "24f672cd74e7dcf2c169f0b932457217dc920e4fde75f8d6c53d117fc59e1a26",
+  "pinned_rust_bitcoin": "8f7d59aeb2d8765d84d76d90d9903ecc659eaf5e",
+  "result": "PASS"
+}

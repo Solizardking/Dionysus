@@ -11,6 +11,7 @@ Our goal: turn small, precise claims into reproducible evidence that another dev
 - [SVMN-0002: Which post-quantum signatures fit in a Solana transaction?](notes/svmn-0002-pq-signature-sizes/README.md): a worked example with Lean theorems, checked in CI.
 - [SVMN-0332: Can identical host objects come from different source bytes?](notes/svmn-0332-host-provenance/README.md) Two clean builds, a comment-only control and a strict JSON reader.
 - [SVMN-0333: Exact fee rounding](notes/svmn-0333-exact-fee-rounding/README.md): integer conservation and a rational oracle.
+- [SVMN-0334: Portable checked arithmetic — do Linux and macOS agree?](notes/svmn-0334-portable-checked-arithmetic/README.md): 146,344 checked add/sub cases compared across Linux and macOS host builds.
 - [SVMN-0335: Can a claim index keep model, compiled-program, fixture and author-reported evidence from borrowing each other's strength?](notes/svmn-0335-evidence-taxonomy/README.md): a stdlib claim-index validator over eight pinned citations and six broken controls.
 - [Bounties](BOUNTIES.md): five owner-approved research slots.
 - [Research wave snapshot](research-wave.json): conditional activations, public issue references and review status. MCP clients can discover `crust_svm_research_wave` after deployment. The linked issues control current status; the snapshot does not certify proofs or payouts.

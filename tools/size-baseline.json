@@ -128,6 +128,27 @@
     },
     {
       "artifact": "elf",
+      "id": "program:rescue_refund",
+      "kind": "program",
+      "network_scoped": true,
+      "source": "examples/programs/rescue_refund.crust",
+      "targets": {
+        "both": {
+          "sha256": "9e6f1b17bdebe5baaf51278afa5dbb441fb5ef162ae4c36e3b6b84a936cf6a77",
+          "size": 7744
+        },
+        "devnet": {
+          "sha256": "9e6f1b17bdebe5baaf51278afa5dbb441fb5ef162ae4c36e3b6b84a936cf6a77",
+          "size": 7744
+        },
+        "mainnet": {
+          "sha256": "9e6f1b17bdebe5baaf51278afa5dbb441fb5ef162ae4c36e3b6b84a936cf6a77",
+          "size": 7744
+        }
+      }
+    },
+    {
+      "artifact": "elf",
       "id": "program:shrincs_signer",
       "kind": "program",
       "network_scoped": true,

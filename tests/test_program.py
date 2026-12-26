@@ -326,9 +326,12 @@ class SampledTest(unittest.TestCase):
     # Numbers a program needs before most of its calls can succeed; drawn half the time.
     LIKELY = {"launch_curve.crust": (10**15, 9 * 10**14, 10**12, 10**9)}
     # Programs whose calls need several fields or arguments to agree: the chance of drawing a named field
-    # from its pool of values that fit, instead of at random. A new such program is a new entry here.
+    # from its pool of values that fit, instead of at random. A new such program is a new entry here. For a
+    # key, the pool names an account of the instruction, or holds the key itself.
     FIELD_DRAWS = {"shrincs_signer.crust": (0.8, {"state": (0, 1, 2, 3), "reserved": (5,), "value": (5,), "next": (5, 6),
-                                                 "released_below": (0, 5), "cap": (9,)})}
+                                                 "released_below": (0, 5), "cap": (9,)}),
+                   "rescue_refund.crust": (0.9, {"escrow": ("to",), "mint": (b"m" * 32,), "refunded": (0,), "paid": (0,),
+                                                 "collateral": (1, 5), "deadline": (0, 3), "now": (0, 3, 9)})}
 
     def draw(self, rng, program, ins, likely=(), draws=(0, {})):
         """Mostly valid accounts and values, as (accounts, instruction data)."""
@@ -365,6 +368,10 @@ class SampledTest(unittest.TestCase):
                 for f, t in typ.fields:
                     if t == "key" and f in where and rng.random() < 0.8:
                         data += bytes(32) if kind == "new" else where[f]  # a field named after an account usually refers to it
+                        continue
+                    if t == "key" and f in fields and kind != "new" and rng.random() < chance:
+                        fit = rng.choice(fields[f])
+                        data += fit if isinstance(fit, bytes) else where.get(fit) or key()
                         continue
                     data += bytes(size8(t)) if kind == "new" else key() if t == "key" else struct.pack("<Q", named(f, number))
                 data += bytes(8) if odd() else b""

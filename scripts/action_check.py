@@ -7,6 +7,12 @@ import sys
 import tempfile
 
 
+SECRETS = ("DEPLOYER_KEYPAIR", "PROGRAM_KEYPAIR", "RPC_URL")
+# Inputs that would otherwise be ignored without a word in another mode.
+ONLY = {"PROGRAMS": ("receipt",), "CHECKS": ("receipt",), "FILES": ("receipt",), "NETWORK": ("program",),
+        "OUT_DIR": ("program",), "CLUSTER": ("deploy",), "PROGRAM_ID": ("deploy",), "EXPECTED_SHA256": ("deploy",)}
+
+
 def _workspace_file(workspace, relative, suffixes, label):
     if not relative or Path(relative).is_absolute():
         raise ValueError(f"{label} must be workspace-relative")
@@ -47,13 +53,22 @@ def _receipt(env):
 
 def main():
     mode = os.environ.get("CRUST_ACTION_MODE", "check")
+    # Take the secrets out of the environment first, so that no command started here can inherit them.
+    secrets = {name: os.environ.pop(f"CRUST_ACTION_{name}", "") for name in SECRETS}
+    if mode != "deploy" and any(secrets.values()):
+        raise ValueError("deployer-keypair, program-keypair and rpc-url are only used in deploy mode")
+    for name, modes in ONLY.items():
+        if os.environ.get(f"CRUST_ACTION_{name}") and mode not in modes:
+            raise ValueError(f"{name.lower().replace('_', '-')} is only used in {' or '.join(modes)} mode")
     if mode == "receipt":
         return _receipt(os.environ)
+    if mode in ("program", "deploy"):
+        import action_program
+        if mode == "deploy":
+            return action_program.deploy(os.environ, secrets, _workspace_file)
+        return action_program.program(os.environ, _workspace_file)
     if mode not in {"check", "compile", "gate", "verify-artifact"}:
-        raise ValueError("mode must be check, compile, gate, verify-artifact, or receipt")
-    for name in ("PROGRAMS", "CHECKS", "FILES"):
-        if os.environ.get(f"CRUST_ACTION_{name}"):
-            raise ValueError(f"{name.lower()} is only used in receipt mode")
+        raise ValueError("mode must be check, compile, gate, program, deploy, verify-artifact, or receipt")
     root = Path(__file__).resolve().parents[1]
     env = dict(os.environ)
     for name in ("CRUST_PROVER_URL", "CRUST_PROVER_API_KEY", "CRUST_ARISTOTLE_LIVE",
@@ -142,6 +157,6 @@ def main():
 if __name__ == "__main__":
     try:
         raise SystemExit(main())
-    except (KeyError, ValueError, OSError, subprocess.SubprocessError) as exc:
+    except (KeyError, ValueError, OSError, RuntimeError, subprocess.SubprocessError) as exc:
         print(f"Crust action: {exc}", file=sys.stderr)
         raise SystemExit(2)

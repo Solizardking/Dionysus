@@ -143,6 +143,8 @@ jobs:
 
 The example pins the action to a specific commit. A successful `check` reports `source-check-only` and does not run Lean. The action can also compile specs and prove a built program. For proofs, install `z3-solver` and set `require-proved: 'true'`; without both, a pass is not a proof. See [the action guide](docs/github-action.md).
 
+**Wrote a program in Crust?** One workflow [builds it, proves it and deploys it to a test network](docs/deploy-action.md), then checks that the network holds the exact bytes that were proved.
+
 **No Crust code in your project?** `mode: receipt` works in any Solana repository. It records what each run built, and needs no wallet, key or RPC. [Add it in one step](docs/build-receipt.md#add-it-to-your-repository).
 
 ## What is proved

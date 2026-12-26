@@ -1,0 +1,250 @@
+{
+  "bounty_slot": "SVMN-B05",
+  "checker_verified_bounds": {
+    "domain": {
+      "S": 1000000,
+      "a_range": "0 <= a <= b",
+      "arithmetic": "exact unbounded integers (Z3 Int) encoding floor division",
+      "b_max": 10000000,
+      "b_min": 1,
+      "x_max": 1000000000,
+      "x_min": 0,
+      "y_max": 1000000000,
+      "y_min": 0
+    },
+    "negative_counterexamples": [
+      {
+        "canonical_witness_verified": true,
+        "checker_result": "sat",
+        "id": "N1_naive_one_unit_bound_false",
+        "independently_replayed": true,
+        "kind": "negative_counterexample_witness",
+        "statement": "False claim: |f_Q - f_fp| <= 1 for all (x, y, a, b) in D",
+        "witness": {
+          "S": 1000000,
+          "a": 1,
+          "b": 3,
+          "f_1div": 666667,
+          "f_Q": "2000002/3",
+          "f_Q_minus_f_fp": "4/3",
+          "f_fp": 666666,
+          "w": 333333,
+          "x": 0,
+          "y": 2000002
+        },
+        "witness_selection": "canonical_pinned_and_z3_verified"
+      },
+      {
+        "canonical_witness_verified": true,
+        "checker_result": "sat",
+        "id": "N2_one_sided_floor_false",
+        "independently_replayed": true,
+        "kind": "negative_counterexample_witness",
+        "statement": "False claim: f_fp <= f_Q always holds because both stages use floor division",
+        "witness": {
+          "S": 1000000,
+          "a": 2,
+          "b": 3,
+          "f_1div": 500000,
+          "f_Q": "1500002/3",
+          "f_Q_minus_f_fp": "-1/3",
+          "f_fp": 500001,
+          "w": 666666,
+          "x": 1500002,
+          "y": 0
+        },
+        "witness_selection": "canonical_pinned_and_z3_verified"
+      },
+      {
+        "canonical_witness_verified": true,
+        "checker_result": "sat",
+        "id": "N3_scale_collapse_b_gt_S",
+        "independently_replayed": true,
+        "kind": "negative_counterexample_witness",
+        "statement": "Resolution collapse when b > S and a > 0: w == 0 drops all progress toward y",
+        "witness": {
+          "S": 1000000,
+          "a": 1,
+          "b": 1000001,
+          "f_1div": 0,
+          "f_Q": "1/1000001",
+          "f_Q_minus_f_fp": "1/1000001",
+          "f_fp": 0,
+          "w": 0,
+          "x": 0,
+          "y": 1
+        },
+        "witness_selection": "canonical_pinned_and_z3_verified"
+      },
+      {
+        "canonical_witness_verified": true,
+        "checker_result": "sat",
+        "id": "N4_second_stage_tail_necessary",
+        "independently_replayed": true,
+        "kind": "negative_counterexample_witness",
+        "statement": "False claim: for y >= x, f_Q - f_fp <= ((b - 1) / b) * (y - x) / S (dropping (S-1)/S)",
+        "witness": {
+          "S": 1000000,
+          "a": 1,
+          "b": 2,
+          "f_1div": 0,
+          "f_Q": "1/2",
+          "f_Q_minus_f_fp": "1/2",
+          "f_fp": 0,
+          "w": 500000,
+          "x": 0,
+          "y": 1
+        },
+        "witness_selection": "canonical_pinned_and_z3_verified"
+      }
+    ],
+    "status": "proved_within_declared_domain",
+    "universal_bounds": [
+      {
+        "checker_result": "unsat",
+        "id": "B1_single_div_error",
+        "kind": "universal_bound_refutation",
+        "statement": "0 <= f_Q - f_1div <= (b - 1) / b",
+        "verified": true
+      },
+      {
+        "checker_result": "unsat",
+        "id": "B2_upper_signed",
+        "kind": "universal_bound_refutation",
+        "statement": "f_Q - f_fp <= ((b - 1) / b) * (y - x) / S + (S - 1) / S when y >= x, else (S - 1) / S",
+        "verified": true
+      },
+      {
+        "checker_result": "unsat",
+        "id": "B2_lower_signed",
+        "kind": "universal_bound_refutation",
+        "statement": "f_Q - f_fp >= 0 when y >= x, else -((b - 1) / b) * (x - y) / S",
+        "verified": true
+      },
+      {
+        "checker_result": "unsat",
+        "id": "B2_symmetric",
+        "kind": "universal_bound_refutation",
+        "statement": "|f_Q - f_fp| <= ((b - 1) * |y - x|) / (b * S) + (S - 1) / S",
+        "verified": true
+      },
+      {
+        "checker_result": "unsat",
+        "id": "B2_equal_endpoints_exact",
+        "kind": "universal_bound_refutation",
+        "statement": "x == y => f_fp == f_Q (error is exactly 0)",
+        "verified": true
+      },
+      {
+        "checker_result": "unsat",
+        "id": "B3_convex_range",
+        "kind": "universal_bound_refutation",
+        "statement": "min(x, y) <= f_fp(x, y, a, b) <= max(x, y)",
+        "verified": true
+      },
+      {
+        "checker_result": "unsat",
+        "id": "B4_fp_vs_1div_equiv",
+        "kind": "universal_bound_refutation",
+        "statement": "|f_1div - f_fp| <= ((b - 1) * |y - x|) / (b * S) + max((S - 1)/S, (b - 1)/b)",
+        "verified": true
+      },
+      {
+        "checker_result": "unsat",
+        "id": "B5_u64_intermediates_fit",
+        "kind": "universal_bound_refutation",
+        "statement": "a*S <= U64_MAX and (S-w)*x + w*y <= U64_MAX and (b-a)*x + a*y <= U64_MAX",
+        "verified": true
+      }
+    ],
+    "universal_bounds_total": 8,
+    "universal_bounds_verified": 8,
+    "z3_version": "5.5.0"
+  },
+  "exhaustive_finite_checks": {
+    "b2_bound_violations": 0,
+    "b4_bound_violations": 0,
+    "b_range": [
+      1,
+      10
+    ],
+    "cases_checked": 1040,
+    "error_gt_1_count": 12,
+    "exhaustive_only_within_small_grid": true,
+    "max_observed_abs_error": "5/3",
+    "max_observed_error_to_bound_ratio": "0.970874",
+    "overestimate_count_f_fp_gt_f_Q": 36,
+    "scale_S": 100,
+    "worst_case_observed": {
+      "S": 100,
+      "a": 8,
+      "abs_err": "5/3",
+      "b": 9,
+      "bound_b2": "109/60",
+      "f_Q": "269/3",
+      "f_fp": 88,
+      "x": 7,
+      "y": 100
+    },
+    "x_values": [
+      0,
+      1,
+      7,
+      100
+    ],
+    "y_values": [
+      0,
+      1,
+      7,
+      100
+    ]
+  },
+  "kernel_spec": {
+    "exact_rational": "f_Q(x, y, a, b) = ((b - a) * x + a * y) / b over Q",
+    "fixed_scale_S": 1000000,
+    "single_div": "f_1div(x, y, a, b) = ((b - a) * x + a * y) // b",
+    "two_stage_fixed_point": "w = (a * S) // b; f_fp(x, y, a, b) = ((S - w) * x + w * y) // S"
+  },
+  "note_id": "SVMN-0007",
+  "python_minimum": "3.10",
+  "sampled_tests": {
+    "b2_bound_violations": 0,
+    "b4_bound_violations": 0,
+    "error_gt_1_count": 1761,
+    "max_observed_abs_error": "901891091/903964",
+    "max_observed_abs_error_decimal_approx": "997.7069",
+    "max_observed_error_to_bound_ratio": "0.999994",
+    "mix": "25% uniform, 25% high-contrast endpoints, 25% small-b ratios, 25% scale-collapse b>S",
+    "note": "Sampled tests are empirical spot-checks only and do not establish universal bounds.",
+    "overestimate_count_f_fp_gt_f_Q": 887,
+    "prng": "SplitMix64",
+    "samples_checked": 2000,
+    "scale_collapse_hits": 137,
+    "seed": 20261224,
+    "worst_case_observed": {
+      "S": 1000000,
+      "a": 370571,
+      "abs_err": "901891091/903964",
+      "abs_err_decimal_approx": "997.7069",
+      "b": 903964,
+      "bound_b2": "904865662293279/903964000000",
+      "f_Q": "370571054324931/903964",
+      "f_fp": 409939060,
+      "sample_index": 1609,
+      "w": 409939,
+      "x": 650,
+      "y": 999999211
+    }
+  },
+  "schema": "crust/svmn-b05-receipt/v1",
+  "sources": {
+    "kernel_check.py": "93ce992a1879d896829b7b4f95ba6114e083f81381ff702806b694468fb52a18"
+  },
+  "title": "Bounded numerical equivalence for a synthetic 2-stage fixed-point kernel",
+  "unproved_or_out_of_scope": [
+    "No proof for arbitrary symbolic scale S or unbounded x, y, b beyond domain D.",
+    "No compiled sBPF / Solana VM / Clarity bytecode equivalence theorem.",
+    "No floating-point (IEEE-754) error model; exact rational and integer floor division only.",
+    "No financial execution, fee model, AMM curve, oracle feed, or mainnet liquidity claim."
+  ]
+}

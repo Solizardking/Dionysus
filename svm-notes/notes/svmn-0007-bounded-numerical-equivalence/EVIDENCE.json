@@ -1,0 +1,161 @@
+{
+  "schema": "crust/svm-note-evidence/v1",
+  "note_id": "SVMN-0007",
+  "bounty_slot": "SVMN-B05",
+  "source_commit": "4056fca86b2b4eec3fa06daf40b34d0c0de42a72",
+  "toolchain": {
+    "compiler": "python>=3.10 (stdlib fractions; recorded on Python 3.14)",
+    "prover": "z3-solver==5.5.0",
+    "vm": null
+  },
+  "claims": [
+    {
+      "id": "B1_single_div_error",
+      "claim_class": "checker_verified_bound",
+      "statement": "For all (x, y, a, b) in domain D, 0 <= f_Q - f_1div <= (b - 1) / b.",
+      "checker": "z3-solver 5.5.0 (unsat counterexample query)",
+      "status": "proved_within_declared_domain"
+    },
+    {
+      "id": "B2_upper_signed",
+      "claim_class": "checker_verified_bound",
+      "statement": "For all (x, y, a, b) in D, f_Q - f_fp <= ((b - 1) / b) * (y - x) / S + (S - 1) / S when y >= x, else (S - 1) / S.",
+      "checker": "z3-solver 5.5.0 (unsat counterexample query)",
+      "status": "proved_within_declared_domain"
+    },
+    {
+      "id": "B2_lower_signed",
+      "claim_class": "checker_verified_bound",
+      "statement": "For all (x, y, a, b) in D, f_Q - f_fp >= 0 when y >= x, else -((b - 1) / b) * (x - y) / S.",
+      "checker": "z3-solver 5.5.0 (unsat counterexample query)",
+      "status": "proved_within_declared_domain"
+    },
+    {
+      "id": "B2_symmetric",
+      "claim_class": "checker_verified_bound",
+      "statement": "For all (x, y, a, b) in D, |f_Q - f_fp| <= ((b - 1) * |y - x|) / (b * S) + (S - 1) / S.",
+      "checker": "z3-solver 5.5.0 (unsat counterexample query)",
+      "status": "proved_within_declared_domain"
+    },
+    {
+      "id": "B2_equal_endpoints_exact",
+      "claim_class": "checker_verified_bound",
+      "statement": "For all (x, y, a, b) in D with x == y, f_fp == f_Q (error is exactly 0).",
+      "checker": "z3-solver 5.5.0 (unsat counterexample query)",
+      "status": "proved_within_declared_domain"
+    },
+    {
+      "id": "B3_convex_range",
+      "claim_class": "checker_verified_bound",
+      "statement": "For all (x, y, a, b) in D, min(x, y) <= f_fp(x, y, a, b) <= max(x, y).",
+      "checker": "z3-solver 5.5.0 (unsat counterexample query)",
+      "status": "proved_within_declared_domain"
+    },
+    {
+      "id": "B4_fp_vs_1div_equiv",
+      "claim_class": "checker_verified_bound",
+      "statement": "For all (x, y, a, b) in D, |f_1div - f_fp| <= ((b - 1) * |y - x|) / (b * S) + max((S - 1)/S, (b - 1)/b).",
+      "checker": "z3-solver 5.5.0 (unsat counterexample query)",
+      "status": "proved_within_declared_domain"
+    },
+    {
+      "id": "B5_u64_intermediates_fit",
+      "claim_class": "checker_verified_bound",
+      "statement": "For all (x, y, a, b) in D, a*S, (S - w)*x + w*y, and (b - a)*x + a*y all fit in unsigned 64-bit integers (<= 2^64 - 1).",
+      "checker": "z3-solver 5.5.0 (unsat counterexample query)",
+      "status": "proved_within_declared_domain"
+    },
+    {
+      "id": "N1_naive_one_unit_bound_false",
+      "claim_class": "negative_counterexample",
+      "statement": "Refuted: naive claim |f_Q - f_fp| <= 1 fails in D (canonical witness: x=0, y=2000002, a=1, b=3, f_Q=2000002/3, f_fp=666666, err=4/3).",
+      "checker": "z3-solver 5.5.0 (unconstrained sat existence + pinned canonical sat) + fractions.Fraction replay",
+      "status": "refuted_with_witness"
+    },
+    {
+      "id": "N2_one_sided_floor_false",
+      "claim_class": "negative_counterexample",
+      "statement": "Refuted: naive claim f_fp <= f_Q fails when y < x despite two floor divisions (canonical witness: x=1500002, y=0, a=2, b=3, f_fp=500001 > f_Q=1500002/3, err=-1/3).",
+      "checker": "z3-solver 5.5.0 (unconstrained sat existence + pinned canonical sat) + fractions.Fraction replay",
+      "status": "refuted_with_witness"
+    },
+    {
+      "id": "N3_scale_collapse_b_gt_S",
+      "claim_class": "negative_counterexample",
+      "statement": "Confirmed: when b > S and a > 0, weight quantization collapses to w=0 (canonical witness: x=0, y=1, a=1, b=1000001, f_fp=0 < f_Q=1/1000001).",
+      "checker": "z3-solver 5.5.0 (unconstrained sat existence + pinned canonical sat) + fractions.Fraction replay",
+      "status": "witnessed"
+    },
+    {
+      "id": "N4_second_stage_tail_necessary",
+      "claim_class": "negative_counterexample",
+      "statement": "Refuted: dropping the (S - 1)/S tail from B2_upper fails for y >= x (canonical witness: x=0, y=1, a=1, b=2, w=500000, f_fp=0, err=1/2 > 1/2000000).",
+      "checker": "z3-solver 5.5.0 (unconstrained sat existence + pinned canonical sat) + fractions.Fraction replay",
+      "status": "refuted_with_witness"
+    },
+    {
+      "id": "G1_small_grid_exhaustive",
+      "claim_class": "exhaustive_finite_check",
+      "statement": "Complete check over S=100, x in {0,1,7,100}, y in {0,1,7,100}, b in [1,10], a in [0,b] (1,040 tuples): 0 B2/B4 violations, 36 overestimates, 12 errors > 1, max ratio 0.970874.",
+      "checker": "python fractions.Fraction",
+      "status": "passed"
+    },
+    {
+      "id": "S1_sampled_domain_D",
+      "claim_class": "sampled_test",
+      "statement": "Deterministic SplitMix64(20261224) 2,000-sample spot-check in D: 0 B2/B4 violations, 887 overestimates, 1,761 errors > 1, 137 scale-collapse hits, max |err|=901891091/903964 (~997.7069), max error/bound ratio 0.999994.",
+      "checker": "python fractions.Fraction (empirical only; not a universal proof)",
+      "status": "passed"
+    },
+    {
+      "id": "U1_unbounded_general_S",
+      "claim_class": "unproved",
+      "statement": "No mechanized proof for arbitrary symbolic scale S or unbounded x, y, b beyond domain D.",
+      "checker": null,
+      "status": "not_proved"
+    },
+    {
+      "id": "U2_compiled_vm_equivalence",
+      "claim_class": "unproved",
+      "statement": "No compiled sBPF / Solana VM / Clarity bytecode equivalence theorem.",
+      "checker": null,
+      "status": "not_proved"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "svm-notes/notes/svmn-0007-bounded-numerical-equivalence/kernel_check.py",
+      "role": "checker_and_harness",
+      "sha256": "93ce992a1879d896829b7b4f95ba6114e083f81381ff702806b694468fb52a18"
+    },
+    {
+      "path": "svm-notes/notes/svmn-0007-bounded-numerical-equivalence/results/receipt.json",
+      "role": "deterministic_receipt",
+      "sha256": "c7423445176599b3f7d800be4dfa5046e41baab727bd266dd77eea324ed04761"
+    }
+  ],
+  "reproduction": {
+    "commands": [
+      "python3 -m pip install z3-solver==5.5.0",
+      "python3 svm-notes/notes/svmn-0007-bounded-numerical-equivalence/kernel_check.py > /tmp/svmn-0007-receipt.json",
+      "diff -u svm-notes/notes/svmn-0007-bounded-numerical-equivalence/results/receipt.json /tmp/svmn-0007-receipt.json"
+    ],
+    "corpus": "Domain D (S=10^6, x,y in [0,10^9], b in [1,10^7], 0<=a<=b) + small grid (S=100, 1,040 tuples) + 2,000 SplitMix64 samples",
+    "seed": 20261224,
+    "status": "passed",
+    "passed": 14,
+    "total": 14
+  },
+  "independent_review": {
+    "status": "pending",
+    "reviewer": null
+  },
+  "limitations": [
+    "Universal Z3 bounds apply strictly to fixed scale S=1000000 and declared finite integer domain D (not arbitrary symbolic S or unbounded integers).",
+    "No compiled sBPF, Solana VM, or Clarity bytecode equivalence is proved; this note checks the exact mathematical integer specification only.",
+    "No IEEE-754 floating-point error model is analyzed; only exact rational arithmetic and non-negative integer floor division.",
+    "Sampled tests (SplitMix64, 2,000 tuples) are empirical spot-checks only and never establish universal bounds.",
+    "No financial execution, AMM curve, oracle feed, fee routing, wallet keys, or mainnet claim.",
+    "Independent maintainer review and clean-checkout reproduction remain pending."
+  ]
+}

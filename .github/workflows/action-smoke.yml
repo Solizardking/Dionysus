@@ -4,6 +4,7 @@ on:
     paths:
       - action.yml
       - scripts/action_check.py
+      - scripts/action_program.py
       - scripts/build_receipt.py
       - verify/abi.py
       - verify/artifact.py

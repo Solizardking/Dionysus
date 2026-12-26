@@ -1,7 +1,8 @@
 # Crust Model Check for GitHub Actions
 
 The action needs Python 3.10+ and Bash. Check and compile use no prover,
-service token, wallet, or network. Gate additionally requires Lean 4.36.0
+service token, wallet, or network. Only deploy mode takes a key, and only
+for a test network. Gate additionally requires Lean 4.36.0
 preinstalled on the runner; it only runs the frozen corpus bundled with
 the action, never Lean text supplied by the caller's workspace.
 
@@ -42,12 +43,17 @@ Those labels are not an on-chain verification claim.
 `receipt` records what any Solana repository built, whether or not it uses
 Crust. See [build-receipt.md](build-receipt.md).
 
-Use an ordinary pull_request job with minimal permissions and no secrets.
+Use an ordinary pull_request job with minimal permissions and no secrets. The
+one exception is the separate deploy job in [Build and deploy](deploy-action.md).
+
+**To build, prove and deploy your own Solana program, start with [Build and deploy](deploy-action.md).**
 
 ## Modes
 
 | Mode | What to supply | What success means |
 | --- | --- | --- |
+| `program` | One or more `.crust` programs in `spec` | Every rule in every program was proved. The program, IDL, clients and receipts are in `package-dir`. See [Build and deploy](deploy-action.md). |
+| `deploy` | A program from `program` mode in `artifact`, and a test network in `cluster` | The network holds exactly the bytes that were proved. |
 | `check` (default) | A workspace-relative `.crust` path in `spec` | The source passed validation. |
 | `compile` | `spec` and `chain` from `solana`, `bitcoin`, `ethereum`, `zcash` or `cardano` | A model package is available at `steps.crust.outputs.package-dir`. Proofs are still pending. |
 | `gate` | Install Lean 4.36.0 first. Omit `spec` and `chain`. | The action's bundled examples passed. This does not check your project's specs. |

@@ -886,6 +886,7 @@ def _cmd_solana(args) -> int:
                 program_keypair=prog_kp,
                 confirm_mainnet=args.confirm_mainnet,
                 rpc_url_override=args.rpc_url,
+                program_id=args.program_id,
             )
             print(json.dumps(res, indent=2))
             return 0
@@ -1489,7 +1490,9 @@ def main(argv=None) -> int:
     a.add_argument("program", type=Path)
     a.add_argument("--cluster", choices=["edgenet", "devnet", "mainnet-beta"], default="edgenet")
     a.add_argument("--keypair", type=Path, default=None)
-    a.add_argument("--program-keypair", type=Path, default=None)
+    which = a.add_mutually_exclusive_group()
+    which.add_argument("--program-keypair", type=Path, default=None, help="address for a new program, or one to upgrade")
+    which.add_argument("--program-id", default=None, help="address of an existing program to upgrade")
     a.add_argument("--rpc-url", default=None)
     a.add_argument("--confirm-mainnet", action="store_true")
     a.set_defaults(func=_cmd_solana)

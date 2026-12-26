@@ -49,7 +49,7 @@ Only the owner publishes a release.
    python3 scripts/make_release.py
    ```
 
-3. Tag that commit `v0.1.0` and create a GitHub prerelease with those three files. Do not move the tag afterwards. The older `v.1.0` and `v.2.0` tags are releases of the GitHub Action, not of the compiler.
+3. Tag that commit `v0.1.0` and create a GitHub prerelease with those three files. Do not move the tag afterwards. The older `v.1.0` and `v.2.0` tags are releases of the GitHub Action, not of the compiler, and so is `v.3.0`: see [Action releases](#4-action-releases).
 4. In a follow-up pull request, set `RELEASE="v0.1.0"` and `RELEASE_COMMIT="<the full commit>"` in `install.sh`, and copy it to `site/install.sh`. From then on the installer gives everyone that exact commit instead of `main`.
 5. Run the installer on a clean machine and check that `crust --version` prints the version and the commit.
 
@@ -58,3 +58,13 @@ Only the owner publishes a release.
 - **Packages on PyPI and npm.** The SDK runs from an install or a checkout.
 - **Single-file binaries and the VS Code package.** They have [their own gate and license](release/PUBLISH.md).
 - **Mainnet or real funds.** That waits for an [independent review](docs/audit-guide.md). A proof covers the rules written in a program, under the assumptions in its receipt.
+
+## 4. Action releases
+
+The action has its own tags (`v.1.0`, `v.2.0`, `v.3.0`). For `v.3.0`:
+
+1. Wait for the [Crust program](.github/workflows/crust-program.yml) and [action smoke](.github/workflows/action-smoke.yml) workflows to pass on the exact `main` commit. A job that never started is not a pass.
+2. Start **Crust program** by hand with `devnet`, once with a new address and once more, and check that the second run reports `unchanged`.
+3. Write the notes from that commit, so the bounty lists are current: `python3 scripts/release_notes.py v.3.0 --out notes.md`
+4. Tag the commit, publish the release with those notes, and tick the Marketplace option. Do not move the tag afterwards.
+5. In a follow-up pull request, pin that commit in `README.md`, `docs/` and `examples/github-action/crust-program.yml`.

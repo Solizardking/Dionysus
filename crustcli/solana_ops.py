@@ -695,6 +695,31 @@ def _redact(text: str, *secrets: str) -> str:
     return re.sub(r"(?m)^(?:[a-z]+ ){11,23}[a-z]+$", "[seed phrase removed]", text)
 
 
+def _run_cli(cmd: list[str], timeout: int) -> subprocess.CompletedProcess:
+    try:
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        # The original error prints the whole command, and the RPC URL in it can hold an API key.
+        raise RuntimeError(f"The Solana CLI did not finish within {timeout} seconds. Check the program address "
+                           "before trying again: the transaction may still have landed.") from None
+
+
+def dump_program(program_id: str, rpc_url: str) -> bytes:
+    """The program's bytes as the chain holds them now. They can end in zero padding."""
+    program_id, rpc_url = _validate_pubkey(program_id), _valid_rpc_url(rpc_url)
+    solana_bin = _find_solana_cli()
+    if not solana_bin:
+        raise RuntimeError("The Solana CLI is not installed here, so the deployed bytes cannot be read.")
+    with tempfile.TemporaryDirectory(prefix="crust-sol-dump-") as tmp:
+        out = Path(tmp) / "onchain.so"
+        proc = _run_cli([solana_bin, "program", "dump", program_id, str(out), "--url", rpc_url], 120)
+        if proc.returncode != 0:
+            query = urlparse(rpc_url).query
+            detail = _redact(proc.stderr or proc.stdout, rpc_url, query, *(v.partition("=")[2] for v in query.split("&")))
+            raise RuntimeError(f"solana program dump failed (exit {proc.returncode}): {detail[-800:]}")
+        return out.read_bytes()
+
+
 def deploy_program(
     elf_bytes: bytes,
     cluster: str,
@@ -702,8 +727,16 @@ def deploy_program(
     program_keypair=None,
     confirm_mainnet: bool = False,
     rpc_url_override: str | None = None,
+    program_id: str | None = None,
 ) -> dict:
-    """Deploy a compiled native sBPF ELF program to Solana EdgeNet, Devnet, or Mainnet-beta."""
+    """Deploy a compiled native sBPF ELF program to Solana EdgeNet, Devnet, or Mainnet-beta.
+
+    ``program_keypair`` picks the address of a new program. ``program_id`` upgrades an existing one.
+    """
+    if program_id is not None:
+        if program_keypair is not None:
+            raise ValueError("Give program_keypair or program_id, not both.")
+        program_id = _validate_pubkey(program_id)
     elf_info = inspect_elf(elf_bytes)
     if not elf_info["valid_sbpf"]:
         raise ValueError(f"ELF binary is not a valid Solana sBPF image ({elf_info['machine']}).")
@@ -754,8 +787,10 @@ def deploy_program(
                 prog_path.write_text(json.dumps(_parse_keypair_input(program_keypair)), encoding="utf-8")
                 os.chmod(prog_path, 0o600)
                 cmd += ["--program-id", str(prog_path)]
+            elif program_id is not None:
+                cmd += ["--program-id", program_id]
 
-            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+            proc = _run_cli(cmd, 180)
             query = urlparse(effective_cli_url).query
             secrets = (effective_cli_url, query, *(v.partition("=")[2] for v in query.split("&")), tracker_key)
             stdout, stderr = _redact(proc.stdout, *secrets), _redact(proc.stderr, *secrets)

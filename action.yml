@@ -1,21 +1,21 @@
 name: Crust Model Check
-description: Check Crust specs and prove Solana sBPF programs against a declared ABI and spec, in CI.
+description: Build, prove and deploy Solana programs written in Crust, and check any Solana build, in CI.
 author: Solana Clawd
 branding:
   icon: check-circle
   color: purple
 inputs:
   mode:
-    description: check, compile, gate, verify-artifact, or receipt. Gate runs only the action's bundled examples. verify-artifact is opt-in and checks an sBPF ELF. receipt records what any Solana repository built, with no wallet or network.
+    description: program, deploy, check, compile, gate, verify-artifact, or receipt. program builds and proves Solana programs written in Crust. deploy sends one proved program to a test network and reads it back. Gate runs only the action's bundled examples. verify-artifact is opt-in and checks an sBPF ELF. receipt records what any Solana repository built, with no wallet or network.
     default: check
   spec:
-    description: Workspace-relative Crust file for check or compile. Optional Crust profile hint for verify-artifact.
+    description: Workspace-relative Crust file for check or compile. For program mode, one or more Crust programs, one per line. Optional Crust profile hint for verify-artifact.
     default: ''
   chain:
     description: Target for compile mode (solana, bitcoin, ethereum, zcash, or cardano).
     default: ''
   artifact:
-    description: Workspace-relative sBPF .so or ELF path for verify-artifact mode.
+    description: Workspace-relative sBPF .so or ELF path for verify-artifact mode. For deploy mode, a .so from program mode with its .proof.json beside it.
     default: ''
   abi:
     description: ABI profile name or workspace-relative layout JSON for verify-artifact mode.
@@ -38,19 +38,58 @@ inputs:
   files:
     description: Optional extra workspace-relative files to hash in receipt mode, one per line. Root lock and toolchain files are always included.
     default: ''
+  network:
+    description: For program mode, the network layout to build and prove (both, devnet, or mainnet). Empty means both.
+    default: ''
+  optimize:
+    description: For program mode, true builds for fewer compute units. The proof covers the optimized bytes.
+    default: 'false'
+  out-dir:
+    description: For program mode, the workspace-relative folder for the results. Empty means target/deploy.
+    default: ''
+  cluster:
+    description: For deploy mode, localnet, edgenet, or devnet. localnet is a rehearsal on a throwaway validator and needs no key. Mainnet is refused.
+    default: ''
+  expected-sha256:
+    description: For deploy mode, the sha256 output of the job that built the program. Required for edgenet and devnet.
+    default: ''
+  program-id:
+    description: For deploy mode, the address of an existing program to upgrade. Use this or program-keypair.
+    default: ''
+  deployer-keypair:
+    description: For deploy mode, a secret with the keypair that pays and holds the upgrade authority, as a JSON array or base64. Use a test key.
+    default: ''
+  program-keypair:
+    description: For deploy mode, a secret with the keypair whose public key is the program's address. Works for the first deployment and for upgrades.
+    default: ''
+  rpc-url:
+    description: For deploy mode, an optional secret with your own https RPC URL. It must serve the chosen cluster.
+    default: ''
 outputs:
   fidelity:
     description: Evidence category for the selected mode. See the receipt for artifact scope.
     value: ${{ steps.run.outputs.fidelity }}
   package-dir:
-    description: Temporary verification-package directory from compile mode.
+    description: Folder with the results of compile, program, or deploy mode.
     value: ${{ steps.run.outputs.package-dir }}
   receipt:
-    description: Path to the JSON receipt from verify-artifact or receipt mode.
+    description: Path to the JSON receipt from verify-artifact, receipt, program, or deploy mode.
     value: ${{ steps.run.outputs.receipt }}
   digest:
-    description: SHA-256 of the receipt file, when receipt mode ran.
+    description: SHA-256 of the receipt file from receipt, program, or deploy mode.
     value: ${{ steps.run.outputs.digest }}
+  program:
+    description: Workspace-relative path of the .so, when program mode built exactly one, or the one deploy mode sent.
+    value: ${{ steps.run.outputs.program }}
+  sha256:
+    description: SHA-256 of that program.
+    value: ${{ steps.run.outputs.sha256 }}
+  program-id:
+    description: The program's address on edgenet or devnet, from deploy mode.
+    value: ${{ steps.run.outputs.program-id }}
+  signature:
+    description: The deployment transaction from deploy mode. Empty when the network already had these bytes.
+    value: ${{ steps.run.outputs.signature }}
 runs:
   using: composite
   steps:
@@ -68,5 +107,14 @@ runs:
         CRUST_ACTION_PROGRAMS: ${{ inputs.programs }}
         CRUST_ACTION_CHECKS: ${{ inputs.checks }}
         CRUST_ACTION_FILES: ${{ inputs.files }}
+        CRUST_ACTION_NETWORK: ${{ inputs.network }}
+        CRUST_ACTION_OPTIMIZE: ${{ inputs.optimize }}
+        CRUST_ACTION_OUT_DIR: ${{ inputs.out-dir }}
+        CRUST_ACTION_CLUSTER: ${{ inputs.cluster }}
+        CRUST_ACTION_EXPECTED_SHA256: ${{ inputs.expected-sha256 }}
+        CRUST_ACTION_PROGRAM_ID: ${{ inputs.program-id }}
+        CRUST_ACTION_DEPLOYER_KEYPAIR: ${{ inputs.deployer-keypair }}
+        CRUST_ACTION_PROGRAM_KEYPAIR: ${{ inputs.program-keypair }}
+        CRUST_ACTION_RPC_URL: ${{ inputs.rpc-url }}
         PYTHONUTF8: '1'
       run: python "$GITHUB_ACTION_PATH/scripts/action_check.py"

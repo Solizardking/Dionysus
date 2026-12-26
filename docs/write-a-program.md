@@ -23,6 +23,8 @@ To check a receipt, yours or someone else's, prove the source again and compare:
 ./crust program my_program.crust --receipt build/agent_budget.proof.json
 ```
 
+To do all of this in GitHub Actions and deploy to a test network, see [Build and deploy](deploy-action.md).
+
 ## Networks
 
 Solana's System Program account holds 14 bytes of data on devnet and 21 on

@@ -1,0 +1,25 @@
+# Disposable local Bazel graph. Source and tool paths are supplied explicitly.
+genrule(
+    name = "crust_bitcode",
+    srcs = ["checked_add.crust", "lower.py", "compiler_src.tar"],
+    outs = ["crust.bc"],
+    cmd = "mkdir -p $(@D)/crust-src; tar xf $(location compiler_src.tar) -C $(@D)/crust-src; PYTHONPATH=$(@D)/crust-src \"$$CRUST_PYTHON\" $(location lower.py) $(location checked_add.crust) $(@D)/crust.ll; ZIG_GLOBAL_CACHE_DIR=$(@D)/zig-global ZIG_LOCAL_CACHE_DIR=$(@D)/zig-local \"$$CRUST_ZIG\" cc -target x86_64-linux-gnu -O3 -flto=thin -fPIC -g0 -c $(@D)/crust.ll -o $@",
+)
+genrule(
+    name = "zig_bitcode",
+    srcs = ["leaf.zig"],
+    outs = ["leaf.bc"],
+    cmd = "export ZIG_GLOBAL_CACHE_DIR=$(@D)/zig-global ZIG_LOCAL_CACHE_DIR=$(@D)/zig-local; \"$$CRUST_ZIG\" build-obj $(location leaf.zig) -target x86_64-linux-gnu -mcpu baseline -O ReleaseFast -fPIC -fstrip -fno-emit-bin -femit-llvm-ir=$(@D)/leaf.ll; \"$$CRUST_ZIG\" cc -target x86_64-linux-gnu -O3 -flto=thin -fPIC -g0 -c $(@D)/leaf.ll -o $@",
+)
+genrule(
+    name = "cpp_bitcode",
+    srcs = ["combine.cc"],
+    outs = ["combine.bc"],
+    cmd = "ZIG_GLOBAL_CACHE_DIR=$(@D)/zig-global ZIG_LOCAL_CACHE_DIR=$(@D)/zig-local \"$$CRUST_ZIG\" c++ -target x86_64-linux-gnu -O3 -flto=thin -fPIC -g0 -c $< -o $@",
+)
+genrule(
+    name = "polyglot_thinlto",
+    srcs = [":crust_bitcode", ":zig_bitcode", ":cpp_bitcode"],
+    outs = ["shared.so"],
+    cmd = "mkdir -p $(@D)/thin-cache; \"$$CRUST_ZIG\" ld.lld -m elf_x86_64 -shared --strip-debug --thinlto-cache-dir=$(@D)/thin-cache $(location :crust_bitcode) $(location :zig_bitcode) $(location :cpp_bitcode) -o $@",
+)

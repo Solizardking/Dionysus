@@ -1,0 +1,176 @@
+{
+  "cold": {
+    "seconds": 0.5702,
+    "build_output": [
+      "mkdir -p crust-src",
+      "ZIG_GLOBAL_CACHE_DIR=<WORKSPACE>/zig-global ZIG_LOCAL_CACHE_DIR=<WORKSPACE>/zig-local <ZIG> build-obj leaf.zig -O ReleaseFast -fPIC -femit-bin=zig.o",
+      "g++ -std=c++17 -O3 -c main.cc -o cpp.o",
+      "tar xf compiler_src.tar -C crust-src",
+      "touch crust-src/compiler/__init__.py",
+      "PYTHONPATH=crust-src <PYTHON> lower.py checked_add.crust crust.ll",
+      "<PYTHON> compile_host.py crust.ll crust.o O3",
+      "g++ crust.o zig.o cpp.o -o polyglot.bin"
+    ],
+    "output": "C++ x Zig x Crust: 50",
+    "objects": {
+      "crust.o": "776d3d3ff9188ae6f5f65b1d9af16aa3b966d610a72ec58cd4a2e0883c9ec02c",
+      "zig.o": "086220a603310f565d6260831b07faac14e399fbd5096008aeb3be7eea69f00a",
+      "cpp.o": "63dc46e559d1ce141fbba6ec1b9682239af932294de62943420bfe12223a59bc",
+      "polyglot.bin": "3092051b28bd1124e3df60fe59c3e2ab0e44ad584b674e838227fe870a489c52"
+    }
+  },
+  "warm": {
+    "seconds": 0.0037,
+    "build_output": [
+      "make: Nothing to be done for 'all'."
+    ],
+    "output": "C++ x Zig x Crust: 50",
+    "objects": {
+      "crust.o": "776d3d3ff9188ae6f5f65b1d9af16aa3b966d610a72ec58cd4a2e0883c9ec02c",
+      "zig.o": "086220a603310f565d6260831b07faac14e399fbd5096008aeb3be7eea69f00a",
+      "cpp.o": "63dc46e559d1ce141fbba6ec1b9682239af932294de62943420bfe12223a59bc",
+      "polyglot.bin": "3092051b28bd1124e3df60fe59c3e2ab0e44ad584b674e838227fe870a489c52"
+    }
+  },
+  "leaf_edit": {
+    "seconds": 0.1418,
+    "build_output": [
+      "ZIG_GLOBAL_CACHE_DIR=<WORKSPACE>/zig-global ZIG_LOCAL_CACHE_DIR=<WORKSPACE>/zig-local <ZIG> build-obj leaf.zig -O ReleaseFast -fPIC -femit-bin=zig.o",
+      "g++ crust.o zig.o cpp.o -o polyglot.bin"
+    ],
+    "output": "C++ x Zig x Crust: 71",
+    "objects": {
+      "crust.o": "776d3d3ff9188ae6f5f65b1d9af16aa3b966d610a72ec58cd4a2e0883c9ec02c",
+      "zig.o": "15e6446fc41fbde47d2d8bd10d07e5b51e9c6d2294833e87afe118bdf2638111",
+      "cpp.o": "63dc46e559d1ce141fbba6ec1b9682239af932294de62943420bfe12223a59bc",
+      "polyglot.bin": "6131c639027635c205d841f9ad09a1a17a3bdaf5644a31673694069431efbc2b"
+    }
+  },
+  "restored": {
+    "seconds": 0.1376,
+    "build_output": [
+      "ZIG_GLOBAL_CACHE_DIR=<WORKSPACE>/zig-global ZIG_LOCAL_CACHE_DIR=<WORKSPACE>/zig-local <ZIG> build-obj leaf.zig -O ReleaseFast -fPIC -femit-bin=zig.o",
+      "g++ crust.o zig.o cpp.o -o polyglot.bin"
+    ],
+    "output": "C++ x Zig x Crust: 50",
+    "objects": {
+      "crust.o": "776d3d3ff9188ae6f5f65b1d9af16aa3b966d610a72ec58cd4a2e0883c9ec02c",
+      "zig.o": "086220a603310f565d6260831b07faac14e399fbd5096008aeb3be7eea69f00a",
+      "cpp.o": "63dc46e559d1ce141fbba6ec1b9682239af932294de62943420bfe12223a59bc",
+      "polyglot.bin": "3092051b28bd1124e3df60fe59c3e2ab0e44ad584b674e838227fe870a489c52"
+    }
+  },
+  "scope": "local Make orchestration, real x86-64 object linkage; not Bazel/ThinLTO or hermetic",
+  "bazel_blocker": "Bazel 8.4.2 registry TLS trust error before action execution; no security bypass",
+  "toolchains": {
+    "zig": "0.15.2",
+    "zig_release_sha256": "02aa270f183da276e5b5920b1dac44a63f1a49e55050ebde3aecc9eb82f93239",
+    "bazel": "8.4.2",
+    "bazel_release_sha256": "4dc8e99dfa802e252dac176d08201fd15c542ae78c448c8a89974b6f387c282c",
+    "llvm": "17 (host shared library)",
+    "g++": "g++ (Debian 14.2.0-19) 14.2.0"
+  },
+  "notes": "Cold means empty output graph, not cold OS or toolchain caches. Single measurement per condition; not a speedup guarantee.",
+  "cross_path_followup": {
+    "flag": "-fstrip",
+    "object_sha256": "9e1c13ff20cc0e623879deddd6508d2a937eb4938fbe3367cf1bd78e6a3016bd",
+    "fresh_directories": 2,
+    "match": true,
+    "scope": "Zig leaf object only, stripped debug metadata; not a claim of whole graph reproducibility yet",
+    "whole_graph_match": true,
+    "runs": [
+      {
+        "cold": {
+          "seconds": 0.6274,
+          "output": "C++ x Zig x Crust: 50",
+          "objects": {
+            "crust.o": "776d3d3ff9188ae6f5f65b1d9af16aa3b966d610a72ec58cd4a2e0883c9ec02c",
+            "zig.o": "9e1c13ff20cc0e623879deddd6508d2a937eb4938fbe3367cf1bd78e6a3016bd",
+            "cpp.o": "63dc46e559d1ce141fbba6ec1b9682239af932294de62943420bfe12223a59bc",
+            "polyglot.bin": "a6984c40fa4f07e970f088c2d513232baeba6bf4ac6db5b22508377050f22962"
+          },
+          "make_lines": 8
+        },
+        "warm": {
+          "seconds": 0.0022,
+          "output": "C++ x Zig x Crust: 50",
+          "objects": {
+            "crust.o": "776d3d3ff9188ae6f5f65b1d9af16aa3b966d610a72ec58cd4a2e0883c9ec02c",
+            "zig.o": "9e1c13ff20cc0e623879deddd6508d2a937eb4938fbe3367cf1bd78e6a3016bd",
+            "cpp.o": "63dc46e559d1ce141fbba6ec1b9682239af932294de62943420bfe12223a59bc",
+            "polyglot.bin": "a6984c40fa4f07e970f088c2d513232baeba6bf4ac6db5b22508377050f22962"
+          },
+          "make_lines": 1
+        },
+        "leaf_edit": {
+          "seconds": 0.1165,
+          "output": "C++ x Zig x Crust: 71",
+          "objects": {
+            "crust.o": "776d3d3ff9188ae6f5f65b1d9af16aa3b966d610a72ec58cd4a2e0883c9ec02c",
+            "zig.o": "641fdaaa0c48ac871f9bb30ca8aeb9d9084138252893f14a0eb09bec23369724",
+            "cpp.o": "63dc46e559d1ce141fbba6ec1b9682239af932294de62943420bfe12223a59bc",
+            "polyglot.bin": "d7a5463ae707d1713daf2e92898a3bd33b66ad8fb1f46b71c25b67b22713ef83"
+          },
+          "make_lines": 2
+        },
+        "restored": {
+          "seconds": 0.1314,
+          "output": "C++ x Zig x Crust: 50",
+          "objects": {
+            "crust.o": "776d3d3ff9188ae6f5f65b1d9af16aa3b966d610a72ec58cd4a2e0883c9ec02c",
+            "zig.o": "9e1c13ff20cc0e623879deddd6508d2a937eb4938fbe3367cf1bd78e6a3016bd",
+            "cpp.o": "63dc46e559d1ce141fbba6ec1b9682239af932294de62943420bfe12223a59bc",
+            "polyglot.bin": "a6984c40fa4f07e970f088c2d513232baeba6bf4ac6db5b22508377050f22962"
+          },
+          "make_lines": 2
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.4305,
+          "output": "C++ x Zig x Crust: 50",
+          "objects": {
+            "crust.o": "776d3d3ff9188ae6f5f65b1d9af16aa3b966d610a72ec58cd4a2e0883c9ec02c",
+            "zig.o": "9e1c13ff20cc0e623879deddd6508d2a937eb4938fbe3367cf1bd78e6a3016bd",
+            "cpp.o": "63dc46e559d1ce141fbba6ec1b9682239af932294de62943420bfe12223a59bc",
+            "polyglot.bin": "a6984c40fa4f07e970f088c2d513232baeba6bf4ac6db5b22508377050f22962"
+          },
+          "make_lines": 8
+        },
+        "warm": {
+          "seconds": 0.0022,
+          "output": "C++ x Zig x Crust: 50",
+          "objects": {
+            "crust.o": "776d3d3ff9188ae6f5f65b1d9af16aa3b966d610a72ec58cd4a2e0883c9ec02c",
+            "zig.o": "9e1c13ff20cc0e623879deddd6508d2a937eb4938fbe3367cf1bd78e6a3016bd",
+            "cpp.o": "63dc46e559d1ce141fbba6ec1b9682239af932294de62943420bfe12223a59bc",
+            "polyglot.bin": "a6984c40fa4f07e970f088c2d513232baeba6bf4ac6db5b22508377050f22962"
+          },
+          "make_lines": 1
+        },
+        "leaf_edit": {
+          "seconds": 0.115,
+          "output": "C++ x Zig x Crust: 71",
+          "objects": {
+            "crust.o": "776d3d3ff9188ae6f5f65b1d9af16aa3b966d610a72ec58cd4a2e0883c9ec02c",
+            "zig.o": "641fdaaa0c48ac871f9bb30ca8aeb9d9084138252893f14a0eb09bec23369724",
+            "cpp.o": "63dc46e559d1ce141fbba6ec1b9682239af932294de62943420bfe12223a59bc",
+            "polyglot.bin": "d7a5463ae707d1713daf2e92898a3bd33b66ad8fb1f46b71c25b67b22713ef83"
+          },
+          "make_lines": 2
+        },
+        "restored": {
+          "seconds": 0.1309,
+          "output": "C++ x Zig x Crust: 50",
+          "objects": {
+            "crust.o": "776d3d3ff9188ae6f5f65b1d9af16aa3b966d610a72ec58cd4a2e0883c9ec02c",
+            "zig.o": "9e1c13ff20cc0e623879deddd6508d2a937eb4938fbe3367cf1bd78e6a3016bd",
+            "cpp.o": "63dc46e559d1ce141fbba6ec1b9682239af932294de62943420bfe12223a59bc",
+            "polyglot.bin": "a6984c40fa4f07e970f088c2d513232baeba6bf4ac6db5b22508377050f22962"
+          },
+          "make_lines": 2
+        }
+      }
+    ]
+  }
+}

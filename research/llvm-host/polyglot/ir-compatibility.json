@@ -1,0 +1,22 @@
+{
+  "libLLVM-17.so": {
+    "text": {
+      "parse": false,
+      "detail": "leaf:7:18: error: expected type"
+    },
+    "bitcode": {
+      "parse": true,
+      "structural_verify": true
+    }
+  },
+  "libLLVM.so.19.1": {
+    "text": {
+      "parse": true,
+      "structural_verify": true
+    },
+    "bitcode": {
+      "parse": true,
+      "structural_verify": true
+    }
+  }
+}

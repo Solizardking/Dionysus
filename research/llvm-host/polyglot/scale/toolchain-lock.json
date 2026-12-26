@@ -1,0 +1,14 @@
+{
+  "schema": "crust-host-research/toolchain-lock/v1",
+  "target": "x86_64-linux-gnu",
+  "compiler_source_commit": "70cb54b6d86a9ab56465de844a9b5a422a8e7ef7",
+  "compiler_archive_sha256": "c4e41026c6cf3bdc465dc9cc87a6f55db09129f97987cb86b73762fe0233e62e",
+  "zig_version": "0.15.2",
+  "zig_archive_url": "https://ziglang.org/download/0.15.2/zig-x86_64-linux-0.15.2.tar.xz",
+  "zig_archive_sha256": "02aa270f183da276e5b5920b1dac44a63f1a49e55050ebde3aecc9eb82f93239",
+  "zig_binary_sha256": "2858dc89dbbfdd08cceda1b841e7fd0a793a1a67b49f150bc3d0d1de44ed7f51",
+  "clang_and_lld": "20.1.2 (both embedded in pinned Zig distribution)",
+  "bazel_version": "8.4.2",
+  "bazel_binary_sha256": "4dc8e99dfa802e252dac176d08201fd15c542ae78c448c8a89974b6f387c282c",
+  "closure_status": "partial: tool archives and frontend source pinned; host Python runtime, OS and Bazel bootstrap closure not distributed"
+}

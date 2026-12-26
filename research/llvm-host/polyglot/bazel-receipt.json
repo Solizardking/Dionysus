@@ -1,0 +1,61 @@
+{
+  "cold_after_config_change": {
+    "seconds": 7.851,
+    "output": "C++ x Zig x Crust: 50",
+    "hashes": {
+      "crust.o": "776d3d3ff9188ae6f5f65b1d9af16aa3b966d610a72ec58cd4a2e0883c9ec02c",
+      "zig.o": "9e1c13ff20cc0e623879deddd6508d2a937eb4938fbe3367cf1bd78e6a3016bd",
+      "cpp.o": "63dc46e559d1ce141fbba6ec1b9682239af932294de62943420bfe12223a59bc",
+      "polyglot.bin": "a6984c40fa4f07e970f088c2d513232baeba6bf4ac6db5b22508377050f22962"
+    },
+    "bazel_summary": [
+      "INFO: Elapsed time: 5.745s, Critical Path: 0.58s",
+      "INFO: 3 processes: 2 action cache hit, 1 internal, 2 local.",
+      "INFO: Build completed successfully, 3 total actions"
+    ]
+  },
+  "warm": {
+    "seconds": 5.1383,
+    "output": "C++ x Zig x Crust: 50",
+    "hashes": {
+      "crust.o": "776d3d3ff9188ae6f5f65b1d9af16aa3b966d610a72ec58cd4a2e0883c9ec02c",
+      "zig.o": "9e1c13ff20cc0e623879deddd6508d2a937eb4938fbe3367cf1bd78e6a3016bd",
+      "cpp.o": "63dc46e559d1ce141fbba6ec1b9682239af932294de62943420bfe12223a59bc",
+      "polyglot.bin": "a6984c40fa4f07e970f088c2d513232baeba6bf4ac6db5b22508377050f22962"
+    },
+    "bazel_summary": [
+      "INFO: Elapsed time: 2.319s, Critical Path: 0.04s"
+    ]
+  },
+  "leaf_edit": {
+    "seconds": 4.2096,
+    "output": "C++ x Zig x Crust: 71",
+    "hashes": {
+      "crust.o": "776d3d3ff9188ae6f5f65b1d9af16aa3b966d610a72ec58cd4a2e0883c9ec02c",
+      "zig.o": "641fdaaa0c48ac871f9bb30ca8aeb9d9084138252893f14a0eb09bec23369724",
+      "cpp.o": "63dc46e559d1ce141fbba6ec1b9682239af932294de62943420bfe12223a59bc",
+      "polyglot.bin": "d7a5463ae707d1713daf2e92898a3bd33b66ad8fb1f46b71c25b67b22713ef83"
+    },
+    "bazel_summary": [
+      "INFO: Elapsed time: 2.910s, Critical Path: 0.28s",
+      "INFO: 3 processes: 2 action cache hit, 1 internal, 2 local.",
+      "INFO: Build completed successfully, 3 total actions"
+    ]
+  },
+  "restored": {
+    "seconds": 3.8355,
+    "output": "C++ x Zig x Crust: 50",
+    "hashes": {
+      "crust.o": "776d3d3ff9188ae6f5f65b1d9af16aa3b966d610a72ec58cd4a2e0883c9ec02c",
+      "zig.o": "9e1c13ff20cc0e623879deddd6508d2a937eb4938fbe3367cf1bd78e6a3016bd",
+      "cpp.o": "63dc46e559d1ce141fbba6ec1b9682239af932294de62943420bfe12223a59bc",
+      "polyglot.bin": "a6984c40fa4f07e970f088c2d513232baeba6bf4ac6db5b22508377050f22962"
+    },
+    "bazel_summary": [
+      "INFO: Elapsed time: 2.436s, Critical Path: 0.25s",
+      "INFO: 3 processes: 2 action cache hit, 1 internal, 2 local.",
+      "INFO: Build completed successfully, 3 total actions"
+    ]
+  },
+  "scope": "local Bazel action graph, system trust store; not hermetic and not ThinLTO"
+}

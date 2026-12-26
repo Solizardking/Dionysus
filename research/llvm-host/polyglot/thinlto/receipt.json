@@ -1,0 +1,359 @@
+{
+  "zig": "0.15.2",
+  "zig_sha256": "2858dc89dbbfdd08cceda1b841e7fd0a793a1a67b49f150bc3d0d1de44ed7f51",
+  "target": "x86_64-linux-gnu",
+  "clang_version": "clang version 20.1.2 (https://github.com/ziglang/zig-bootstrap 7ef74e656cf8ddbd6bf891a8475892aa1afa6891)",
+  "lld_version": "LLD 20.1.2 (https://github.com/ziglang/zig-bootstrap 7ef74e656cf8ddbd6bf891a8475892aa1afa6891) (compatible with GNU linkers)",
+  "results": {
+    "O0": {
+      "first_workspace": {
+        "first": {
+          "seconds": 0.084686,
+          "cache_new": 3,
+          "cache_retained": 0,
+          "cache_total": 3,
+          "cache_hashes": {
+            "llvmcache-655A9911BCF20E9FFF396330B20B5AD2DD9FF97D": "00732a64c6c4aceb4c17d974503b60929e7f45b66886625fa561587ddf513501",
+            "llvmcache-74E425EC53EDA35A1D3923B1CC459408A138E4C6": "db4b98b55bec5717ff83b508b43adb1af2360285c368a41a8d50c64fd411a089",
+            "llvmcache-D9CF6E571151E47554AE78151AF7A860D60A1098": "0fe471a0951e462b081b5445686daa4044b1ca02a54007ff1941341b9d21bfbd"
+          },
+          "artifact_hashes": {
+            "crust.bc": "66fad538c838fd10dd4fdde4ee1f8ecfa0ec5ef9ac10cedf37941a0068d93d67",
+            "leaf.bc": "89eecec5d1cc25b2a5b71e927986d8a8dca34871542317b4cc71149f8c42cf3f",
+            "combine.bc": "d2272bb591096b775360d6ee181b808e6b7c1da1f1ec3fb626b33df384290edf",
+            "shared.so": "abb08c59e21a3d34d7cdb99d484ad0639dd011b93cc72570bf640de399a448dc"
+          },
+          "shared_bytes": 2888,
+          "cases": 10023,
+          "traps": 666
+        },
+        "repeat": {
+          "seconds": 0.083726,
+          "cache_new": 0,
+          "cache_retained": 3,
+          "cache_total": 3,
+          "cache_hashes": {
+            "llvmcache-655A9911BCF20E9FFF396330B20B5AD2DD9FF97D": "00732a64c6c4aceb4c17d974503b60929e7f45b66886625fa561587ddf513501",
+            "llvmcache-74E425EC53EDA35A1D3923B1CC459408A138E4C6": "db4b98b55bec5717ff83b508b43adb1af2360285c368a41a8d50c64fd411a089",
+            "llvmcache-D9CF6E571151E47554AE78151AF7A860D60A1098": "0fe471a0951e462b081b5445686daa4044b1ca02a54007ff1941341b9d21bfbd"
+          },
+          "artifact_hashes": {
+            "crust.bc": "66fad538c838fd10dd4fdde4ee1f8ecfa0ec5ef9ac10cedf37941a0068d93d67",
+            "leaf.bc": "89eecec5d1cc25b2a5b71e927986d8a8dca34871542317b4cc71149f8c42cf3f",
+            "combine.bc": "d2272bb591096b775360d6ee181b808e6b7c1da1f1ec3fb626b33df384290edf",
+            "shared.so": "abb08c59e21a3d34d7cdb99d484ad0639dd011b93cc72570bf640de399a448dc"
+          },
+          "shared_bytes": 2888,
+          "cases": 10023,
+          "traps": 666
+        },
+        "edit": {
+          "seconds": 0.043211,
+          "cache_new": 2,
+          "cache_retained": 3,
+          "cache_total": 5,
+          "cache_hashes": {
+            "llvmcache-655A9911BCF20E9FFF396330B20B5AD2DD9FF97D": "00732a64c6c4aceb4c17d974503b60929e7f45b66886625fa561587ddf513501",
+            "llvmcache-70307599D19C7FB47BFB44E5CBD3E91F73AE122D": "cbecc6be97ad50723ff2f848e6401d1930b19014b1e4dad64214b109ffb161bf",
+            "llvmcache-74E425EC53EDA35A1D3923B1CC459408A138E4C6": "db4b98b55bec5717ff83b508b43adb1af2360285c368a41a8d50c64fd411a089",
+            "llvmcache-D9CF6E571151E47554AE78151AF7A860D60A1098": "0fe471a0951e462b081b5445686daa4044b1ca02a54007ff1941341b9d21bfbd",
+            "llvmcache-DF249BB5E063054D924CC13B3CFD44C5676A17BB": "00732a64c6c4aceb4c17d974503b60929e7f45b66886625fa561587ddf513501"
+          },
+          "artifact_hashes": {
+            "crust.bc": "66fad538c838fd10dd4fdde4ee1f8ecfa0ec5ef9ac10cedf37941a0068d93d67",
+            "leaf.bc": "821a7af49bde52c9e75c411b98e7d0ae91597b9b74f3b212e437021af950d6d9",
+            "combine.bc": "d2272bb591096b775360d6ee181b808e6b7c1da1f1ec3fb626b33df384290edf",
+            "shared.so": "51a530fd6c9b866da8107f0ce821053799e69e383d24ee052829c825a3a5fb79"
+          },
+          "shared_bytes": 2888,
+          "cases": 10023,
+          "traps": 995
+        },
+        "restore": {
+          "seconds": 0.027439,
+          "cache_new": 0,
+          "cache_retained": 5,
+          "cache_total": 5,
+          "cache_hashes": {
+            "llvmcache-655A9911BCF20E9FFF396330B20B5AD2DD9FF97D": "00732a64c6c4aceb4c17d974503b60929e7f45b66886625fa561587ddf513501",
+            "llvmcache-70307599D19C7FB47BFB44E5CBD3E91F73AE122D": "cbecc6be97ad50723ff2f848e6401d1930b19014b1e4dad64214b109ffb161bf",
+            "llvmcache-74E425EC53EDA35A1D3923B1CC459408A138E4C6": "db4b98b55bec5717ff83b508b43adb1af2360285c368a41a8d50c64fd411a089",
+            "llvmcache-D9CF6E571151E47554AE78151AF7A860D60A1098": "0fe471a0951e462b081b5445686daa4044b1ca02a54007ff1941341b9d21bfbd",
+            "llvmcache-DF249BB5E063054D924CC13B3CFD44C5676A17BB": "00732a64c6c4aceb4c17d974503b60929e7f45b66886625fa561587ddf513501"
+          },
+          "artifact_hashes": {
+            "crust.bc": "66fad538c838fd10dd4fdde4ee1f8ecfa0ec5ef9ac10cedf37941a0068d93d67",
+            "leaf.bc": "89eecec5d1cc25b2a5b71e927986d8a8dca34871542317b4cc71149f8c42cf3f",
+            "combine.bc": "d2272bb591096b775360d6ee181b808e6b7c1da1f1ec3fb626b33df384290edf",
+            "shared.so": "abb08c59e21a3d34d7cdb99d484ad0639dd011b93cc72570bf640de399a448dc"
+          },
+          "shared_bytes": 2888,
+          "cases": 10023,
+          "traps": 666
+        }
+      },
+      "second_workspace": {
+        "first": {
+          "seconds": 0.049296,
+          "cache_new": 3,
+          "cache_retained": 0,
+          "cache_total": 3,
+          "cache_hashes": {
+            "llvmcache-655A9911BCF20E9FFF396330B20B5AD2DD9FF97D": "00732a64c6c4aceb4c17d974503b60929e7f45b66886625fa561587ddf513501",
+            "llvmcache-74E425EC53EDA35A1D3923B1CC459408A138E4C6": "db4b98b55bec5717ff83b508b43adb1af2360285c368a41a8d50c64fd411a089",
+            "llvmcache-D9CF6E571151E47554AE78151AF7A860D60A1098": "0fe471a0951e462b081b5445686daa4044b1ca02a54007ff1941341b9d21bfbd"
+          },
+          "artifact_hashes": {
+            "crust.bc": "66fad538c838fd10dd4fdde4ee1f8ecfa0ec5ef9ac10cedf37941a0068d93d67",
+            "leaf.bc": "89eecec5d1cc25b2a5b71e927986d8a8dca34871542317b4cc71149f8c42cf3f",
+            "combine.bc": "d2272bb591096b775360d6ee181b808e6b7c1da1f1ec3fb626b33df384290edf",
+            "shared.so": "abb08c59e21a3d34d7cdb99d484ad0639dd011b93cc72570bf640de399a448dc"
+          },
+          "shared_bytes": 2888,
+          "cases": 10023,
+          "traps": 666
+        },
+        "repeat": {
+          "seconds": 0.014969,
+          "cache_new": 0,
+          "cache_retained": 3,
+          "cache_total": 3,
+          "cache_hashes": {
+            "llvmcache-655A9911BCF20E9FFF396330B20B5AD2DD9FF97D": "00732a64c6c4aceb4c17d974503b60929e7f45b66886625fa561587ddf513501",
+            "llvmcache-74E425EC53EDA35A1D3923B1CC459408A138E4C6": "db4b98b55bec5717ff83b508b43adb1af2360285c368a41a8d50c64fd411a089",
+            "llvmcache-D9CF6E571151E47554AE78151AF7A860D60A1098": "0fe471a0951e462b081b5445686daa4044b1ca02a54007ff1941341b9d21bfbd"
+          },
+          "artifact_hashes": {
+            "crust.bc": "66fad538c838fd10dd4fdde4ee1f8ecfa0ec5ef9ac10cedf37941a0068d93d67",
+            "leaf.bc": "89eecec5d1cc25b2a5b71e927986d8a8dca34871542317b4cc71149f8c42cf3f",
+            "combine.bc": "d2272bb591096b775360d6ee181b808e6b7c1da1f1ec3fb626b33df384290edf",
+            "shared.so": "abb08c59e21a3d34d7cdb99d484ad0639dd011b93cc72570bf640de399a448dc"
+          },
+          "shared_bytes": 2888,
+          "cases": 10023,
+          "traps": 666
+        },
+        "edit": {
+          "seconds": 0.028531,
+          "cache_new": 2,
+          "cache_retained": 3,
+          "cache_total": 5,
+          "cache_hashes": {
+            "llvmcache-655A9911BCF20E9FFF396330B20B5AD2DD9FF97D": "00732a64c6c4aceb4c17d974503b60929e7f45b66886625fa561587ddf513501",
+            "llvmcache-70307599D19C7FB47BFB44E5CBD3E91F73AE122D": "cbecc6be97ad50723ff2f848e6401d1930b19014b1e4dad64214b109ffb161bf",
+            "llvmcache-74E425EC53EDA35A1D3923B1CC459408A138E4C6": "db4b98b55bec5717ff83b508b43adb1af2360285c368a41a8d50c64fd411a089",
+            "llvmcache-D9CF6E571151E47554AE78151AF7A860D60A1098": "0fe471a0951e462b081b5445686daa4044b1ca02a54007ff1941341b9d21bfbd",
+            "llvmcache-DF249BB5E063054D924CC13B3CFD44C5676A17BB": "00732a64c6c4aceb4c17d974503b60929e7f45b66886625fa561587ddf513501"
+          },
+          "artifact_hashes": {
+            "crust.bc": "66fad538c838fd10dd4fdde4ee1f8ecfa0ec5ef9ac10cedf37941a0068d93d67",
+            "leaf.bc": "821a7af49bde52c9e75c411b98e7d0ae91597b9b74f3b212e437021af950d6d9",
+            "combine.bc": "d2272bb591096b775360d6ee181b808e6b7c1da1f1ec3fb626b33df384290edf",
+            "shared.so": "51a530fd6c9b866da8107f0ce821053799e69e383d24ee052829c825a3a5fb79"
+          },
+          "shared_bytes": 2888,
+          "cases": 10023,
+          "traps": 995
+        },
+        "restore": {
+          "seconds": 0.017241,
+          "cache_new": 0,
+          "cache_retained": 5,
+          "cache_total": 5,
+          "cache_hashes": {
+            "llvmcache-655A9911BCF20E9FFF396330B20B5AD2DD9FF97D": "00732a64c6c4aceb4c17d974503b60929e7f45b66886625fa561587ddf513501",
+            "llvmcache-70307599D19C7FB47BFB44E5CBD3E91F73AE122D": "cbecc6be97ad50723ff2f848e6401d1930b19014b1e4dad64214b109ffb161bf",
+            "llvmcache-74E425EC53EDA35A1D3923B1CC459408A138E4C6": "db4b98b55bec5717ff83b508b43adb1af2360285c368a41a8d50c64fd411a089",
+            "llvmcache-D9CF6E571151E47554AE78151AF7A860D60A1098": "0fe471a0951e462b081b5445686daa4044b1ca02a54007ff1941341b9d21bfbd",
+            "llvmcache-DF249BB5E063054D924CC13B3CFD44C5676A17BB": "00732a64c6c4aceb4c17d974503b60929e7f45b66886625fa561587ddf513501"
+          },
+          "artifact_hashes": {
+            "crust.bc": "66fad538c838fd10dd4fdde4ee1f8ecfa0ec5ef9ac10cedf37941a0068d93d67",
+            "leaf.bc": "89eecec5d1cc25b2a5b71e927986d8a8dca34871542317b4cc71149f8c42cf3f",
+            "combine.bc": "d2272bb591096b775360d6ee181b808e6b7c1da1f1ec3fb626b33df384290edf",
+            "shared.so": "abb08c59e21a3d34d7cdb99d484ad0639dd011b93cc72570bf640de399a448dc"
+          },
+          "shared_bytes": 2888,
+          "cases": 10023,
+          "traps": 666
+        }
+      },
+      "cross_path_identical": true
+    },
+    "O3": {
+      "first_workspace": {
+        "first": {
+          "seconds": 0.071962,
+          "cache_new": 3,
+          "cache_retained": 0,
+          "cache_total": 3,
+          "cache_hashes": {
+            "llvmcache-3298F395B83C1A69218CB4025D9E71878FBC47F1": "7985ffebafc5eb77034597441a205c786b769e1fb0938a91fd89622424843404",
+            "llvmcache-9CFC84B1813B6666D588946D197C0724B8D33481": "db4b98b55bec5717ff83b508b43adb1af2360285c368a41a8d50c64fd411a089",
+            "llvmcache-D9CF6E571151E47554AE78151AF7A860D60A1098": "0fe471a0951e462b081b5445686daa4044b1ca02a54007ff1941341b9d21bfbd"
+          },
+          "artifact_hashes": {
+            "crust.bc": "f6300f63a7f79ff2de680d870a0024f481847a8f696da22a0ecc466d1ae09b8c",
+            "leaf.bc": "89eecec5d1cc25b2a5b71e927986d8a8dca34871542317b4cc71149f8c42cf3f",
+            "combine.bc": "3c8242e8b5f2018b91256519f8dcd3557812e5bf051475cdbd6a467ea14c30f0",
+            "shared.so": "ea74094221abfcfe39de4c63a3517ce04d4b66e7daeedaee628d8c92cda5c36b"
+          },
+          "shared_bytes": 2376,
+          "cases": 10023,
+          "traps": 666
+        },
+        "repeat": {
+          "seconds": 0.030955,
+          "cache_new": 0,
+          "cache_retained": 3,
+          "cache_total": 3,
+          "cache_hashes": {
+            "llvmcache-3298F395B83C1A69218CB4025D9E71878FBC47F1": "7985ffebafc5eb77034597441a205c786b769e1fb0938a91fd89622424843404",
+            "llvmcache-9CFC84B1813B6666D588946D197C0724B8D33481": "db4b98b55bec5717ff83b508b43adb1af2360285c368a41a8d50c64fd411a089",
+            "llvmcache-D9CF6E571151E47554AE78151AF7A860D60A1098": "0fe471a0951e462b081b5445686daa4044b1ca02a54007ff1941341b9d21bfbd"
+          },
+          "artifact_hashes": {
+            "crust.bc": "f6300f63a7f79ff2de680d870a0024f481847a8f696da22a0ecc466d1ae09b8c",
+            "leaf.bc": "89eecec5d1cc25b2a5b71e927986d8a8dca34871542317b4cc71149f8c42cf3f",
+            "combine.bc": "3c8242e8b5f2018b91256519f8dcd3557812e5bf051475cdbd6a467ea14c30f0",
+            "shared.so": "ea74094221abfcfe39de4c63a3517ce04d4b66e7daeedaee628d8c92cda5c36b"
+          },
+          "shared_bytes": 2376,
+          "cases": 10023,
+          "traps": 666
+        },
+        "edit": {
+          "seconds": 0.036825,
+          "cache_new": 2,
+          "cache_retained": 3,
+          "cache_total": 5,
+          "cache_hashes": {
+            "llvmcache-1F47163329B4C4D864166C9137048E15C6756522": "8500a078310abad0d24db5d4e52973c62c8dc9cd760f864aa721004d7e738328",
+            "llvmcache-3298F395B83C1A69218CB4025D9E71878FBC47F1": "7985ffebafc5eb77034597441a205c786b769e1fb0938a91fd89622424843404",
+            "llvmcache-70307599D19C7FB47BFB44E5CBD3E91F73AE122D": "cbecc6be97ad50723ff2f848e6401d1930b19014b1e4dad64214b109ffb161bf",
+            "llvmcache-9CFC84B1813B6666D588946D197C0724B8D33481": "db4b98b55bec5717ff83b508b43adb1af2360285c368a41a8d50c64fd411a089",
+            "llvmcache-D9CF6E571151E47554AE78151AF7A860D60A1098": "0fe471a0951e462b081b5445686daa4044b1ca02a54007ff1941341b9d21bfbd"
+          },
+          "artifact_hashes": {
+            "crust.bc": "f6300f63a7f79ff2de680d870a0024f481847a8f696da22a0ecc466d1ae09b8c",
+            "leaf.bc": "821a7af49bde52c9e75c411b98e7d0ae91597b9b74f3b212e437021af950d6d9",
+            "combine.bc": "3c8242e8b5f2018b91256519f8dcd3557812e5bf051475cdbd6a467ea14c30f0",
+            "shared.so": "112004ef189ed760e5c772a37d435adf1e15ad97e86bba1e6eed4a516269ab7b"
+          },
+          "shared_bytes": 2376,
+          "cases": 10023,
+          "traps": 995
+        },
+        "restore": {
+          "seconds": 0.032129,
+          "cache_new": 0,
+          "cache_retained": 5,
+          "cache_total": 5,
+          "cache_hashes": {
+            "llvmcache-1F47163329B4C4D864166C9137048E15C6756522": "8500a078310abad0d24db5d4e52973c62c8dc9cd760f864aa721004d7e738328",
+            "llvmcache-3298F395B83C1A69218CB4025D9E71878FBC47F1": "7985ffebafc5eb77034597441a205c786b769e1fb0938a91fd89622424843404",
+            "llvmcache-70307599D19C7FB47BFB44E5CBD3E91F73AE122D": "cbecc6be97ad50723ff2f848e6401d1930b19014b1e4dad64214b109ffb161bf",
+            "llvmcache-9CFC84B1813B6666D588946D197C0724B8D33481": "db4b98b55bec5717ff83b508b43adb1af2360285c368a41a8d50c64fd411a089",
+            "llvmcache-D9CF6E571151E47554AE78151AF7A860D60A1098": "0fe471a0951e462b081b5445686daa4044b1ca02a54007ff1941341b9d21bfbd"
+          },
+          "artifact_hashes": {
+            "crust.bc": "f6300f63a7f79ff2de680d870a0024f481847a8f696da22a0ecc466d1ae09b8c",
+            "leaf.bc": "89eecec5d1cc25b2a5b71e927986d8a8dca34871542317b4cc71149f8c42cf3f",
+            "combine.bc": "3c8242e8b5f2018b91256519f8dcd3557812e5bf051475cdbd6a467ea14c30f0",
+            "shared.so": "ea74094221abfcfe39de4c63a3517ce04d4b66e7daeedaee628d8c92cda5c36b"
+          },
+          "shared_bytes": 2376,
+          "cases": 10023,
+          "traps": 666
+        }
+      },
+      "second_workspace": {
+        "first": {
+          "seconds": 0.037058,
+          "cache_new": 3,
+          "cache_retained": 0,
+          "cache_total": 3,
+          "cache_hashes": {
+            "llvmcache-3298F395B83C1A69218CB4025D9E71878FBC47F1": "7985ffebafc5eb77034597441a205c786b769e1fb0938a91fd89622424843404",
+            "llvmcache-9CFC84B1813B6666D588946D197C0724B8D33481": "db4b98b55bec5717ff83b508b43adb1af2360285c368a41a8d50c64fd411a089",
+            "llvmcache-D9CF6E571151E47554AE78151AF7A860D60A1098": "0fe471a0951e462b081b5445686daa4044b1ca02a54007ff1941341b9d21bfbd"
+          },
+          "artifact_hashes": {
+            "crust.bc": "f6300f63a7f79ff2de680d870a0024f481847a8f696da22a0ecc466d1ae09b8c",
+            "leaf.bc": "89eecec5d1cc25b2a5b71e927986d8a8dca34871542317b4cc71149f8c42cf3f",
+            "combine.bc": "3c8242e8b5f2018b91256519f8dcd3557812e5bf051475cdbd6a467ea14c30f0",
+            "shared.so": "ea74094221abfcfe39de4c63a3517ce04d4b66e7daeedaee628d8c92cda5c36b"
+          },
+          "shared_bytes": 2376,
+          "cases": 10023,
+          "traps": 666
+        },
+        "repeat": {
+          "seconds": 0.010887,
+          "cache_new": 0,
+          "cache_retained": 3,
+          "cache_total": 3,
+          "cache_hashes": {
+            "llvmcache-3298F395B83C1A69218CB4025D9E71878FBC47F1": "7985ffebafc5eb77034597441a205c786b769e1fb0938a91fd89622424843404",
+            "llvmcache-9CFC84B1813B6666D588946D197C0724B8D33481": "db4b98b55bec5717ff83b508b43adb1af2360285c368a41a8d50c64fd411a089",
+            "llvmcache-D9CF6E571151E47554AE78151AF7A860D60A1098": "0fe471a0951e462b081b5445686daa4044b1ca02a54007ff1941341b9d21bfbd"
+          },
+          "artifact_hashes": {
+            "crust.bc": "f6300f63a7f79ff2de680d870a0024f481847a8f696da22a0ecc466d1ae09b8c",
+            "leaf.bc": "89eecec5d1cc25b2a5b71e927986d8a8dca34871542317b4cc71149f8c42cf3f",
+            "combine.bc": "3c8242e8b5f2018b91256519f8dcd3557812e5bf051475cdbd6a467ea14c30f0",
+            "shared.so": "ea74094221abfcfe39de4c63a3517ce04d4b66e7daeedaee628d8c92cda5c36b"
+          },
+          "shared_bytes": 2376,
+          "cases": 10023,
+          "traps": 666
+        },
+        "edit": {
+          "seconds": 0.032389,
+          "cache_new": 2,
+          "cache_retained": 3,
+          "cache_total": 5,
+          "cache_hashes": {
+            "llvmcache-1F47163329B4C4D864166C9137048E15C6756522": "8500a078310abad0d24db5d4e52973c62c8dc9cd760f864aa721004d7e738328",
+            "llvmcache-3298F395B83C1A69218CB4025D9E71878FBC47F1": "7985ffebafc5eb77034597441a205c786b769e1fb0938a91fd89622424843404",
+            "llvmcache-70307599D19C7FB47BFB44E5CBD3E91F73AE122D": "cbecc6be97ad50723ff2f848e6401d1930b19014b1e4dad64214b109ffb161bf",
+            "llvmcache-9CFC84B1813B6666D588946D197C0724B8D33481": "db4b98b55bec5717ff83b508b43adb1af2360285c368a41a8d50c64fd411a089",
+            "llvmcache-D9CF6E571151E47554AE78151AF7A860D60A1098": "0fe471a0951e462b081b5445686daa4044b1ca02a54007ff1941341b9d21bfbd"
+          },
+          "artifact_hashes": {
+            "crust.bc": "f6300f63a7f79ff2de680d870a0024f481847a8f696da22a0ecc466d1ae09b8c",
+            "leaf.bc": "821a7af49bde52c9e75c411b98e7d0ae91597b9b74f3b212e437021af950d6d9",
+            "combine.bc": "3c8242e8b5f2018b91256519f8dcd3557812e5bf051475cdbd6a467ea14c30f0",
+            "shared.so": "112004ef189ed760e5c772a37d435adf1e15ad97e86bba1e6eed4a516269ab7b"
+          },
+          "shared_bytes": 2376,
+          "cases": 10023,
+          "traps": 995
+        },
+        "restore": {
+          "seconds": 0.008755,
+          "cache_new": 0,
+          "cache_retained": 5,
+          "cache_total": 5,
+          "cache_hashes": {
+            "llvmcache-1F47163329B4C4D864166C9137048E15C6756522": "8500a078310abad0d24db5d4e52973c62c8dc9cd760f864aa721004d7e738328",
+            "llvmcache-3298F395B83C1A69218CB4025D9E71878FBC47F1": "7985ffebafc5eb77034597441a205c786b769e1fb0938a91fd89622424843404",
+            "llvmcache-70307599D19C7FB47BFB44E5CBD3E91F73AE122D": "cbecc6be97ad50723ff2f848e6401d1930b19014b1e4dad64214b109ffb161bf",
+            "llvmcache-9CFC84B1813B6666D588946D197C0724B8D33481": "db4b98b55bec5717ff83b508b43adb1af2360285c368a41a8d50c64fd411a089",
+            "llvmcache-D9CF6E571151E47554AE78151AF7A860D60A1098": "0fe471a0951e462b081b5445686daa4044b1ca02a54007ff1941341b9d21bfbd"
+          },
+          "artifact_hashes": {
+            "crust.bc": "f6300f63a7f79ff2de680d870a0024f481847a8f696da22a0ecc466d1ae09b8c",
+            "leaf.bc": "89eecec5d1cc25b2a5b71e927986d8a8dca34871542317b4cc71149f8c42cf3f",
+            "combine.bc": "3c8242e8b5f2018b91256519f8dcd3557812e5bf051475cdbd6a467ea14c30f0",
+            "shared.so": "ea74094221abfcfe39de4c63a3517ce04d4b66e7daeedaee628d8c92cda5c36b"
+          },
+          "shared_bytes": 2376,
+          "cases": 10023,
+          "traps": 666
+        }
+      },
+      "cross_path_identical": true
+    }
+  }
+}

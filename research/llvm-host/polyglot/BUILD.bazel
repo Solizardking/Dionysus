@@ -1,0 +1,26 @@
+# Local research only: toolchain paths passed through the declared action environment.
+# This is not a hermetic toolchain distribution; see README.
+genrule(
+    name = "crust_object",
+    srcs = ["checked_add.crust", "lower.py", "compile_host.py", "compiler_src.tar"],
+    outs = ["crust.o"],
+    cmd = "mkdir -p $(@D)/crust-src; tar xf $(location compiler_src.tar) -C $(@D)/crust-src; PYTHONPATH=$(@D)/crust-src \"$$CRUST_PYTHON\" $(location lower.py) $(location checked_add.crust) $(@D)/crust.ll; \"$$CRUST_PYTHON\" $(location compile_host.py) $(@D)/crust.ll $@ O3",
+)
+genrule(
+    name = "zig_object",
+    srcs = ["leaf.zig"],
+    outs = ["zig.o"],
+    cmd = "ZIG_GLOBAL_CACHE_DIR=$(@D)/zig-global ZIG_LOCAL_CACHE_DIR=$(@D)/zig-local \"$$CRUST_ZIG\" build-obj $(location leaf.zig) -O ReleaseFast -fPIC -fstrip -femit-bin=$@",
+)
+genrule(
+    name = "cpp_object",
+    srcs = ["main.cc"],
+    outs = ["cpp.o"],
+    cmd = "\"$$CRUST_CXX\" -std=c++17 -O3 -c $(location main.cc) -o $@",
+)
+genrule(
+    name = "polyglot",
+    srcs = [":crust_object", ":zig_object", ":cpp_object"],
+    outs = ["polyglot.bin"],
+    cmd = "\"$$CRUST_CXX\" $(SRCS) -o $@",
+)

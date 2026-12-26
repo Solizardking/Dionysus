@@ -1,0 +1,54 @@
+{
+  "bazel": "8.4.2",
+  "cross_directory_build_hashes_match": true,
+  "conditions": {
+    "first": {
+      "cases": 10023,
+      "traps": 666,
+      "seconds": 4.659,
+      "process_summary": "INFO: 5 processes: 1 internal, 4 local.",
+      "hashes": {
+        "crust.bc": "f6300f63a7f79ff2de680d870a0024f481847a8f696da22a0ecc466d1ae09b8c",
+        "leaf.bc": "89eecec5d1cc25b2a5b71e927986d8a8dca34871542317b4cc71149f8c42cf3f",
+        "combine.bc": "3c8242e8b5f2018b91256519f8dcd3557812e5bf051475cdbd6a467ea14c30f0",
+        "shared.so": "ea74094221abfcfe39de4c63a3517ce04d4b66e7daeedaee628d8c92cda5c36b"
+      }
+    },
+    "repeat": {
+      "cases": 10023,
+      "traps": 666,
+      "seconds": 6.197,
+      "process_summary": "no action process summary",
+      "hashes": {
+        "crust.bc": "f6300f63a7f79ff2de680d870a0024f481847a8f696da22a0ecc466d1ae09b8c",
+        "leaf.bc": "89eecec5d1cc25b2a5b71e927986d8a8dca34871542317b4cc71149f8c42cf3f",
+        "combine.bc": "3c8242e8b5f2018b91256519f8dcd3557812e5bf051475cdbd6a467ea14c30f0",
+        "shared.so": "ea74094221abfcfe39de4c63a3517ce04d4b66e7daeedaee628d8c92cda5c36b"
+      }
+    },
+    "edit": {
+      "cases": 10023,
+      "traps": 995,
+      "seconds": 5.998,
+      "process_summary": "INFO: 3 processes: 2 action cache hit, 1 internal, 2 local.",
+      "hashes": {
+        "crust.bc": "f6300f63a7f79ff2de680d870a0024f481847a8f696da22a0ecc466d1ae09b8c",
+        "leaf.bc": "821a7af49bde52c9e75c411b98e7d0ae91597b9b74f3b212e437021af950d6d9",
+        "combine.bc": "3c8242e8b5f2018b91256519f8dcd3557812e5bf051475cdbd6a467ea14c30f0",
+        "shared.so": "112004ef189ed760e5c772a37d435adf1e15ad97e86bba1e6eed4a516269ab7b"
+      }
+    },
+    "restore": {
+      "cases": 10023,
+      "traps": 666,
+      "seconds": 4.898,
+      "process_summary": "INFO: 3 processes: 2 action cache hit, 1 internal, 2 local.",
+      "hashes": {
+        "crust.bc": "f6300f63a7f79ff2de680d870a0024f481847a8f696da22a0ecc466d1ae09b8c",
+        "leaf.bc": "89eecec5d1cc25b2a5b71e927986d8a8dca34871542317b4cc71149f8c42cf3f",
+        "combine.bc": "3c8242e8b5f2018b91256519f8dcd3557812e5bf051475cdbd6a467ea14c30f0",
+        "shared.so": "ea74094221abfcfe39de4c63a3517ce04d4b66e7daeedaee628d8c92cda5c36b"
+      }
+    }
+  }
+}

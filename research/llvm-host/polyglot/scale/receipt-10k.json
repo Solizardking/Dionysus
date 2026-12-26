@@ -1,0 +1,109 @@
+{
+  "zig_sha256": "2858dc89dbbfdd08cceda1b841e7fd0a793a1a67b49f150bc3d0d1de44ed7f51",
+  "target": "x86_64-linux-gnu",
+  "seed": 20261225,
+  "jobs": 4,
+  "result": {
+    "shards": 10,
+    "generated_arithmetic_statements": 10000,
+    "generated_cpp_lines": 10058,
+    "compile_seconds": 0.3245,
+    "edit_compile_seconds": 0.0558,
+    "first": {
+      "link_seconds": 2.0055,
+      "cache_new": 13,
+      "cache_total": 13,
+      "sha256": "dde3ceccff6effe4e3003cb7256e8eda12d75c6e9172271a51189f00cad6f06e",
+      "bytes": 265024,
+      "object_hashes": {
+        "crust.bc": "f6300f63a7f79ff2de680d870a0024f481847a8f696da22a0ecc466d1ae09b8c",
+        "leaf.bc": "89eecec5d1cc25b2a5b71e927986d8a8dca34871542317b4cc71149f8c42cf3f",
+        "driver.bc": "981a8aab9971911cde38c035a1897f0610563afb22c3bddbd56f21a76f5fa056",
+        "shard_000.bc": "8f48dad9a7f8f388e311a43d3fe9ab76953b9d05a255d4bb2fa8674cd067c4cf",
+        "shard_001.bc": "6a3f02ef2708a83ed7e3d3dbc6b5a8a12396ce67d08267a8ff4cc02e0ba4fa9b",
+        "shard_002.bc": "d222c8b35683492be08810afc56f090b6489b1e2cc62de704d730ff926ae82d4",
+        "shard_003.bc": "4f148aba947f9f5fa61062ed8b3a01359f12eb8c032f7eb3e2342c91ac8b9092",
+        "shard_004.bc": "da1a806996b77f18843dae71fbfac6e8168b188e894128cce932bdb6cb58ec5d",
+        "shard_005.bc": "4e46641364ecc9483dace8e5300edcbba04f834fe23fc85729fc0ca2ce3657fb",
+        "shard_006.bc": "9a38f1f428b7b0eae91dae02cc5b905347191463635d60996a2af65905b369d6",
+        "shard_007.bc": "f503bab2fb8818f2d9d887bb0e4a5459e38959e82503df98482a523df0070fd3",
+        "shard_008.bc": "e37253187c5fa1736d8d9716874962afa504bfcc73943813110abd4d4cab1dfb",
+        "shard_009.bc": "80607408e6ab8f65e51021e34414f6a63cd948cde0f827b716f17d6846c78d7b"
+      },
+      "cases": 36,
+      "traps": 1
+    },
+    "repeat": {
+      "link_seconds": 0.013,
+      "cache_new": 0,
+      "cache_total": 13,
+      "sha256": "dde3ceccff6effe4e3003cb7256e8eda12d75c6e9172271a51189f00cad6f06e",
+      "bytes": 265024,
+      "object_hashes": {
+        "crust.bc": "f6300f63a7f79ff2de680d870a0024f481847a8f696da22a0ecc466d1ae09b8c",
+        "leaf.bc": "89eecec5d1cc25b2a5b71e927986d8a8dca34871542317b4cc71149f8c42cf3f",
+        "driver.bc": "981a8aab9971911cde38c035a1897f0610563afb22c3bddbd56f21a76f5fa056",
+        "shard_000.bc": "8f48dad9a7f8f388e311a43d3fe9ab76953b9d05a255d4bb2fa8674cd067c4cf",
+        "shard_001.bc": "6a3f02ef2708a83ed7e3d3dbc6b5a8a12396ce67d08267a8ff4cc02e0ba4fa9b",
+        "shard_002.bc": "d222c8b35683492be08810afc56f090b6489b1e2cc62de704d730ff926ae82d4",
+        "shard_003.bc": "4f148aba947f9f5fa61062ed8b3a01359f12eb8c032f7eb3e2342c91ac8b9092",
+        "shard_004.bc": "da1a806996b77f18843dae71fbfac6e8168b188e894128cce932bdb6cb58ec5d",
+        "shard_005.bc": "4e46641364ecc9483dace8e5300edcbba04f834fe23fc85729fc0ca2ce3657fb",
+        "shard_006.bc": "9a38f1f428b7b0eae91dae02cc5b905347191463635d60996a2af65905b369d6",
+        "shard_007.bc": "f503bab2fb8818f2d9d887bb0e4a5459e38959e82503df98482a523df0070fd3",
+        "shard_008.bc": "e37253187c5fa1736d8d9716874962afa504bfcc73943813110abd4d4cab1dfb",
+        "shard_009.bc": "80607408e6ab8f65e51021e34414f6a63cd948cde0f827b716f17d6846c78d7b"
+      },
+      "cases": 36,
+      "traps": 1
+    },
+    "edit": {
+      "link_seconds": 0.1949,
+      "cache_new": 1,
+      "cache_total": 14,
+      "sha256": "dde3ceccff6effe4e3003cb7256e8eda12d75c6e9172271a51189f00cad6f06e",
+      "bytes": 265024,
+      "object_hashes": {
+        "crust.bc": "f6300f63a7f79ff2de680d870a0024f481847a8f696da22a0ecc466d1ae09b8c",
+        "leaf.bc": "89eecec5d1cc25b2a5b71e927986d8a8dca34871542317b4cc71149f8c42cf3f",
+        "driver.bc": "981a8aab9971911cde38c035a1897f0610563afb22c3bddbd56f21a76f5fa056",
+        "shard_000.bc": "67b30e8f9027f1a5c70351938e4027ea8b3abb79b8b1ded074ee460d730aef32",
+        "shard_001.bc": "6a3f02ef2708a83ed7e3d3dbc6b5a8a12396ce67d08267a8ff4cc02e0ba4fa9b",
+        "shard_002.bc": "d222c8b35683492be08810afc56f090b6489b1e2cc62de704d730ff926ae82d4",
+        "shard_003.bc": "4f148aba947f9f5fa61062ed8b3a01359f12eb8c032f7eb3e2342c91ac8b9092",
+        "shard_004.bc": "da1a806996b77f18843dae71fbfac6e8168b188e894128cce932bdb6cb58ec5d",
+        "shard_005.bc": "4e46641364ecc9483dace8e5300edcbba04f834fe23fc85729fc0ca2ce3657fb",
+        "shard_006.bc": "9a38f1f428b7b0eae91dae02cc5b905347191463635d60996a2af65905b369d6",
+        "shard_007.bc": "f503bab2fb8818f2d9d887bb0e4a5459e38959e82503df98482a523df0070fd3",
+        "shard_008.bc": "e37253187c5fa1736d8d9716874962afa504bfcc73943813110abd4d4cab1dfb",
+        "shard_009.bc": "80607408e6ab8f65e51021e34414f6a63cd948cde0f827b716f17d6846c78d7b"
+      },
+      "cases": 36,
+      "traps": 1
+    },
+    "restored": {
+      "link_seconds": 0.0245,
+      "cache_new": 0,
+      "cache_total": 14,
+      "sha256": "dde3ceccff6effe4e3003cb7256e8eda12d75c6e9172271a51189f00cad6f06e",
+      "bytes": 265024,
+      "object_hashes": {
+        "crust.bc": "f6300f63a7f79ff2de680d870a0024f481847a8f696da22a0ecc466d1ae09b8c",
+        "leaf.bc": "89eecec5d1cc25b2a5b71e927986d8a8dca34871542317b4cc71149f8c42cf3f",
+        "driver.bc": "981a8aab9971911cde38c035a1897f0610563afb22c3bddbd56f21a76f5fa056",
+        "shard_000.bc": "8f48dad9a7f8f388e311a43d3fe9ab76953b9d05a255d4bb2fa8674cd067c4cf",
+        "shard_001.bc": "6a3f02ef2708a83ed7e3d3dbc6b5a8a12396ce67d08267a8ff4cc02e0ba4fa9b",
+        "shard_002.bc": "d222c8b35683492be08810afc56f090b6489b1e2cc62de704d730ff926ae82d4",
+        "shard_003.bc": "4f148aba947f9f5fa61062ed8b3a01359f12eb8c032f7eb3e2342c91ac8b9092",
+        "shard_004.bc": "da1a806996b77f18843dae71fbfac6e8168b188e894128cce932bdb6cb58ec5d",
+        "shard_005.bc": "4e46641364ecc9483dace8e5300edcbba04f834fe23fc85729fc0ca2ce3657fb",
+        "shard_006.bc": "9a38f1f428b7b0eae91dae02cc5b905347191463635d60996a2af65905b369d6",
+        "shard_007.bc": "f503bab2fb8818f2d9d887bb0e4a5459e38959e82503df98482a523df0070fd3",
+        "shard_008.bc": "e37253187c5fa1736d8d9716874962afa504bfcc73943813110abd4d4cab1dfb",
+        "shard_009.bc": "80607408e6ab8f65e51021e34414f6a63cd948cde0f827b716f17d6846c78d7b"
+      },
+      "cases": 36,
+      "traps": 1
+    }
+  }
+}

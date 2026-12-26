@@ -1,0 +1,28 @@
+{
+  "cases": 10081,
+  "ir_sha256": "f9704de15b7be7442c19727f84ad5ea2f6727c8728f430aca7adc37515b2e332",
+  "optimizations": {
+    "O0": {
+      "cases": 10081,
+      "clean_builds_equal": true,
+      "cpp_host_pass": true,
+      "mismatches": 0,
+      "object_bytes": 816,
+      "object_sha256": "9887c2f0c68988e2ee4d0544bd748d50fc5aa52e1c6980f17788b6abf085bd7c",
+      "traps": 5063
+    },
+    "O3": {
+      "cases": 10081,
+      "clean_builds_equal": true,
+      "cpp_host_pass": true,
+      "mismatches": 0,
+      "object_bytes": 552,
+      "object_sha256": "776d3d3ff9188ae6f5f65b1d9af16aa3b966d610a72ec58cd4a2e0883c9ec02c",
+      "traps": 5063
+    }
+  },
+  "schema": "crust/llvm-host-experiment/v1",
+  "scope": "local synthetic checked-add host ABI; finite differential, not proof",
+  "source_sha256": "0031d4ddba96f807d983164b5fed9e231feaec4baf8e3b6f77deba8085fb423b",
+  "unsupported_source_refusals": 2
+}

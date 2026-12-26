@@ -1,0 +1,114 @@
+{
+  "schema": "crust/program-proof/v1",
+  "program": "quantum_swap",
+  "network": "devnet",
+  "source_sha256": "fef3ce976539a096bcd9be3aa3742a80df6ffc86f0289f66d30ec6f6cb759ec4",
+  "elf_sha256": "c1e1868b92c66acdc258d155fea70e86cf0c99dcd47f7cb7eb4dafa7eb4efa52",
+  "elf_bytes": 13480,
+  "toolchain": {
+    "crust": "0.1.0",
+    "compiler_sha256": "f9ef37227143f10508c03384b0e5c53a73ae6c1fc527ba34dd3841debbf8c57e",
+    "z3": "5.5.0"
+  },
+  "bytes": {
+    "status": "proved",
+    "paths": 573,
+    "queries": 30883
+  },
+  "rules": [
+    {
+      "instruction": "make",
+      "rule": "ensure vault.amount == old(vault.amount) + deposit",
+      "line": 32,
+      "status": "proved"
+    },
+    {
+      "instruction": "make",
+      "rule": "ensure source.amount == old(source.amount) - deposit",
+      "line": 33,
+      "status": "proved"
+    },
+    {
+      "instruction": "take",
+      "rule": "ensure maker_b.amount == old(maker_b.amount) + old(deal.receive)",
+      "line": 47,
+      "status": "proved"
+    },
+    {
+      "instruction": "take",
+      "rule": "ensure taker_b.amount == old(taker_b.amount) - old(deal.receive)",
+      "line": 48,
+      "status": "proved"
+    },
+    {
+      "instruction": "take",
+      "rule": "ensure taker_a.amount == old(taker_a.amount) + old(vault.amount)",
+      "line": 49,
+      "status": "proved"
+    },
+    {
+      "instruction": "take",
+      "rule": "ensure vault.amount == 0",
+      "line": 50,
+      "status": "proved"
+    },
+    {
+      "instruction": "take",
+      "rule": "always maker == old(maker) && taker == old(taker) (deal: Quote)",
+      "line": 13,
+      "status": "proved"
+    },
+    {
+      "instruction": "take",
+      "rule": "always mint_a == old(mint_a) && mint_b == old(mint_b) && vault == old(vault) (deal: Quote)",
+      "line": 14,
+      "status": "proved"
+    },
+    {
+      "instruction": "take",
+      "rule": "always receive == old(receive) (deal: Quote)",
+      "line": 15,
+      "status": "proved"
+    },
+    {
+      "instruction": "refund",
+      "rule": "ensure maker_a.amount == old(maker_a.amount) + old(vault.amount)",
+      "line": 61,
+      "status": "proved"
+    },
+    {
+      "instruction": "refund",
+      "rule": "ensure vault.amount == 0",
+      "line": 62,
+      "status": "proved"
+    },
+    {
+      "instruction": "refund",
+      "rule": "always maker == old(maker) && taker == old(taker) (deal: Quote)",
+      "line": 13,
+      "status": "proved"
+    },
+    {
+      "instruction": "refund",
+      "rule": "always mint_a == old(mint_a) && mint_b == old(mint_b) && vault == old(vault) (deal: Quote)",
+      "line": 14,
+      "status": "proved"
+    },
+    {
+      "instruction": "refund",
+      "rule": "always receive == old(receive) (deal: Quote)",
+      "line": 15,
+      "status": "proved"
+    }
+  ],
+  "limits": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+  ],
+  "status": "proved",
+  "seconds": 52.4
+}

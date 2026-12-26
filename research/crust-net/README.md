@@ -106,3 +106,53 @@ dynamically linked, not vendored.
 - `ru_maxrss` is the high-water mark across all children of the driver, so the
   RSS figure is not attributable to one client.
 - No HTTP/2, HTTP/3/QUIC, io_uring, external network, or deployment.
+
+## P1 — HTTP/2 over TLS 1.3 (local loopback research)
+
+P1 adds HTTP/2 through a maintained implementation: Node.js `node:http2`,
+which bundles nghttp2 (Node v24.24.0 reports nghttp2 1.71.0). The system
+`libnghttp2.so.14` (1.64.0) runtime is installed, but its development headers
+are not, and nothing was installed for this work. The P0 C/OpenSSL HTTP/1.1
+adapter is unchanged.
+
+```
+  127.0.0.1, TLS 1.3 pinned, ALPN "h2" only
+  +------------------------------+      +-----------------------------------+
+  | p1/fixture_h2_server.mjs     | <--> | p1/h2_client.mjs                  |
+  | Node http2 secure server     |  h2  | one TLS connection reused;        |
+  | same fixture bodies as P0    |      | one stream per request; bounded   |
+  | maxConcurrentStreams = 8     |      | concurrency, body, request limits |
+  +------------------------------+      +----------------+------------------+
+   disposable runtime test CA                           | JSON: observed ALPN,
+   (gen_test_certs.sh)                                  | TLS version, per-stream
+                                                        | status/bytes/sha256
+                                                        v
+  +---------------------------+         +-----------------------------------+
+  | net_account.crust (P0)    | <-----> | p1/run_p1.py driver               |
+  | per-request result        |         +----------------+------------------+
+  +---------------------------+                          |
+  +---------------------------+                          v
+  | p1/net_h2_account.crust   |  batch protocol / concurrency / reuse /
+  | p1/NetH2AccountProof.lean |  request-limit / budget classification
+  | p1/reference_h2_model.py  |  + differential tests
+  +---------------------------+
+```
+
+HTTP/2 is recorded only from the observed ALPN (`h2`) and TLS version
+(`TLSv1.3`) on an authorized connection, never from a requested option. A
+curl `--http2` request is used as an independent reference and reports
+negotiated version `2`.
+
+Benchmarks are written separately: `p1/receipt-http1.json` and
+`p1/receipt-http2.json`. The HTTP/1.1 variant starts one process and one TLS
+connection per request; the HTTP/2 variants start one Node process per batch
+and reuse one TLS connection. Because the process models differ, the timings
+are not a like-for-like protocol comparison.
+
+Reproduce: `python3 research/crust-net/p1/run_p1.py` (runs the P0 suite from a
+temporary copy, so the committed P0 `receipt.json` is preserved).
+
+P1 limitations: no HPACK inspection, no server push, no trailers, no
+chunked/streaming uploads, no connection pooling across processes. Node,
+nghttp2, OpenSSL and the fixture server are trusted components. The Lean P1
+file is a model proof of the P1 accounting functions only.

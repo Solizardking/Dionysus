@@ -1,0 +1,1793 @@
+{
+  "benchmark": {
+    "h1_seq": {
+      "batch_wall_us": {
+        "mean": 93368.7,
+        "p50": 93060.6,
+        "p95": 100084.2,
+        "p99": 100084.2
+      },
+      "batches": 8,
+      "child_cpu_seconds_total": 0.6606,
+      "label": "HTTP/1.1 + TLS 1.3, P0 C/OpenSSL adapter, one new TLS connection and process per request, sequential",
+      "mismatches": 0,
+      "observed_protocol": [
+        "HTTP/1.1+TLSv1.3"
+      ],
+      "per_request_amortized_p50_us": 5816.3,
+      "requests_per_batch": 16,
+      "status": "PASS",
+      "tls_connections_per_batch": [
+        16
+      ]
+    },
+    "h2_mux": {
+      "batch_wall_us": {
+        "mean": 78858.9,
+        "p50": 77518.6,
+        "p95": 91149.0,
+        "p99": 91149.0
+      },
+      "batches": 8,
+      "child_cpu_seconds_total": 0.7397,
+      "label": "h2 + TLS 1.3, Node http2 adapter, one TLS connection reused, up to 4 concurrent streams, one process per batch",
+      "mismatches": 0,
+      "observed_protocol": [
+        "alpn=h2+TLSv1.3"
+      ],
+      "per_request_amortized_p50_us": 4844.9,
+      "requests_per_batch": 16,
+      "status": "PASS",
+      "tls_connections_per_batch": [
+        1
+      ]
+    },
+    "h2_seq": {
+      "batch_wall_us": {
+        "mean": 80471.5,
+        "p50": 78909.1,
+        "p95": 93884.7,
+        "p99": 93884.7
+      },
+      "batches": 8,
+      "child_cpu_seconds_total": 0.7339,
+      "label": "h2 + TLS 1.3, Node http2 adapter, one TLS connection reused, 1 stream at a time, one process per batch",
+      "mismatches": 0,
+      "observed_protocol": [
+        "alpn=h2+TLSv1.3"
+      ],
+      "per_request_amortized_p50_us": 4931.8,
+      "requests_per_batch": 16,
+      "status": "PASS",
+      "tls_connections_per_batch": [
+        1
+      ]
+    },
+    "receipts": [
+      "p1/receipt-http1.json",
+      "p1/receipt-http2.json"
+    ],
+    "status": "PASS"
+  },
+  "build": {
+    "node_check_exit_codes": [
+      0,
+      0
+    ],
+    "p0_adapter_sha256": "155ba292a00c761c7cb9a4b81c5a41441816a1aa503e5d88fc1155dba6d6635e",
+    "p1_adapter": "interpreted Node.js (no build step); node --check syntax check",
+    "status": "PASS"
+  },
+  "deployment": {
+    "note": "no deployment; local only",
+    "status": "NOT RUN"
+  },
+  "differential_p0": {
+    "cases": 9503,
+    "corpus_sha256": "4e558ba03857f7455046fdedce2d54b782fed4e2176a1b19f69a59452df55213",
+    "exit_code": 0,
+    "mismatches": 0,
+    "seed": 20261226,
+    "status": "PASS"
+  },
+  "differential_p1": {
+    "cases": 6546,
+    "corpus_sha256": "1a8d68c31dce9b27c177d469388a966055bc4855df1ce75baeca418c0f5ba902",
+    "exit_code": 0,
+    "mismatches": 0,
+    "seed": 20261227,
+    "status": "PASS"
+  },
+  "exact_artifact_check": {
+    "note": "no compiled Crust artifact is claimed",
+    "status": "NOT RUN"
+  },
+  "h2_server_stats": {
+    "connections": 10,
+    "peak_concurrent_streams_per_connection": 4,
+    "stats": true
+  },
+  "lean_model_proof_p0": {
+    "axioms_used": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "scope": "model proof of P0 accounting functions only",
+    "sorry_in_source": false,
+    "status": "PASS",
+    "theorem_names": [
+      "status_ok_iff",
+      "status_redirect_iff",
+      "status_error_iff",
+      "status_invalid_outside",
+      "status_range",
+      "addFits_iff",
+      "satAdd_eq_add",
+      "satAdd_le_max",
+      "satAdd_monotone_left",
+      "chunk_step_exact",
+      "chunk_step_monotone",
+      "byteCheck_within_iff",
+      "accepted_body_bounded",
+      "accepted_budget_bounded",
+      "overflow_rejected",
+      "budget_progress",
+      "request_limit_enforced",
+      "request_count_bounded",
+      "terminal_absorbing",
+      "transition_known",
+      "terminal_stays_terminal",
+      "ok_result_sound",
+      "redirect_not_ok",
+      "canceled_reported",
+      "timed_out_reported",
+      "over_limit_state_reported",
+      "request_limit_reported"
+    ],
+    "theorems": 27
+  },
+  "lean_model_proof_p1": {
+    "axioms_used": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "scope": "model proof of P1 accounting functions only; not HTTP/2 or TLS verification",
+    "sorry_in_source": false,
+    "status": "PASS",
+    "theorem_names": [
+      "h2Confirmed_iff",
+      "http1_not_h2",
+      "stream_limit_enforced",
+      "concurrency_bounded",
+      "reuse_requires_single_connection",
+      "batchAdd_exact",
+      "batchAdd_le_max",
+      "batchAdd_monotone",
+      "budget_overflow_rejected",
+      "budget_respected",
+      "admitted_bounded",
+      "ok_batch_sound",
+      "http1_batch_rejected"
+    ],
+    "theorems": 13
+  },
+  "p0_preserved": {
+    "adapter_binary_sha256": "155ba292a00c761c7cb9a4b81c5a41441816a1aa503e5d88fc1155dba6d6635e",
+    "differential": {
+      "cases": 9503,
+      "corpus_sha256": "4e558ba03857f7455046fdedce2d54b782fed4e2176a1b19f69a59452df55213",
+      "exit_code": 0,
+      "mismatches": 0,
+      "seed": 20261226,
+      "status": "PASS"
+    },
+    "exit_code": 0,
+    "lean": {
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "status": "PASS",
+      "theorems": 27
+    },
+    "runtime_cases": [
+      17,
+      17
+    ],
+    "status": "PASS",
+    "summary": {
+      "benchmark": "PASS",
+      "build": "PASS",
+      "deployment": "NOT RUN",
+      "differential": "PASS",
+      "exact_artifact_check": "NOT RUN",
+      "lean_model_proof": "PASS",
+      "runtime_interop": "PASS"
+    }
+  },
+  "revision": {
+    "branch": "research/crust-net-p1",
+    "head_before_commit": "9762865ab25727ce53bec62769f642ddc1e3ad1a"
+  },
+  "runtime_interop": {
+    "cases": [
+      {
+        "adapter": {
+          "adapter": "crust-net-p1-node-http2",
+          "alpn": "h2",
+          "authorized": true,
+          "concurrency_limit": 4,
+          "connection_reused": true,
+          "elapsed_us": 42417,
+          "exit_code": 0,
+          "host": "127.0.0.1",
+          "max_body_bytes": 4096,
+          "max_requests": 64,
+          "peak_in_flight": 4,
+          "port": 36413,
+          "refused_over_request_limit": 0,
+          "requested_paths": [
+            "/health",
+            "/empty",
+            "/small.json",
+            "/max.bin"
+          ],
+          "requests": [
+            {
+              "body_bytes": 16,
+              "body_sha256": "4f09cac96dc6715b9ac3a5e6bf6fd54579c3dab10da64555572d91a7120bed3a",
+              "content_length": 16,
+              "elapsed_us": 12949,
+              "error": "",
+              "has_content_length": true,
+              "index": 0,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/health",
+              "status": 200,
+              "stream_id": 1
+            },
+            {
+              "body_bytes": 0,
+              "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "content_length": 0,
+              "elapsed_us": 11133,
+              "error": "",
+              "has_content_length": true,
+              "index": 1,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/empty",
+              "status": 200,
+              "stream_id": 3
+            },
+            {
+              "body_bytes": 43,
+              "body_sha256": "e20766e64edc29eebdc6f8ca8b02768d0fe4a4e12b91d00ee6c01cd154c242c0",
+              "content_length": 43,
+              "elapsed_us": 11017,
+              "error": "",
+              "has_content_length": true,
+              "index": 2,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/small.json",
+              "status": 200,
+              "stream_id": 5
+            },
+            {
+              "body_bytes": 4096,
+              "body_sha256": "d41d438c379110c7f7b2c561b1f04f26c1b4549110791f8e022f48974280c13e",
+              "content_length": 4096,
+              "elapsed_us": 10872,
+              "error": "",
+              "has_content_length": true,
+              "index": 3,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/max.bin",
+              "status": 200,
+              "stream_id": 7
+            }
+          ],
+          "server_max_concurrent_streams": 8,
+          "stderr": "",
+          "tls_cipher": "TLS_AES_256_GCM_SHA384",
+          "tls_connections": 1,
+          "tls_version": "TLSv1.3",
+          "transport": "ok"
+        },
+        "case": "h2 concurrent byte-match /health,/empty,/small.json,/max.bin on one connection",
+        "crust": {
+          "batch_bytes": 4155,
+          "batch_result": 0,
+          "completed": 4,
+          "ok_requests": 4,
+          "per_request_results": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "reuse_observed": true
+        },
+        "pass": true
+      },
+      {
+        "adapter": {
+          "adapter": "crust-net-p1-node-http2",
+          "alpn": "h2",
+          "authorized": true,
+          "concurrency_limit": 4,
+          "connection_reused": false,
+          "elapsed_us": 28312,
+          "exit_code": 0,
+          "host": "127.0.0.1",
+          "max_body_bytes": 4096,
+          "max_requests": 64,
+          "peak_in_flight": 1,
+          "port": 36413,
+          "refused_over_request_limit": 0,
+          "requested_paths": [
+            "/over.bin"
+          ],
+          "requests": [
+            {
+              "body_bytes": 4097,
+              "body_sha256": "",
+              "content_length": 4097,
+              "elapsed_us": 3762,
+              "error": "",
+              "has_content_length": true,
+              "index": 0,
+              "outcome": "over_limit",
+              "over_limit": true,
+              "path": "/over.bin",
+              "status": 200,
+              "stream_id": 1
+            }
+          ],
+          "server_max_concurrent_streams": 8,
+          "stderr": "",
+          "tls_cipher": "TLS_AES_256_GCM_SHA384",
+          "tls_connections": 1,
+          "tls_version": "TLSv1.3",
+          "transport": "ok"
+        },
+        "case": "h2 over_limit /over.bin (4097 B > 4096 B)",
+        "crust": {
+          "batch_bytes": 4097,
+          "batch_result": 4,
+          "completed": 0,
+          "ok_requests": 0,
+          "per_request_results": [
+            4
+          ],
+          "reuse_observed": false
+        },
+        "pass": true
+      },
+      {
+        "adapter": {
+          "adapter": "crust-net-p1-node-http2",
+          "alpn": "h2",
+          "authorized": true,
+          "concurrency_limit": 1,
+          "connection_reused": false,
+          "elapsed_us": 503893,
+          "exit_code": 0,
+          "host": "127.0.0.1",
+          "max_body_bytes": 4096,
+          "max_requests": 64,
+          "peak_in_flight": 1,
+          "port": 36413,
+          "refused_over_request_limit": 0,
+          "requested_paths": [
+            "/slow"
+          ],
+          "requests": [
+            {
+              "body_bytes": 0,
+              "body_sha256": "",
+              "content_length": 0,
+              "elapsed_us": 478216,
+              "error": "",
+              "has_content_length": false,
+              "index": 0,
+              "outcome": "timed_out",
+              "over_limit": false,
+              "path": "/slow",
+              "status": 0,
+              "stream_id": null
+            }
+          ],
+          "server_max_concurrent_streams": 8,
+          "stderr": "",
+          "tls_cipher": "TLS_AES_256_GCM_SHA384",
+          "tls_connections": 1,
+          "tls_version": "TLSv1.3",
+          "transport": "ok"
+        },
+        "case": "h2 timeout /slow (500 ms deadline, fixture delays 2 s)",
+        "crust": {
+          "batch_bytes": 0,
+          "batch_result": 4,
+          "completed": 0,
+          "ok_requests": 0,
+          "per_request_results": [
+            6
+          ],
+          "reuse_observed": false
+        },
+        "pass": true
+      },
+      {
+        "adapter": {
+          "adapter": "crust-net-p1-node-http2",
+          "alpn": "h2",
+          "authorized": true,
+          "concurrency_limit": 2,
+          "connection_reused": true,
+          "elapsed_us": 325160,
+          "exit_code": 0,
+          "host": "127.0.0.1",
+          "max_body_bytes": 4096,
+          "max_requests": 64,
+          "peak_in_flight": 2,
+          "port": 36413,
+          "refused_over_request_limit": 0,
+          "requested_paths": [
+            "/slow",
+            "/slow"
+          ],
+          "requests": [
+            {
+              "body_bytes": 0,
+              "body_sha256": "",
+              "content_length": 0,
+              "elapsed_us": 300900,
+              "error": "",
+              "has_content_length": false,
+              "index": 0,
+              "outcome": "canceled",
+              "over_limit": false,
+              "path": "/slow",
+              "status": 0,
+              "stream_id": null
+            },
+            {
+              "body_bytes": 0,
+              "body_sha256": "",
+              "content_length": 0,
+              "elapsed_us": 299747,
+              "error": "",
+              "has_content_length": false,
+              "index": 1,
+              "outcome": "canceled",
+              "over_limit": false,
+              "path": "/slow",
+              "status": 0,
+              "stream_id": null
+            }
+          ],
+          "server_max_concurrent_streams": 8,
+          "stderr": "",
+          "tls_cipher": "TLS_AES_256_GCM_SHA384",
+          "tls_connections": 1,
+          "tls_version": "TLSv1.3",
+          "transport": "ok"
+        },
+        "case": "h2 cancel two concurrent /slow streams after 300 ms",
+        "crust": {
+          "batch_bytes": 0,
+          "batch_result": 4,
+          "completed": 0,
+          "ok_requests": 0,
+          "per_request_results": [
+            5,
+            5
+          ],
+          "reuse_observed": false
+        },
+        "pass": true
+      },
+      {
+        "adapter": {
+          "adapter": "crust-net-p1-node-http2",
+          "alpn": "h2",
+          "authorized": true,
+          "concurrency_limit": 1,
+          "connection_reused": false,
+          "elapsed_us": 2031031,
+          "exit_code": 0,
+          "host": "127.0.0.1",
+          "max_body_bytes": 4096,
+          "max_requests": 64,
+          "peak_in_flight": 1,
+          "port": 36413,
+          "refused_over_request_limit": 0,
+          "requested_paths": [
+            "/slow"
+          ],
+          "requests": [
+            {
+              "body_bytes": 13,
+              "body_sha256": "a40a024a4bfaafa281b7b1354400a3c7fb32975fe253e1343744527dc8cbcfe8",
+              "content_length": 13,
+              "elapsed_us": 2004611,
+              "error": "",
+              "has_content_length": true,
+              "index": 0,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/slow",
+              "status": 200,
+              "stream_id": 1
+            }
+          ],
+          "server_max_concurrent_streams": 8,
+          "stderr": "",
+          "tls_cipher": "TLS_AES_256_GCM_SHA384",
+          "tls_connections": 1,
+          "tls_version": "TLSv1.3",
+          "transport": "ok"
+        },
+        "case": "h2 /slow completes within 5 s deadline",
+        "crust": {
+          "batch_bytes": 13,
+          "batch_result": 0,
+          "completed": 1,
+          "ok_requests": 1,
+          "per_request_results": [
+            1
+          ],
+          "reuse_observed": false
+        },
+        "pass": true
+      },
+      {
+        "adapter": {
+          "adapter": "crust-net-p1-node-http2",
+          "alpn": "h2",
+          "authorized": true,
+          "concurrency_limit": 3,
+          "connection_reused": true,
+          "elapsed_us": 39634,
+          "exit_code": 0,
+          "host": "127.0.0.1",
+          "max_body_bytes": 4096,
+          "max_requests": 4,
+          "peak_in_flight": 3,
+          "port": 36413,
+          "refused_over_request_limit": 2,
+          "requested_paths": [
+            "/health",
+            "/health",
+            "/health",
+            "/health",
+            "/health",
+            "/health"
+          ],
+          "requests": [
+            {
+              "body_bytes": 16,
+              "body_sha256": "4f09cac96dc6715b9ac3a5e6bf6fd54579c3dab10da64555572d91a7120bed3a",
+              "content_length": 16,
+              "elapsed_us": 5720,
+              "error": "",
+              "has_content_length": true,
+              "index": 0,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/health",
+              "status": 200,
+              "stream_id": 1
+            },
+            {
+              "body_bytes": 16,
+              "body_sha256": "4f09cac96dc6715b9ac3a5e6bf6fd54579c3dab10da64555572d91a7120bed3a",
+              "content_length": 16,
+              "elapsed_us": 4788,
+              "error": "",
+              "has_content_length": true,
+              "index": 1,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/health",
+              "status": 200,
+              "stream_id": 3
+            },
+            {
+              "body_bytes": 16,
+              "body_sha256": "4f09cac96dc6715b9ac3a5e6bf6fd54579c3dab10da64555572d91a7120bed3a",
+              "content_length": 16,
+              "elapsed_us": 4707,
+              "error": "",
+              "has_content_length": true,
+              "index": 2,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/health",
+              "status": 200,
+              "stream_id": 5
+            },
+            {
+              "body_bytes": 16,
+              "body_sha256": "4f09cac96dc6715b9ac3a5e6bf6fd54579c3dab10da64555572d91a7120bed3a",
+              "content_length": 16,
+              "elapsed_us": 1219,
+              "error": "",
+              "has_content_length": true,
+              "index": 3,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/health",
+              "status": 200,
+              "stream_id": 7
+            }
+          ],
+          "server_max_concurrent_streams": 8,
+          "stderr": "",
+          "tls_cipher": "TLS_AES_256_GCM_SHA384",
+          "tls_connections": 1,
+          "tls_version": "TLSv1.3",
+          "transport": "ok"
+        },
+        "case": "h2 request-count limit: 6 requested, max_requests 4 -> 2 refused",
+        "crust": {
+          "batch_bytes": 64,
+          "batch_result": 3,
+          "completed": 4,
+          "ok_requests": 4,
+          "per_request_results": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "reuse_observed": true
+        },
+        "pass": true
+      },
+      {
+        "adapter": {
+          "adapter": "crust-net-p1-node-http2",
+          "alpn": "h2",
+          "authorized": true,
+          "concurrency_limit": 4,
+          "connection_reused": true,
+          "elapsed_us": 33920,
+          "exit_code": 0,
+          "host": "127.0.0.1",
+          "max_body_bytes": 4096,
+          "max_requests": 64,
+          "peak_in_flight": 4,
+          "port": 36413,
+          "refused_over_request_limit": 0,
+          "requested_paths": [
+            "/max.bin",
+            "/max.bin",
+            "/max.bin",
+            "/max.bin",
+            "/max.bin",
+            "/max.bin",
+            "/max.bin",
+            "/max.bin",
+            "/max.bin",
+            "/max.bin",
+            "/max.bin",
+            "/max.bin",
+            "/max.bin",
+            "/max.bin",
+            "/max.bin",
+            "/max.bin"
+          ],
+          "requests": [
+            {
+              "body_bytes": 4096,
+              "body_sha256": "d41d438c379110c7f7b2c561b1f04f26c1b4549110791f8e022f48974280c13e",
+              "content_length": 4096,
+              "elapsed_us": 4889,
+              "error": "",
+              "has_content_length": true,
+              "index": 0,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/max.bin",
+              "status": 200,
+              "stream_id": 1
+            },
+            {
+              "body_bytes": 4096,
+              "body_sha256": "d41d438c379110c7f7b2c561b1f04f26c1b4549110791f8e022f48974280c13e",
+              "content_length": 4096,
+              "elapsed_us": 3812,
+              "error": "",
+              "has_content_length": true,
+              "index": 1,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/max.bin",
+              "status": 200,
+              "stream_id": 3
+            },
+            {
+              "body_bytes": 4096,
+              "body_sha256": "d41d438c379110c7f7b2c561b1f04f26c1b4549110791f8e022f48974280c13e",
+              "content_length": 4096,
+              "elapsed_us": 3881,
+              "error": "",
+              "has_content_length": true,
+              "index": 2,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/max.bin",
+              "status": 200,
+              "stream_id": 5
+            },
+            {
+              "body_bytes": 4096,
+              "body_sha256": "d41d438c379110c7f7b2c561b1f04f26c1b4549110791f8e022f48974280c13e",
+              "content_length": 4096,
+              "elapsed_us": 3976,
+              "error": "",
+              "has_content_length": true,
+              "index": 3,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/max.bin",
+              "status": 200,
+              "stream_id": 7
+            },
+            {
+              "body_bytes": 4096,
+              "body_sha256": "d41d438c379110c7f7b2c561b1f04f26c1b4549110791f8e022f48974280c13e",
+              "content_length": 4096,
+              "elapsed_us": 1517,
+              "error": "",
+              "has_content_length": true,
+              "index": 4,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/max.bin",
+              "status": 200,
+              "stream_id": 9
+            },
+            {
+              "body_bytes": 4096,
+              "body_sha256": "d41d438c379110c7f7b2c561b1f04f26c1b4549110791f8e022f48974280c13e",
+              "content_length": 4096,
+              "elapsed_us": 1387,
+              "error": "",
+              "has_content_length": true,
+              "index": 5,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/max.bin",
+              "status": 200,
+              "stream_id": 11
+            },
+            {
+              "body_bytes": 4096,
+              "body_sha256": "d41d438c379110c7f7b2c561b1f04f26c1b4549110791f8e022f48974280c13e",
+              "content_length": 4096,
+              "elapsed_us": 1350,
+              "error": "",
+              "has_content_length": true,
+              "index": 6,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/max.bin",
+              "status": 200,
+              "stream_id": 13
+            },
+            {
+              "body_bytes": 4096,
+              "body_sha256": "d41d438c379110c7f7b2c561b1f04f26c1b4549110791f8e022f48974280c13e",
+              "content_length": 4096,
+              "elapsed_us": 1311,
+              "error": "",
+              "has_content_length": true,
+              "index": 7,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/max.bin",
+              "status": 200,
+              "stream_id": 15
+            },
+            {
+              "body_bytes": 4096,
+              "body_sha256": "d41d438c379110c7f7b2c561b1f04f26c1b4549110791f8e022f48974280c13e",
+              "content_length": 4096,
+              "elapsed_us": 1300,
+              "error": "",
+              "has_content_length": true,
+              "index": 8,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/max.bin",
+              "status": 200,
+              "stream_id": 17
+            },
+            {
+              "body_bytes": 4096,
+              "body_sha256": "d41d438c379110c7f7b2c561b1f04f26c1b4549110791f8e022f48974280c13e",
+              "content_length": 4096,
+              "elapsed_us": 1263,
+              "error": "",
+              "has_content_length": true,
+              "index": 9,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/max.bin",
+              "status": 200,
+              "stream_id": 19
+            },
+            {
+              "body_bytes": 4096,
+              "body_sha256": "d41d438c379110c7f7b2c561b1f04f26c1b4549110791f8e022f48974280c13e",
+              "content_length": 4096,
+              "elapsed_us": 1143,
+              "error": "",
+              "has_content_length": true,
+              "index": 10,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/max.bin",
+              "status": 200,
+              "stream_id": 21
+            },
+            {
+              "body_bytes": 4096,
+              "body_sha256": "d41d438c379110c7f7b2c561b1f04f26c1b4549110791f8e022f48974280c13e",
+              "content_length": 4096,
+              "elapsed_us": 1136,
+              "error": "",
+              "has_content_length": true,
+              "index": 11,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/max.bin",
+              "status": 200,
+              "stream_id": 23
+            },
+            {
+              "body_bytes": 4096,
+              "body_sha256": "d41d438c379110c7f7b2c561b1f04f26c1b4549110791f8e022f48974280c13e",
+              "content_length": 4096,
+              "elapsed_us": 895,
+              "error": "",
+              "has_content_length": true,
+              "index": 12,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/max.bin",
+              "status": 200,
+              "stream_id": 25
+            },
+            {
+              "body_bytes": 4096,
+              "body_sha256": "d41d438c379110c7f7b2c561b1f04f26c1b4549110791f8e022f48974280c13e",
+              "content_length": 4096,
+              "elapsed_us": 757,
+              "error": "",
+              "has_content_length": true,
+              "index": 13,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/max.bin",
+              "status": 200,
+              "stream_id": 27
+            },
+            {
+              "body_bytes": 4096,
+              "body_sha256": "d41d438c379110c7f7b2c561b1f04f26c1b4549110791f8e022f48974280c13e",
+              "content_length": 4096,
+              "elapsed_us": 693,
+              "error": "",
+              "has_content_length": true,
+              "index": 14,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/max.bin",
+              "status": 200,
+              "stream_id": 29
+            },
+            {
+              "body_bytes": 4096,
+              "body_sha256": "d41d438c379110c7f7b2c561b1f04f26c1b4549110791f8e022f48974280c13e",
+              "content_length": 4096,
+              "elapsed_us": 589,
+              "error": "",
+              "has_content_length": true,
+              "index": 15,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/max.bin",
+              "status": 200,
+              "stream_id": 31
+            }
+          ],
+          "server_max_concurrent_streams": 8,
+          "stderr": "",
+          "tls_cipher": "TLS_AES_256_GCM_SHA384",
+          "tls_connections": 1,
+          "tls_version": "TLSv1.3",
+          "transport": "ok"
+        },
+        "case": "h2 total budget: 16 x 4096 B = 65536 B within budget",
+        "crust": {
+          "batch_bytes": 65536,
+          "batch_result": 0,
+          "completed": 16,
+          "ok_requests": 16,
+          "per_request_results": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "reuse_observed": true
+        },
+        "pass": true
+      },
+      {
+        "adapter": {
+          "adapter": "crust-net-p1-node-http2",
+          "alpn": "h2",
+          "authorized": true,
+          "concurrency_limit": 4,
+          "connection_reused": true,
+          "elapsed_us": 30361,
+          "exit_code": 0,
+          "host": "127.0.0.1",
+          "max_body_bytes": 4096,
+          "max_requests": 64,
+          "peak_in_flight": 4,
+          "port": 36413,
+          "refused_over_request_limit": 0,
+          "requested_paths": [
+            "/max.bin",
+            "/max.bin",
+            "/max.bin",
+            "/max.bin",
+            "/max.bin",
+            "/max.bin",
+            "/max.bin",
+            "/max.bin",
+            "/max.bin",
+            "/max.bin",
+            "/max.bin",
+            "/max.bin",
+            "/max.bin",
+            "/max.bin",
+            "/max.bin",
+            "/max.bin",
+            "/max.bin"
+          ],
+          "requests": [
+            {
+              "body_bytes": 4096,
+              "body_sha256": "d41d438c379110c7f7b2c561b1f04f26c1b4549110791f8e022f48974280c13e",
+              "content_length": 4096,
+              "elapsed_us": 4740,
+              "error": "",
+              "has_content_length": true,
+              "index": 0,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/max.bin",
+              "status": 200,
+              "stream_id": 1
+            },
+            {
+              "body_bytes": 4096,
+              "body_sha256": "d41d438c379110c7f7b2c561b1f04f26c1b4549110791f8e022f48974280c13e",
+              "content_length": 4096,
+              "elapsed_us": 3898,
+              "error": "",
+              "has_content_length": true,
+              "index": 1,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/max.bin",
+              "status": 200,
+              "stream_id": 3
+            },
+            {
+              "body_bytes": 4096,
+              "body_sha256": "d41d438c379110c7f7b2c561b1f04f26c1b4549110791f8e022f48974280c13e",
+              "content_length": 4096,
+              "elapsed_us": 3988,
+              "error": "",
+              "has_content_length": true,
+              "index": 2,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/max.bin",
+              "status": 200,
+              "stream_id": 5
+            },
+            {
+              "body_bytes": 4096,
+              "body_sha256": "d41d438c379110c7f7b2c561b1f04f26c1b4549110791f8e022f48974280c13e",
+              "content_length": 4096,
+              "elapsed_us": 4142,
+              "error": "",
+              "has_content_length": true,
+              "index": 3,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/max.bin",
+              "status": 200,
+              "stream_id": 7
+            },
+            {
+              "body_bytes": 4096,
+              "body_sha256": "d41d438c379110c7f7b2c561b1f04f26c1b4549110791f8e022f48974280c13e",
+              "content_length": 4096,
+              "elapsed_us": 1560,
+              "error": "",
+              "has_content_length": true,
+              "index": 4,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/max.bin",
+              "status": 200,
+              "stream_id": 9
+            },
+            {
+              "body_bytes": 4096,
+              "body_sha256": "d41d438c379110c7f7b2c561b1f04f26c1b4549110791f8e022f48974280c13e",
+              "content_length": 4096,
+              "elapsed_us": 1439,
+              "error": "",
+              "has_content_length": true,
+              "index": 5,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/max.bin",
+              "status": 200,
+              "stream_id": 11
+            },
+            {
+              "body_bytes": 4096,
+              "body_sha256": "d41d438c379110c7f7b2c561b1f04f26c1b4549110791f8e022f48974280c13e",
+              "content_length": 4096,
+              "elapsed_us": 1417,
+              "error": "",
+              "has_content_length": true,
+              "index": 6,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/max.bin",
+              "status": 200,
+              "stream_id": 13
+            },
+            {
+              "body_bytes": 4096,
+              "body_sha256": "d41d438c379110c7f7b2c561b1f04f26c1b4549110791f8e022f48974280c13e",
+              "content_length": 4096,
+              "elapsed_us": 1388,
+              "error": "",
+              "has_content_length": true,
+              "index": 7,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/max.bin",
+              "status": 200,
+              "stream_id": 15
+            },
+            {
+              "body_bytes": 4096,
+              "body_sha256": "d41d438c379110c7f7b2c561b1f04f26c1b4549110791f8e022f48974280c13e",
+              "content_length": 4096,
+              "elapsed_us": 988,
+              "error": "",
+              "has_content_length": true,
+              "index": 8,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/max.bin",
+              "status": 200,
+              "stream_id": 17
+            },
+            {
+              "body_bytes": 4096,
+              "body_sha256": "d41d438c379110c7f7b2c561b1f04f26c1b4549110791f8e022f48974280c13e",
+              "content_length": 4096,
+              "elapsed_us": 926,
+              "error": "",
+              "has_content_length": true,
+              "index": 9,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/max.bin",
+              "status": 200,
+              "stream_id": 19
+            },
+            {
+              "body_bytes": 4096,
+              "body_sha256": "d41d438c379110c7f7b2c561b1f04f26c1b4549110791f8e022f48974280c13e",
+              "content_length": 4096,
+              "elapsed_us": 808,
+              "error": "",
+              "has_content_length": true,
+              "index": 10,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/max.bin",
+              "status": 200,
+              "stream_id": 21
+            },
+            {
+              "body_bytes": 4096,
+              "body_sha256": "d41d438c379110c7f7b2c561b1f04f26c1b4549110791f8e022f48974280c13e",
+              "content_length": 4096,
+              "elapsed_us": 785,
+              "error": "",
+              "has_content_length": true,
+              "index": 11,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/max.bin",
+              "status": 200,
+              "stream_id": 23
+            },
+            {
+              "body_bytes": 4096,
+              "body_sha256": "d41d438c379110c7f7b2c561b1f04f26c1b4549110791f8e022f48974280c13e",
+              "content_length": 4096,
+              "elapsed_us": 732,
+              "error": "",
+              "has_content_length": true,
+              "index": 12,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/max.bin",
+              "status": 200,
+              "stream_id": 25
+            },
+            {
+              "body_bytes": 4096,
+              "body_sha256": "d41d438c379110c7f7b2c561b1f04f26c1b4549110791f8e022f48974280c13e",
+              "content_length": 4096,
+              "elapsed_us": 697,
+              "error": "",
+              "has_content_length": true,
+              "index": 13,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/max.bin",
+              "status": 200,
+              "stream_id": 27
+            },
+            {
+              "body_bytes": 4096,
+              "body_sha256": "d41d438c379110c7f7b2c561b1f04f26c1b4549110791f8e022f48974280c13e",
+              "content_length": 4096,
+              "elapsed_us": 619,
+              "error": "",
+              "has_content_length": true,
+              "index": 14,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/max.bin",
+              "status": 200,
+              "stream_id": 29
+            },
+            {
+              "body_bytes": 4096,
+              "body_sha256": "d41d438c379110c7f7b2c561b1f04f26c1b4549110791f8e022f48974280c13e",
+              "content_length": 4096,
+              "elapsed_us": 463,
+              "error": "",
+              "has_content_length": true,
+              "index": 15,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/max.bin",
+              "status": 200,
+              "stream_id": 31
+            },
+            {
+              "body_bytes": 4096,
+              "body_sha256": "d41d438c379110c7f7b2c561b1f04f26c1b4549110791f8e022f48974280c13e",
+              "content_length": 4096,
+              "elapsed_us": 302,
+              "error": "",
+              "has_content_length": true,
+              "index": 16,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/max.bin",
+              "status": 200,
+              "stream_id": 33
+            }
+          ],
+          "server_max_concurrent_streams": 8,
+          "stderr": "",
+          "tls_cipher": "TLS_AES_256_GCM_SHA384",
+          "tls_connections": 1,
+          "tls_version": "TLSv1.3",
+          "transport": "ok"
+        },
+        "case": "h2 total budget exceeded: 17 x 4096 B = 69632 B > 65536 B",
+        "crust": {
+          "batch_bytes": 69632,
+          "batch_result": 5,
+          "completed": 17,
+          "ok_requests": 16,
+          "per_request_results": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            4
+          ],
+          "reuse_observed": true
+        },
+        "pass": true
+      },
+      {
+        "adapter": {
+          "adapter": "crust-net-p1-node-http2",
+          "alpn": "h2",
+          "authorized": true,
+          "concurrency_limit": 4,
+          "connection_reused": true,
+          "elapsed_us": 59406,
+          "exit_code": 0,
+          "host": "127.0.0.1",
+          "max_body_bytes": 4096,
+          "max_requests": 64,
+          "peak_in_flight": 4,
+          "port": 36413,
+          "refused_over_request_limit": 0,
+          "requested_paths": [
+            "/health",
+            "/health",
+            "/health",
+            "/health",
+            "/health",
+            "/health",
+            "/health",
+            "/health",
+            "/health",
+            "/health",
+            "/health",
+            "/health",
+            "/health",
+            "/health",
+            "/health",
+            "/health",
+            "/health",
+            "/health",
+            "/health",
+            "/health"
+          ],
+          "requests": [
+            {
+              "body_bytes": 16,
+              "body_sha256": "4f09cac96dc6715b9ac3a5e6bf6fd54579c3dab10da64555572d91a7120bed3a",
+              "content_length": 16,
+              "elapsed_us": 5531,
+              "error": "",
+              "has_content_length": true,
+              "index": 0,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/health",
+              "status": 200,
+              "stream_id": 1
+            },
+            {
+              "body_bytes": 16,
+              "body_sha256": "4f09cac96dc6715b9ac3a5e6bf6fd54579c3dab10da64555572d91a7120bed3a",
+              "content_length": 16,
+              "elapsed_us": 4588,
+              "error": "",
+              "has_content_length": true,
+              "index": 1,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/health",
+              "status": 200,
+              "stream_id": 3
+            },
+            {
+              "body_bytes": 16,
+              "body_sha256": "4f09cac96dc6715b9ac3a5e6bf6fd54579c3dab10da64555572d91a7120bed3a",
+              "content_length": 16,
+              "elapsed_us": 4646,
+              "error": "",
+              "has_content_length": true,
+              "index": 2,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/health",
+              "status": 200,
+              "stream_id": 5
+            },
+            {
+              "body_bytes": 16,
+              "body_sha256": "4f09cac96dc6715b9ac3a5e6bf6fd54579c3dab10da64555572d91a7120bed3a",
+              "content_length": 16,
+              "elapsed_us": 4711,
+              "error": "",
+              "has_content_length": true,
+              "index": 3,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/health",
+              "status": 200,
+              "stream_id": 7
+            },
+            {
+              "body_bytes": 16,
+              "body_sha256": "4f09cac96dc6715b9ac3a5e6bf6fd54579c3dab10da64555572d91a7120bed3a",
+              "content_length": 16,
+              "elapsed_us": 1759,
+              "error": "",
+              "has_content_length": true,
+              "index": 4,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/health",
+              "status": 200,
+              "stream_id": 9
+            },
+            {
+              "body_bytes": 16,
+              "body_sha256": "4f09cac96dc6715b9ac3a5e6bf6fd54579c3dab10da64555572d91a7120bed3a",
+              "content_length": 16,
+              "elapsed_us": 1640,
+              "error": "",
+              "has_content_length": true,
+              "index": 5,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/health",
+              "status": 200,
+              "stream_id": 11
+            },
+            {
+              "body_bytes": 16,
+              "body_sha256": "4f09cac96dc6715b9ac3a5e6bf6fd54579c3dab10da64555572d91a7120bed3a",
+              "content_length": 16,
+              "elapsed_us": 1649,
+              "error": "",
+              "has_content_length": true,
+              "index": 6,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/health",
+              "status": 200,
+              "stream_id": 13
+            },
+            {
+              "body_bytes": 16,
+              "body_sha256": "4f09cac96dc6715b9ac3a5e6bf6fd54579c3dab10da64555572d91a7120bed3a",
+              "content_length": 16,
+              "elapsed_us": 1578,
+              "error": "",
+              "has_content_length": true,
+              "index": 7,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/health",
+              "status": 200,
+              "stream_id": 15
+            },
+            {
+              "body_bytes": 16,
+              "body_sha256": "4f09cac96dc6715b9ac3a5e6bf6fd54579c3dab10da64555572d91a7120bed3a",
+              "content_length": 16,
+              "elapsed_us": 1443,
+              "error": "",
+              "has_content_length": true,
+              "index": 8,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/health",
+              "status": 200,
+              "stream_id": 17
+            },
+            {
+              "body_bytes": 16,
+              "body_sha256": "4f09cac96dc6715b9ac3a5e6bf6fd54579c3dab10da64555572d91a7120bed3a",
+              "content_length": 16,
+              "elapsed_us": 1434,
+              "error": "",
+              "has_content_length": true,
+              "index": 9,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/health",
+              "status": 200,
+              "stream_id": 19
+            },
+            {
+              "body_bytes": 16,
+              "body_sha256": "4f09cac96dc6715b9ac3a5e6bf6fd54579c3dab10da64555572d91a7120bed3a",
+              "content_length": 16,
+              "elapsed_us": 1312,
+              "error": "",
+              "has_content_length": true,
+              "index": 10,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/health",
+              "status": 200,
+              "stream_id": 21
+            },
+            {
+              "body_bytes": 16,
+              "body_sha256": "4f09cac96dc6715b9ac3a5e6bf6fd54579c3dab10da64555572d91a7120bed3a",
+              "content_length": 16,
+              "elapsed_us": 1282,
+              "error": "",
+              "has_content_length": true,
+              "index": 11,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/health",
+              "status": 200,
+              "stream_id": 23
+            },
+            {
+              "body_bytes": 16,
+              "body_sha256": "4f09cac96dc6715b9ac3a5e6bf6fd54579c3dab10da64555572d91a7120bed3a",
+              "content_length": 16,
+              "elapsed_us": 1163,
+              "error": "",
+              "has_content_length": true,
+              "index": 12,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/health",
+              "status": 200,
+              "stream_id": 25
+            },
+            {
+              "body_bytes": 16,
+              "body_sha256": "4f09cac96dc6715b9ac3a5e6bf6fd54579c3dab10da64555572d91a7120bed3a",
+              "content_length": 16,
+              "elapsed_us": 1068,
+              "error": "",
+              "has_content_length": true,
+              "index": 13,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/health",
+              "status": 200,
+              "stream_id": 27
+            },
+            {
+              "body_bytes": 16,
+              "body_sha256": "4f09cac96dc6715b9ac3a5e6bf6fd54579c3dab10da64555572d91a7120bed3a",
+              "content_length": 16,
+              "elapsed_us": 1016,
+              "error": "",
+              "has_content_length": true,
+              "index": 14,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/health",
+              "status": 200,
+              "stream_id": 29
+            },
+            {
+              "body_bytes": 16,
+              "body_sha256": "4f09cac96dc6715b9ac3a5e6bf6fd54579c3dab10da64555572d91a7120bed3a",
+              "content_length": 16,
+              "elapsed_us": 954,
+              "error": "",
+              "has_content_length": true,
+              "index": 15,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/health",
+              "status": 200,
+              "stream_id": 31
+            },
+            {
+              "body_bytes": 16,
+              "body_sha256": "4f09cac96dc6715b9ac3a5e6bf6fd54579c3dab10da64555572d91a7120bed3a",
+              "content_length": 16,
+              "elapsed_us": 753,
+              "error": "",
+              "has_content_length": true,
+              "index": 16,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/health",
+              "status": 200,
+              "stream_id": 33
+            },
+            {
+              "body_bytes": 16,
+              "body_sha256": "4f09cac96dc6715b9ac3a5e6bf6fd54579c3dab10da64555572d91a7120bed3a",
+              "content_length": 16,
+              "elapsed_us": 664,
+              "error": "",
+              "has_content_length": true,
+              "index": 17,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/health",
+              "status": 200,
+              "stream_id": 35
+            },
+            {
+              "body_bytes": 16,
+              "body_sha256": "4f09cac96dc6715b9ac3a5e6bf6fd54579c3dab10da64555572d91a7120bed3a",
+              "content_length": 16,
+              "elapsed_us": 623,
+              "error": "",
+              "has_content_length": true,
+              "index": 18,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/health",
+              "status": 200,
+              "stream_id": 37
+            },
+            {
+              "body_bytes": 16,
+              "body_sha256": "4f09cac96dc6715b9ac3a5e6bf6fd54579c3dab10da64555572d91a7120bed3a",
+              "content_length": 16,
+              "elapsed_us": 590,
+              "error": "",
+              "has_content_length": true,
+              "index": 19,
+              "outcome": "completed",
+              "over_limit": false,
+              "path": "/health",
+              "status": 200,
+              "stream_id": 39
+            }
+          ],
+          "server_max_concurrent_streams": 8,
+          "stderr": "",
+          "tls_cipher": "TLS_AES_256_GCM_SHA384",
+          "tls_connections": 1,
+          "tls_version": "TLSv1.3",
+          "transport": "ok"
+        },
+        "case": "h2 concurrency bound respected (peak_in_flight <= 4, server max 8)",
+        "crust": {
+          "batch_bytes": 320,
+          "batch_result": 0,
+          "completed": 20,
+          "ok_requests": 20,
+          "per_request_results": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "reuse_observed": true
+        },
+        "pass": true
+      },
+      {
+        "adapter": {
+          "adapter": "crust-net-p1-node-http2",
+          "alpn": "",
+          "authorization_error": "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
+          "authorized": false,
+          "concurrency_limit": 4,
+          "connection_reused": false,
+          "detail": "unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca",
+          "elapsed_us": 24059,
+          "exit_code": 4,
+          "host": "127.0.0.1",
+          "max_body_bytes": 4096,
+          "max_requests": 64,
+          "peak_in_flight": 0,
+          "port": 36413,
+          "refused_over_request_limit": 0,
+          "requested_paths": [
+            "/health"
+          ],
+          "requests": [],
+          "server_max_concurrent_streams": null,
+          "stderr": "",
+          "tls_cipher": "",
+          "tls_connections": 1,
+          "tls_version": "",
+          "transport": "tls_verify_failed"
+        },
+        "case": "negative: h2 untrusted CA rejected",
+        "pass": true
+      },
+      {
+        "adapter": {
+          "exit_code": 2,
+          "stderr": "unknown or incomplete option --host (hosts, proxies, headers and credentials are not accepted)"
+        },
+        "case": "negative: option --host refused",
+        "pass": true
+      },
+      {
+        "adapter": {
+          "exit_code": 2,
+          "stderr": "unknown or incomplete option --proxy (hosts, proxies, headers and credentials are not accepted)"
+        },
+        "case": "negative: option --proxy refused",
+        "pass": true
+      },
+      {
+        "adapter": {
+          "exit_code": 2,
+          "stderr": "unknown or incomplete option --header (hosts, proxies, headers and credentials are not accepted)"
+        },
+        "case": "negative: option --header refused",
+        "pass": true
+      },
+      {
+        "adapter": {
+          "exit_code": 2,
+          "stderr": "unknown or incomplete option --user (hosts, proxies, headers and credentials are not accepted)"
+        },
+        "case": "negative: option --user refused",
+        "pass": true
+      },
+      {
+        "adapter": {
+          "exit_code": 2,
+          "stderr": "path not in fixed fixture list"
+        },
+        "case": "negative: path outside fixed fixture list refused",
+        "pass": true
+      },
+      {
+        "case": "reference: curl --http2 reports negotiated version 2 and matching body",
+        "curl_http_version": "2",
+        "pass": true
+      },
+      {
+        "adapter": {
+          "adapter": "crust-net-p1-node-http2",
+          "alpn": "",
+          "authorization_error": "ERR_TLS_CERT_ALTNAME_INVALID",
+          "authorized": false,
+          "concurrency_limit": 4,
+          "connection_reused": false,
+          "detail": "Hostname/IP does not match certificate's altnames: IP: 127.0.0.1 is not in the cert's list: 127.0.0.2",
+          "elapsed_us": 24405,
+          "exit_code": 4,
+          "host": "127.0.0.1",
+          "max_body_bytes": 4096,
+          "max_requests": 64,
+          "peak_in_flight": 0,
+          "port": 39627,
+          "refused_over_request_limit": 0,
+          "requested_paths": [
+            "/health"
+          ],
+          "requests": [],
+          "server_max_concurrent_streams": null,
+          "stderr": "",
+          "tls_cipher": "",
+          "tls_connections": 1,
+          "tls_version": "",
+          "transport": "tls_verify_failed"
+        },
+        "case": "negative: h2 wrong-IP certificate rejected",
+        "pass": true
+      },
+      {
+        "adapter": {
+          "adapter": "crust-net-p1-node-http2",
+          "alpn": "",
+          "authorized": true,
+          "concurrency_limit": 4,
+          "connection_reused": false,
+          "elapsed_us": 25070,
+          "exit_code": 8,
+          "host": "127.0.0.1",
+          "max_body_bytes": 4096,
+          "max_requests": 64,
+          "peak_in_flight": 0,
+          "port": 39257,
+          "refused_over_request_limit": 0,
+          "requested_paths": [
+            "/health"
+          ],
+          "requests": [],
+          "server_max_concurrent_streams": null,
+          "stderr": "",
+          "tls_cipher": "TLS_AES_256_GCM_SHA384",
+          "tls_connections": 1,
+          "tls_version": "TLSv1.3",
+          "transport": "protocol_mismatch"
+        },
+        "case": "negative: h2 client against HTTP/1.1-only fixture does not negotiate h2",
+        "pass": true
+      }
+    ],
+    "failed": 0,
+    "passed": 18,
+    "status": "PASS",
+    "total": 18
+  },
+  "schema": "crust-net-p1-receipt/v1",
+  "scope": "local loopback research only",
+  "sources_sha256": {
+    "NetAccountProof.lean": "55db3494bb8d74917c45e2e970dc166eb43d4d6914557d6d52bf9098f27f488e",
+    "README.md": "c2590cc106dfe36ac3c5911c4dba84cd802772d129fd79516982d2076bcc7cb2",
+    "adapter/crust_net_adapter.c": "2242bd6f7eba3d6a8311e5a99121ee99d66ad319843fb934de752f2260a117ef",
+    "fixture_server.py": "00fc00f3511dd02307ac12eb5d8ac564eb9f5882e550109426e050ee89da0b7d",
+    "gen_test_certs.sh": "92c7d51ac8eee42a1f57edc42d38a433a1705a1e460d98479a35eea8b44003c5",
+    "net_account.crust": "d81183e90df43de547701b77d3fd27a19a676af1418662cfa4977ab08749d7a1",
+    "p1/NetH2AccountProof.lean": "51b585bbe31a48610997aa1b5650c1a9d102cbcdc8a2f353d3d29a9949139037",
+    "p1/fixture_h2_server.mjs": "b5d1fa1ea3256cc5c69685a19f6e7f0fdf77ca720200d44847830ea55efdc86a",
+    "p1/h2_client.mjs": "f0aeb0a0bc7a451676298b5cfbca8317455d9f7a141ec8bbad73ef3a3557ab14",
+    "p1/net_h2_account.crust": "02cb2425d9ef93323354348702571fd6b3ed24895f139bf1d98b24d48ec715eb",
+    "p1/reference_h2_model.py": "e18deafc6d660eafc84ce450e006be4abea3008e7c1e3f16c14f3143fa8c3bdf",
+    "p1/run_p1.py": "18d8e0c32aea91fbbf163624ac41e2efb7d3712e9e698a6d5f8de699e2ef5877",
+    "p1/test_net_h2_account.py": "33e244cfffa52b67ec3f7774a49014328d5cf1d39e64eba305df90c5dab4dabb",
+    "reference_model.py": "02451e79bd1b4293966e11f23b65598d9bbe32d54a09cf824664d7bf2a5a204d",
+    "run_p0.py": "7b72751b8d1ded35990b1b5fe74d9b040bf46cac70dcfe4d055d872d97bf496f",
+    "test_net_account.py": "94e41ee0e473437197a309250861d51b4b39575481fcd2401b2822c94506ed5b"
+  },
+  "toolchain": {
+    "curl": "curl 8.14.1 (x86_64-pc-linux-gnu) libcurl/8.14.1 OpenSSL/3.5.10 zlib/1.3.1 brotli/1.1.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.64.0 nghttp3/1.8.0 librtmp/2.3 OpenLDAP/2.6.10",
+    "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+    "h2_library": "Node.js built-in node:http2 (nghttp2 bundled in Node)",
+    "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "libnghttp2_runtime": "libnghttp2.so.14 (1.64.0) installed; libnghttp2 development headers NOT installed",
+    "node": "v24.24.0",
+    "node_bundled_nghttp2": "1.71.0",
+    "node_openssl": "3.5.10",
+    "openssl": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+    "python3": "3.13.5"
+  }
+}

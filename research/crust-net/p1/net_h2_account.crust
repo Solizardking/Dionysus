@@ -1,0 +1,92 @@
+// Crust Net P1: pure host-side HTTP/2 multiplexing, connection-reuse and
+// batch-budget accounting over inert metadata supplied by the trusted local
+// HTTP/2 adapter. No networking, no frame parsing.
+//
+// Protocol observation codes (supplied by the adapter from the negotiated
+// ALPN and TLS version, never from a requested option):
+//   0 none/unknown, 1 HTTP/1.1 over TLS 1.3, 2 h2 over TLS 1.3, 3 other
+//
+// P1 batch result codes:
+//   0 ok (every admitted request classified ok)
+//   1 protocol_not_h2
+//   2 concurrency_violation
+//   3 request_limit_refused (some requested paths were not admitted)
+//   4 request_not_ok (at least one admitted request was not ok)
+//   5 budget_exceeded
+//   6 empty_batch
+
+fn add_fits(a: u64, b: u64) -> bool {
+    b <= U64_MAX - a
+}
+
+// Observed protocol must be h2 over TLS 1.3 and the certificate authorized.
+fn h2_confirmed(observed_protocol: u64, authorized: bool) -> bool {
+    if observed_protocol == 2 { authorized } else { false }
+}
+
+// A new stream may open only while fewer than the concurrency limit are open.
+fn stream_allowed(in_flight: u64, concurrency_limit: u64) -> bool {
+    in_flight < concurrency_limit
+}
+
+// Observed peak concurrency must respect both the client limit and, when the
+// server advertised one (has_server_limit), the server's MAX_CONCURRENT_STREAMS.
+fn concurrency_respected(peak_in_flight: u64, concurrency_limit: u64,
+                         has_server_limit: bool, server_limit: u64) -> bool {
+    if peak_in_flight > concurrency_limit {
+        false
+    } else if has_server_limit {
+        peak_in_flight <= server_limit
+    } else {
+        true
+    }
+}
+
+// Connection reuse: more than one completed request carried on exactly one
+// TLS connection.
+fn reuse_observed(tls_connections: u64, completed_requests: u64) -> bool {
+    if tls_connections == 1 { completed_requests > 1 } else { false }
+}
+
+// Add one response body to the batch total; saturates at U64_MAX and reports
+// overflow separately through batch_overflows.
+fn batch_overflows(total: u64, body_bytes: u64) -> bool {
+    !add_fits(total, body_bytes)
+}
+
+fn batch_add(total: u64, body_bytes: u64) -> u64 {
+    if add_fits(total, body_bytes) { total + body_bytes } else { U64_MAX }
+}
+
+fn batch_within_budget(overflowed: bool, total_bytes: u64, total_budget_bytes: u64) -> bool {
+    if overflowed { false } else { total_bytes <= total_budget_bytes }
+}
+
+// Count of admitted requests: min(requested, max_requests).
+fn admitted_count(requested: u64, max_requests: u64) -> u64 {
+    if requested < max_requests { requested } else { max_requests }
+}
+
+// Deterministic P1 batch classification. Precedence: protocol, empty batch,
+// concurrency, budget, per-request outcomes, request-limit refusal.
+fn classify_batch(observed_protocol: u64, authorized: bool, admitted: u64,
+                  ok_requests: u64, refused_over_request_limit: u64,
+                  peak_in_flight: u64, concurrency_limit: u64,
+                  has_server_limit: bool, server_limit: u64,
+                  budget_overflowed: bool, total_bytes: u64, total_budget_bytes: u64) -> u64 {
+    if !h2_confirmed(observed_protocol, authorized) {
+        1
+    } else if admitted == 0 {
+        6
+    } else if !concurrency_respected(peak_in_flight, concurrency_limit, has_server_limit, server_limit) {
+        2
+    } else if !batch_within_budget(budget_overflowed, total_bytes, total_budget_bytes) {
+        5
+    } else if ok_requests != admitted {
+        4
+    } else if refused_over_request_limit != 0 {
+        3
+    } else {
+        0
+    }
+}

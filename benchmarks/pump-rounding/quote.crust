@@ -1,0 +1,49 @@
+// SPDX-License-Identifier: Apache-2.0
+// PUMP-01. Pure arithmetic over fictional, unscaled, unsigned base units.
+// Evaluate quote only after admitted returns true. All x: u64 are allowed.
+// A checked trap is an unsupported calculation, never a price of zero.
+// side 0: buy with a budget, 1: buy a target quantity, 2: sell a quantity.
+// t and q are virtual token and quote reserves. r is the real-token cap.
+// p and c are effective protocol and creator rates in basis points.
+fn admitted(side: u64, t: u64, q: u64, r: u64, p: u64, c: u64) -> bool {
+    side <= 2 && q > 0 && r > 0 && r < t && p <= 10000 && c <= 10000 - p
+}
+
+fn smaller(a: u64, b: u64) -> u64 {
+    if a < b { a } else { b }
+}
+
+// Input to the curve. Reserve one budget unit BEFORE the fee division.
+// For a target buy the cap applies before pricing, not after it.
+fn adjusted(side: u64, r: u64, x: u64, p: u64, c: u64) -> u64 {
+    if x == 0 { 0 }
+    else if side == 0 { muldiv(x - 1, 10000, 10000 + p + c) }
+    else if side == 1 { smaller(x, r) }
+    else { x }
+}
+
+// Quotient before rounding adjustments. muldiv widens the product.
+// Checked u64 addition for t+a or q+a can refuse an oversized divisor.
+fn quotient(side: u64, t: u64, q: u64, a: u64) -> u64 {
+    if side == 0 { muldiv(a, t, q + a) }
+    else if side == 1 { muldiv(a, q, t - a) }
+    else { muldiv(a, q, t + a) }
+}
+
+fn fees(gross: u64, p: u64, c: u64) -> u64 {
+    ceildiv(gross, p, 10000) + ceildiv(gross, c, 10000)
+}
+
+// Exact division is the important distinction: a positive target buy
+// pays floor + 1 even at remainder zero. Zero requests short-circuit.
+fn quote(side: u64, t: u64, q: u64, r: u64, x: u64, p: u64, c: u64) -> u64 {
+    if x == 0 { 0 } else {
+        let a = adjusted(side, r, x, p, c);
+        let z = quotient(side, t, q, a);
+        if side == 0 { smaller(z, r) }
+        else if side == 1 {
+            let cost = z + 1;
+            cost + fees(cost, p, c)
+        } else { z - fees(z, p, c) }
+    }
+}

@@ -1,0 +1,42 @@
+// Where the fees of one exact-out swap go (Raydium cp-swap 3d69122). Rates are in millionths.
+// exact_out prices the swap; these are the amounts the pool records next to it, so they are defined
+// only for a swap exact_out accepts.
+fn before_fee(amount: u64, rate: u64) -> u64 { ceildiv(amount, 1000000, 1000000 - rate) }
+
+fn input_rate(trade_rate: u64, creator_rate: u64, creator_on_input: bool) -> u64 {
+    if creator_on_input { trade_rate + creator_rate } else { trade_rate }
+}
+
+// What leaves the output reserve: the trader's part and, if it is taken there, the creator's.
+fn taken(out: u64, creator_rate: u64, creator_on_input: bool) -> u64 {
+    if creator_on_input { out } else { before_fee(out, creator_rate) }
+}
+
+fn net_input(x: u64, y: u64, out: u64, creator_rate: u64, creator_on_input: bool) -> u64 {
+    let gone = taken(out, creator_rate, creator_on_input);
+    ceildiv(x, gone, y - gone)
+}
+
+fn input_fee(x: u64, y: u64, out: u64, trade_rate: u64, creator_rate: u64, creator_on_input: bool) -> u64 {
+    let net = net_input(x, y, out, creator_rate, creator_on_input);
+    before_fee(net, input_rate(trade_rate, creator_rate, creator_on_input)) - net
+}
+
+// The creator's part of a shared input fee rounds down, so the pool keeps the odd unit.
+fn creator_fee(x: u64, y: u64, out: u64, trade_rate: u64, creator_rate: u64, creator_on_input: bool) -> u64 {
+    if creator_on_input {
+        muldiv(input_fee(x, y, out, trade_rate, creator_rate, true), creator_rate, trade_rate + creator_rate)
+    } else { taken(out, creator_rate, false) - out }
+}
+
+fn trade_fee(x: u64, y: u64, out: u64, trade_rate: u64, creator_rate: u64, creator_on_input: bool) -> u64 {
+    let fee = input_fee(x, y, out, trade_rate, creator_rate, creator_on_input);
+    if creator_on_input { fee - creator_fee(x, y, out, trade_rate, creator_rate, true) } else { fee }
+}
+
+// The protocol's and the fund's shares of the trade fee, each rounded down.
+fn fee_share(fee: u64, rate: u64) -> u64 { muldiv(fee, rate, 1000000) }
+
+fn output_reserve_after(y: u64, out: u64, creator_rate: u64, creator_on_input: bool) -> u64 {
+    y - taken(out, creator_rate, creator_on_input)
+}

@@ -1,0 +1,14 @@
+// Wrong on purpose: the fee is a share of the net input, not of the gross one.
+fn exact_out(x: u64, y: u64, out: u64, trade_rate: u64, creator_rate: u64, creator_on_input: u64,
+             maximum: u64) -> u64 {
+    let creator_on_output = 1 - creator_on_input;
+    let input_rate = trade_rate + creator_rate * creator_on_input;
+    let input_rate_set = 1 / (input_rate + creator_on_output);
+    let out_set = 1 / out;
+    let taken = ceildiv(out, 1000000, 1000000 - creator_rate * creator_on_output);
+    let net = ceildiv(x, taken, y - taken);
+    let gross = net + ceildiv(net, input_rate, 1000000);
+    let gross_set = 1 / gross;
+    let below_maximum = maximum - gross;
+    gross
+}

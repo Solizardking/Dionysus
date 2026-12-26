@@ -1,0 +1,25 @@
+// The exact-out quote of Raydium's constant-product pool (cp-swap 3d69122): how much must go in
+// to receive exactly `out`. Rates are in millionths. creator_on_input is 1 when the creator fee is
+// taken from the input token and 0 when it is taken from the output token.
+//
+// Every step rounds up, against the trader: the output is grossed up for a creator fee on the
+// output, then the swap is inverted, then the input is grossed up for the fee on the input.
+//
+// It refuses what the swap refuses: an output of zero, an output the pool cannot pay, a fee rate of
+// 100% or more, both rates zero when the creator fee is on the input, an input of zero or past u64,
+// and an input above the maximum.
+//
+// This is the pricing only. It moves no tokens, and mints with a transfer fee are not covered.
+fn exact_out(x: u64, y: u64, out: u64, trade_rate: u64, creator_rate: u64, creator_on_input: u64,
+             maximum: u64) -> u64 {
+    let creator_on_output = 1 - creator_on_input;
+    let input_rate = trade_rate + creator_rate * creator_on_input;
+    let input_rate_set = 1 / (input_rate + creator_on_output);
+    let out_set = 1 / out;
+    let taken = ceildiv(out, 1000000, 1000000 - creator_rate * creator_on_output);
+    let net = ceildiv(x, taken, y - taken);
+    let gross = ceildiv(net, 1000000, 1000000 - input_rate);
+    let gross_set = 1 / gross;
+    let below_maximum = maximum - gross;
+    gross
+}

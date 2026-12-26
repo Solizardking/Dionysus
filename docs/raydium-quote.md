@@ -70,6 +70,7 @@ same results as the source on 12,764 cases chosen for the limits, so they appear
 ## Not covered
 
 - Raydium's deployed program, or its code compiled to sBPF.
-- Exact-out swaps, and mints with a Token-2022 transfer fee.
+- Exact-out swaps, which have [their own comparison](../evidence/ray01-exact-out/README.md), and mints with a
+  Token-2022 transfer fee.
 - Pool accounts, pool status, open time and token transfers. No pool was forked and no liquidity is involved.
 - This is not a security audit, and Raydium has not reviewed or endorsed it.

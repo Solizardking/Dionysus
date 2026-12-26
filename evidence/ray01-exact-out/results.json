@@ -1,0 +1,164 @@
+{
+  "schema": "crust/ray01-exact-out/v1",
+  "seed": 20261226,
+  "reference": {
+    "repository": "https://github.com/raydium-io/raydium-cp-swap",
+    "commit": "3d69122790e97cd6aff24e8ba95940793773f58c",
+    "license": "Apache-2.0"
+  },
+  "groups": {
+    "every pool with reserves 0 to 20 and every output up to one past the reserve, 8 rate pairs": 84672,
+    "limits of u64 and of the rate scale, 7 rate pairs": 16128,
+    "rates of 100% and more": 110,
+    "seeded, everyday sizes": 100000,
+    "seeded, random bit lengths and rates": 100000,
+    "every fourth accepted case again, with the maximum one below the quote and equal to it": 115538
+  },
+  "cases": 416448,
+  "distinct_cases": 416387,
+  "sha256": {
+    "exact_out.crust": "201d7b77ef5eea61d31d0ad404d1af2e34c813a464ead868dddedd7e6db4bf16",
+    "exact_out_fees.crust": "0d0b02719fdda0d95a478b2ef6d1729c743ee3d6e4d7bd9d86b18142bcc06a07",
+    "reference.rs": "7d4549e3d5d9ccdfe84dd09d4e1c77738e6b8335b4a508168c24b08f2cdb8c2c",
+    "host.rs": "40485516a28bc5a1b9237a1f3b729331deec8cba735ec93b864902cc221a2ff2",
+    "sdk/raydium-cpmm-reference/Cargo.lock": "d963736958cf2e13dff22c338b0e579a572f7894df43c900d9a5de8906e12433",
+    "generated Rust, exact_out": "049a38db9287d8ce2a5772b4aebd3119f77d4c8cece375b7b916eabb80565ea6",
+    "generated Rust, exact_out_fees": "15ea6f59b4bf88b951a2308ae88d53a4a8d5afe1169e3412394ee2e3f7d4c5d5",
+    "cases": "2d922a637c77c90cd69fa21ac9da02404d3c5ffa523c8920807a00023792c49c",
+    "reference answers": "77f2aae0cf847bf5146b07a632abd99d9ed7b30b83cb01fd7279438ea49988eb"
+  },
+  "reference_outcomes": {
+    "err no-result": 4886,
+    "err panic": 55044,
+    "err slippage": 57769,
+    "err zero-asked": 7392,
+    "err zero-input": 2514,
+    "ok": 288843
+  },
+  "round_trip_in_raydium_code": {
+    "accepted": 288843,
+    "exact_in_pays_less_than_asked": 0,
+    "one_unit_less_input_is_enough": 0,
+    "exact_in_pays_exactly_what_was_asked": 209340,
+    "largest_surplus_paid": 9223372036854775806,
+    "input_reserve_would_pass_u64": 1051
+  },
+  "port": {
+    "native": {
+      "cases": 416448,
+      "mismatches": 0
+    },
+    "interpreter": {
+      "cases": 416448,
+      "mismatches": 0
+    },
+    "generated Python": {
+      "cases": 416448,
+      "mismatches": 0
+    }
+  },
+  "controls": {
+    "always_adds_one": {
+      "cases": 416448,
+      "mismatches": 31906,
+      "smallest": {
+        "x": 0,
+        "y": 2,
+        "out": 1,
+        "trade_rate": 0,
+        "creator_rate": 0,
+        "protocol_rate": 120000,
+        "fund_rate": 40000,
+        "creator_on_input": 0,
+        "maximum": 18446744073709551615,
+        "reference": "err zero-input",
+        "got": "1"
+      }
+    },
+    "creator_fee_rounds_down": {
+      "cases": 416448,
+      "mismatches": 86007,
+      "smallest": {
+        "x": 1,
+        "y": 2,
+        "out": 1,
+        "trade_rate": 0,
+        "creator_rate": 1,
+        "protocol_rate": 120000,
+        "fund_rate": 40000,
+        "creator_on_input": 0,
+        "maximum": 18446744073709551615,
+        "reference": "err panic",
+        "got": "1"
+      }
+    },
+    "fee_added_on_top": {
+      "cases": 416448,
+      "mismatches": 293853,
+      "smallest": {
+        "x": 1,
+        "y": 2,
+        "out": 1,
+        "trade_rate": 333333,
+        "creator_rate": 333333,
+        "protocol_rate": 120000,
+        "fund_rate": 40000,
+        "creator_on_input": 1,
+        "maximum": 18446744073709551615,
+        "reference": "ok 3 1 0 0 1 2 1 1 0",
+        "got": "2"
+      }
+    },
+    "input_fee_rounds_down": {
+      "cases": 416448,
+      "mismatches": 313621,
+      "smallest": {
+        "x": 1,
+        "y": 2,
+        "out": 1,
+        "trade_rate": 1,
+        "creator_rate": 0,
+        "protocol_rate": 120000,
+        "fund_rate": 40000,
+        "creator_on_input": 0,
+        "maximum": 18446744073709551615,
+        "reference": "ok 2 1 0 0 0 2 1 1 0",
+        "got": "1"
+      }
+    },
+    "swap_rounds_down": {
+      "cases": 416448,
+      "mismatches": 308711,
+      "smallest": {
+        "x": 1,
+        "y": 3,
+        "out": 1,
+        "trade_rate": 0,
+        "creator_rate": 0,
+        "protocol_rate": 120000,
+        "fund_rate": 40000,
+        "creator_on_input": 0,
+        "maximum": 18446744073709551615,
+        "reference": "ok 1 0 0 0 0 2 2 1 0",
+        "got": "refused"
+      }
+    },
+    "zero_rates_accepted": {
+      "cases": 416448,
+      "mismatches": 4391,
+      "smallest": {
+        "x": 1,
+        "y": 2,
+        "out": 1,
+        "trade_rate": 0,
+        "creator_rate": 0,
+        "protocol_rate": 120000,
+        "fund_rate": 40000,
+        "creator_on_input": 1,
+        "maximum": 18446744073709551615,
+        "reference": "err no-result",
+        "got": "1"
+      }
+    }
+  }
+}

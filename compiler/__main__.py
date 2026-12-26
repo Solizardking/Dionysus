@@ -133,7 +133,20 @@ def main(argv=None) -> int:
     p_check.add_argument("source", type=Path)
     p_compile = sub.add_parser("compile", help="compile a .crust file")
     p_compile.add_argument("source", type=Path)
-    p_compile.add_argument("--target", choices=["python", "ir-json"] + CONTRACT_TARGETS)
+    p_compile.add_argument("--target", choices=["python", "ir-json", "reduction-ir", "llvm-ir"] + CONTRACT_TARGETS)
+    p_compile.add_argument("--reduce-fn", help="function name for reduction-ir / llvm-ir lowering")
+    p_compile.add_argument("--simd-target", default="x86_64-avx2",
+                           choices=["x86_64-avx2", "x86_64-avx512", "aarch64-neon", "scalar-fallback"],
+                           help="SIMD target profile for reduction-ir / llvm-ir")
+    p_compile.add_argument("--simd-strategy",
+                           choices=["split_u16_lanes", "widen_u64", "checked_scalar"],
+                           help="override reduction lowering strategy (validated against bounds)")
+    p_compile.add_argument("--tile-iters", type=int,
+                           help="tile iteration bound for split_u16_lanes (validated against u32 lane overflow)")
+    p_compile.add_argument("--unroll", type=int, choices=[1, 2], default=1,
+                           help="vector loop unroll factor for llvm-ir (default: 1)")
+    p_compile.add_argument("--emit-smt2", type=Path,
+                           help="optional path to write SMT-LIB2 proof obligations for reduction-ir / llvm-ir")
     p_compile.add_argument("--out", type=Path)
     p_compile.add_argument("--chain", choices=CHAINS,
                            help="compile a chain spec into a verification "
@@ -187,6 +200,40 @@ def main(argv=None) -> int:
 
     if args.target == "ir-json":
         output = dumps(lower_module(module, protections))
+    elif args.target in ("reduction-ir", "llvm-ir"):
+        from .codegen_llvm import emit_llvm_ir
+        from .reduction_ir import (analyze_fn_ir, build_reduction_ir,
+                                   dumps_reduction_ir, export_smtlib2)
+        mod_ir = lower_module(module, protections)
+        fns = mod_ir["functions"]
+        if args.reduce_fn:
+            fn_ir = next((f for f in fns if f["name"] == args.reduce_fn), None)
+            if fn_ir is None:
+                print(f"{args.source}: error: no such function {args.reduce_fn!r}", file=sys.stderr)
+                return 1
+            chosen_analysis = analyze_fn_ir(fn_ir)
+        else:
+            eligible = [analyze_fn_ir(f) for f in fns]
+            eligible = [a for a in eligible if a["eligible"]]
+            if not eligible:
+                print(f"{args.source}: error: no eligible typed reduction function found", file=sys.stderr)
+                return 1
+            chosen_analysis = eligible[0]
+        try:
+            red = build_reduction_ir(
+                chosen_analysis,
+                source_ir_schema=mod_ir["schema"],
+                target=args.simd_target,
+                strategy=args.simd_strategy,
+                tile_iters=args.tile_iters,
+                unroll=args.unroll,
+            )
+        except CompileError as exc:
+            print(exc.format(str(args.source)), file=sys.stderr)
+            return 1
+        if args.emit_smt2 is not None:
+            args.emit_smt2.write_text(export_smtlib2(red), encoding="utf-8", newline="\n")
+        output = dumps_reduction_ir(red) if args.target == "reduction-ir" else emit_llvm_ir(red)
     else:
         output = generate_python(module, protections)
     try:

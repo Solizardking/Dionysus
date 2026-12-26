@@ -1,0 +1,5 @@
+// Pure scalar reduction specification compiled through Crust IR -> LLVM IR SIMD.
+fn add_u32(acc: u64, x: u64) -> u64 {
+    assert(x <= 4294967295);
+    acc + x
+}

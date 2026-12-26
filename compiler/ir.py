@@ -17,7 +17,8 @@ PROFILES = {
 }
 
 
-def lower_module(module: A.Module, protections: dict) -> dict:
+def lower_module(module: A.Module, protections: dict, *,
+                 include_reductions: bool = False) -> dict:
     policies = []
     functions = []
     for item in module.items:
@@ -38,7 +39,11 @@ def lower_module(module: A.Module, protections: dict) -> dict:
                 "returns": item.ret_type,
                 "body": _block(item.body),
             })
-    return {"schema": "crust/ir/v1", "policies": policies, "functions": functions}
+    ir = {"schema": "crust/ir/v1", "policies": policies, "functions": functions}
+    if include_reductions:
+        from .reduction_ir import extract_reductions
+        ir["reductions"] = extract_reductions(ir)
+    return ir
 
 
 def dumps(ir: dict) -> str:

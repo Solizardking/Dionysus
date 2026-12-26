@@ -1,0 +1,276 @@
+{
+  "schema": "crust/program-proof/v1",
+  "program": "pump_lifecycle",
+  "network": "both",
+  "source_sha256": "55601e40e9941096d445ec8bf201843ff8fe2ce774711862b158866217ad36f9",
+  "elf_sha256": "33e2d2e352851b102f1dc5042d2e30df43d9160af8711918f69041a1b840fe19",
+  "elf_bytes": 2608,
+  "toolchain": {
+    "crust": "0.1.0",
+    "compiler_sha256": "f9ef37227143f10508c03384b0e5c53a73ae6c1fc527ba34dd3841debbf8c57e",
+    "z3": "5.5.0"
+  },
+  "bytes": {
+    "status": "proved",
+    "paths": 102,
+    "queries": 1388
+  },
+  "rules": [
+    {
+      "instruction": "create",
+      "rule": "ensure record.real_sol == 0 && record.complete == 0 && record.migrated == 0",
+      "line": 69,
+      "status": "proved"
+    },
+    {
+      "instruction": "create",
+      "rule": "always virtual_token == real_token + token_offset (record: LaunchRecord)",
+      "line": 42,
+      "status": "proved"
+    },
+    {
+      "instruction": "create",
+      "rule": "always virtual_sol == real_sol + sol_offset (record: LaunchRecord)",
+      "line": 43,
+      "status": "proved"
+    },
+    {
+      "instruction": "create",
+      "rule": "always real_token <= initial_real_token (record: LaunchRecord)",
+      "line": 44,
+      "status": "proved"
+    },
+    {
+      "instruction": "create",
+      "rule": "always initial_real_token <= total_supply (record: LaunchRecord)",
+      "line": 45,
+      "status": "proved"
+    },
+    {
+      "instruction": "create",
+      "rule": "always complete <= 1 && migrated <= 1 (record: LaunchRecord)",
+      "line": 46,
+      "status": "proved"
+    },
+    {
+      "instruction": "create",
+      "rule": "always migrated == 0 || (complete == 1 && real_token == 0) (record: LaunchRecord)",
+      "line": 48,
+      "status": "proved"
+    },
+    {
+      "instruction": "buy",
+      "rule": "ensure old(record.real_token) - record.real_token == token_amount",
+      "line": 82,
+      "status": "proved"
+    },
+    {
+      "instruction": "buy",
+      "rule": "ensure record.real_sol - old(record.real_sol) == sol_amount",
+      "line": 83,
+      "status": "proved"
+    },
+    {
+      "instruction": "buy",
+      "rule": "ensure record.complete == 1 || record.real_token > 0",
+      "line": 84,
+      "status": "proved"
+    },
+    {
+      "instruction": "buy",
+      "rule": "ensure record.total_supply == old(record.total_supply)",
+      "line": 85,
+      "status": "proved"
+    },
+    {
+      "instruction": "buy",
+      "rule": "always creator == old(creator) (record: LaunchRecord)",
+      "line": 40,
+      "status": "proved"
+    },
+    {
+      "instruction": "buy",
+      "rule": "always virtual_token == real_token + token_offset (record: LaunchRecord)",
+      "line": 42,
+      "status": "proved"
+    },
+    {
+      "instruction": "buy",
+      "rule": "always virtual_sol == real_sol + sol_offset (record: LaunchRecord)",
+      "line": 43,
+      "status": "proved"
+    },
+    {
+      "instruction": "buy",
+      "rule": "always real_token <= initial_real_token (record: LaunchRecord)",
+      "line": 44,
+      "status": "proved"
+    },
+    {
+      "instruction": "buy",
+      "rule": "always initial_real_token <= total_supply (record: LaunchRecord)",
+      "line": 45,
+      "status": "proved"
+    },
+    {
+      "instruction": "buy",
+      "rule": "always complete <= 1 && migrated <= 1 (record: LaunchRecord)",
+      "line": 46,
+      "status": "proved"
+    },
+    {
+      "instruction": "buy",
+      "rule": "always migrated == 0 || (complete == 1 && real_token == 0) (record: LaunchRecord)",
+      "line": 48,
+      "status": "proved"
+    },
+    {
+      "instruction": "sell",
+      "rule": "ensure record.real_token - old(record.real_token) == token_amount",
+      "line": 97,
+      "status": "proved"
+    },
+    {
+      "instruction": "sell",
+      "rule": "ensure old(record.real_sol) - record.real_sol == sol_amount",
+      "line": 98,
+      "status": "proved"
+    },
+    {
+      "instruction": "sell",
+      "rule": "ensure record.complete == old(record.complete)",
+      "line": 99,
+      "status": "proved"
+    },
+    {
+      "instruction": "sell",
+      "rule": "ensure record.total_supply == old(record.total_supply)",
+      "line": 100,
+      "status": "proved"
+    },
+    {
+      "instruction": "sell",
+      "rule": "always creator == old(creator) (record: LaunchRecord)",
+      "line": 40,
+      "status": "proved"
+    },
+    {
+      "instruction": "sell",
+      "rule": "always virtual_token == real_token + token_offset (record: LaunchRecord)",
+      "line": 42,
+      "status": "proved"
+    },
+    {
+      "instruction": "sell",
+      "rule": "always virtual_sol == real_sol + sol_offset (record: LaunchRecord)",
+      "line": 43,
+      "status": "proved"
+    },
+    {
+      "instruction": "sell",
+      "rule": "always real_token <= initial_real_token (record: LaunchRecord)",
+      "line": 44,
+      "status": "proved"
+    },
+    {
+      "instruction": "sell",
+      "rule": "always initial_real_token <= total_supply (record: LaunchRecord)",
+      "line": 45,
+      "status": "proved"
+    },
+    {
+      "instruction": "sell",
+      "rule": "always complete <= 1 && migrated <= 1 (record: LaunchRecord)",
+      "line": 46,
+      "status": "proved"
+    },
+    {
+      "instruction": "sell",
+      "rule": "always migrated == 0 || (complete == 1 && real_token == 0) (record: LaunchRecord)",
+      "line": 48,
+      "status": "proved"
+    },
+    {
+      "instruction": "migrate",
+      "rule": "ensure record.migrated == 1",
+      "line": 106,
+      "status": "proved"
+    },
+    {
+      "instruction": "migrate",
+      "rule": "ensure record.virtual_token == old(record.virtual_token)",
+      "line": 107,
+      "status": "proved"
+    },
+    {
+      "instruction": "migrate",
+      "rule": "ensure record.virtual_sol == old(record.virtual_sol)",
+      "line": 108,
+      "status": "proved"
+    },
+    {
+      "instruction": "migrate",
+      "rule": "ensure record.real_token == old(record.real_token)",
+      "line": 109,
+      "status": "proved"
+    },
+    {
+      "instruction": "migrate",
+      "rule": "ensure record.real_sol == old(record.real_sol)",
+      "line": 110,
+      "status": "proved"
+    },
+    {
+      "instruction": "migrate",
+      "rule": "always creator == old(creator) (record: LaunchRecord)",
+      "line": 40,
+      "status": "proved"
+    },
+    {
+      "instruction": "migrate",
+      "rule": "always virtual_token == real_token + token_offset (record: LaunchRecord)",
+      "line": 42,
+      "status": "proved"
+    },
+    {
+      "instruction": "migrate",
+      "rule": "always virtual_sol == real_sol + sol_offset (record: LaunchRecord)",
+      "line": 43,
+      "status": "proved"
+    },
+    {
+      "instruction": "migrate",
+      "rule": "always real_token <= initial_real_token (record: LaunchRecord)",
+      "line": 44,
+      "status": "proved"
+    },
+    {
+      "instruction": "migrate",
+      "rule": "always initial_real_token <= total_supply (record: LaunchRecord)",
+      "line": 45,
+      "status": "proved"
+    },
+    {
+      "instruction": "migrate",
+      "rule": "always complete <= 1 && migrated <= 1 (record: LaunchRecord)",
+      "line": 46,
+      "status": "proved"
+    },
+    {
+      "instruction": "migrate",
+      "rule": "always migrated == 0 || (complete == 1 && real_token == 0) (record: LaunchRecord)",
+      "line": 48,
+      "status": "proved"
+    }
+  ],
+  "limits": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+  ],
+  "status": "proved",
+  "seconds": 137.1
+}

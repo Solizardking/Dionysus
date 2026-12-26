@@ -1,0 +1,111 @@
+// PUMP-02: synthetic launch accounting lifecycle model.
+//
+// Original native Crust bookkeeping model of the fictional launch state
+// transitions described in the pinned public specification
+// (pump-fun/pump-public-docs, docs/PUMP_PROGRAM_README.md, sections
+// "State / Bonding curve" and "Instructions"). It records reserve counters
+// only: no real token launch, accounts, transactions, signing, funds,
+// deployment or live API testing. Amounts moved by buy/sell are inputs to
+// the model; pricing (the bonding-curve formula and fees) is out of scope
+// for this slot and is not modelled here.
+//
+// Rules taken from the pinned specification:
+// - On creation the virtual/real token reserves, virtual SOL reserves and
+//   total supply are initialised from configuration; real SOL starts at 0.
+// - A buy decreases virtual and real token reserves by the same token
+//   amount and increases virtual and real SOL reserves by the same lamport
+//   amount; a sell moves both pairs the other way by the same amounts.
+// - `complete` starts false and is set true at the end of the buy that
+//   leaves real token reserves at zero.
+// - `migrate` applies to a completed curve (complete and zero real token
+//   reserves) and is idempotent: running it again changes nothing.
+//
+// Model choices where the pinned specification is silent are listed as
+// limitations in README.md (notably: trading is halted once complete).
+program pump_lifecycle;
+
+account LaunchRecord {
+    creator: key,
+    virtual_token: u64,
+    virtual_sol: u64,
+    real_token: u64,
+    real_sol: u64,
+    total_supply: u64,
+    initial_real_token: u64,
+    token_offset: u64,
+    sol_offset: u64,
+    complete: u64,
+    migrated: u64,
+
+    always creator == old(creator);
+    // Same-amount moves keep both virtual-minus-real offsets constant.
+    always virtual_token == real_token + token_offset;
+    always virtual_sol == real_sol + sol_offset;
+    always real_token <= initial_real_token;
+    always initial_real_token <= total_supply;
+    always complete <= 1 && migrated <= 1;
+    // A migrated record is a completed record with no real tokens left.
+    always migrated == 0 || (complete == 1 && real_token == 0);
+}
+
+instruction create(record: new LaunchRecord, creator: signer,
+                   virtual_token: u64, virtual_sol: u64,
+                   real_token: u64, total_supply: u64) {
+    require real_token > 0;
+    require real_token <= total_supply;
+    require virtual_token >= real_token;
+    require virtual_sol > 0;
+    record.creator = creator;
+    record.virtual_token = virtual_token;
+    record.virtual_sol = virtual_sol;
+    record.real_token = real_token;
+    record.real_sol = 0;
+    record.total_supply = total_supply;
+    record.initial_real_token = real_token;
+    record.token_offset = virtual_token - real_token;
+    record.sol_offset = virtual_sol;
+    record.complete = 0;
+    record.migrated = 0;
+    ensure record.real_sol == 0 && record.complete == 0 && record.migrated == 0;
+}
+
+instruction buy(record: mut LaunchRecord, token_amount: u64, sol_amount: u64) {
+    require record.complete == 0 && record.migrated == 0;
+    require token_amount > 0 && token_amount <= record.real_token;
+    require sol_amount > 0;
+    require sol_amount <= 18446744073709551615 - record.virtual_sol;
+    record.virtual_token = record.virtual_token - token_amount;
+    record.real_token = record.real_token - token_amount;
+    record.virtual_sol = record.virtual_sol + sol_amount;
+    record.real_sol = record.real_sol + sol_amount;
+    record.complete = if record.real_token == 0 { 1 } else { 0 };
+    ensure old(record.real_token) - record.real_token == token_amount;
+    ensure record.real_sol - old(record.real_sol) == sol_amount;
+    ensure record.complete == 1 || record.real_token > 0;
+    ensure record.total_supply == old(record.total_supply);
+}
+
+instruction sell(record: mut LaunchRecord, token_amount: u64, sol_amount: u64) {
+    require record.complete == 0 && record.migrated == 0;
+    require token_amount > 0;
+    require token_amount <= record.initial_real_token - record.real_token;
+    require sol_amount > 0 && sol_amount <= record.real_sol;
+    record.virtual_token = record.virtual_token + token_amount;
+    record.real_token = record.real_token + token_amount;
+    record.virtual_sol = record.virtual_sol - sol_amount;
+    record.real_sol = record.real_sol - sol_amount;
+    ensure record.real_token - old(record.real_token) == token_amount;
+    ensure old(record.real_sol) - record.real_sol == sol_amount;
+    ensure record.complete == old(record.complete);
+    ensure record.total_supply == old(record.total_supply);
+}
+
+instruction migrate(record: mut LaunchRecord) {
+    require record.complete == 1 && record.real_token == 0;
+    record.migrated = 1;
+    ensure record.migrated == 1;
+    ensure record.virtual_token == old(record.virtual_token);
+    ensure record.virtual_sol == old(record.virtual_sol);
+    ensure record.real_token == old(record.real_token);
+    ensure record.real_sol == old(record.real_sol);
+}

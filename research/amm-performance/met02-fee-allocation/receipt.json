@@ -1,0 +1,27 @@
+{
+ "schema": "met02-receipt-1",
+ "issue": 653,
+ "pinned_reference": {
+  "url": "https://docs.meteora.ag/core-products/dlmm/formulas",
+  "section": "Fee Split",
+  "retrieved": "2026-12-26",
+  "license_note": "Documentation page; no code or text copied, only the published arithmetic rules re-implemented."
+ },
+ "hashes_sha256": {
+  "fee_allocation.crust": "af400555f22c0925afc320cec1fdf7a240d9a1cb68565773d37da69854d8ce89",
+  "reference.py": "646731e82a9e99bd01754a5fd96044a2ed726ec721e230c9c58161d04df3200c",
+  "fixtures.json": "949529c5384661280b215e9b6d37a7c2648fafd2f541fe900ce6fca7da336bb1",
+  "compare.py": "23e6caf4a3c40d919e0983ed9fbd138aff45ae5d153c0430ee32f466e7425dd8",
+  "results.json": "3289bd98daa191eceb2c4290245f1e7b741f54e368e33eb3e4d164c596f6de50"
+ },
+ "python_version": "3.12.3",
+ "counts": {
+  "mm_split": 198,
+  "host_split": 53,
+  "mixed_split": 258,
+  "positions": 50,
+  "expected_traps": 4,
+  "interpreter_spot_checks": 7
+ },
+ "status": "pass"
+}

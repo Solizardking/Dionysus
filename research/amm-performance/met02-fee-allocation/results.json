@@ -1,0 +1,15 @@
+{
+ "schema": "met02-results-1",
+ "issue": 653,
+ "counts": {
+  "mm_split": 198,
+  "host_split": 53,
+  "mixed_split": 258,
+  "positions": 50,
+  "expected_traps": 4,
+  "interpreter_spot_checks": 7
+ },
+ "max_position_dust": 4,
+ "failures": [],
+ "status": "pass"
+}

@@ -1,0 +1,104 @@
+// MET-02: Meteora DLMM synthetic fee allocation conformance (issue #653).
+//
+// Original native Crust source modelling only the documented fee-split
+// arithmetic from the public Meteora DLMM formulas page
+// (https://docs.meteora.ag/core-products/dlmm/formulas, "Fee Split"
+// section, retrieved 2026-12-26). All inputs are harmless fictional
+// integers. No accounts, transactions, signing, broadcasting, funds,
+// deployment, live API testing, or production-compatibility claim.
+//
+// Documented rules modelled:
+//   protocol fee   = floor(trading fee * protocol share bps / 10_000)
+//   LP fee         = trading fee - protocol fee          (LP keeps remainder)
+//   host fee       = floor(protocol fee * 2_000 / 10_000)   (HOST_FEE_BPS)
+//   protocol rest  = protocol fee - host fee
+//   total MM fee   = ceil(trading fee * MM amount in / total amount in)
+//                    (liquidity-source split, rounding favors MM)
+//   total LO fee   = trading fee - total MM fee
+//   LO participant = floor(total LO fee * 5_000 / 10_000) (LIMIT_ORDER_FEE_SHARE)
+//   LO protocol    = total LO fee - LO participant
+//   host on LO     = min(floor(floor(total LO fee * share / 10_000)
+//                              * 2_000 / 10_000), LO protocol fee)
+//   mixed host     = floor(MM protocol fee * 2_000 / 10_000) + host on LO
+//   mixed protocol = MM protocol fee + LO protocol fee - mixed host
+//
+// Supported domain: protocol share <= 2_500 bps (documented maximum);
+// every intermediate product must fit u64 (checked arithmetic traps
+// outside that domain instead of wrapping). See README.md limitations.
+
+fn protocol_fee(trading_fee: u64, protocol_share_bps: u64) -> u64 {
+    assert(protocol_share_bps <= 2500);
+    trading_fee * protocol_share_bps / 10000
+}
+
+fn lp_fee(trading_fee: u64, protocol_share_bps: u64) -> u64 {
+    trading_fee - protocol_fee(trading_fee, protocol_share_bps)
+}
+
+fn host_fee(protocol_fee_amount: u64) -> u64 {
+    protocol_fee_amount * 2000 / 10000
+}
+
+fn protocol_remainder(protocol_fee_amount: u64) -> u64 {
+    protocol_fee_amount - host_fee(protocol_fee_amount)
+}
+
+fn ceil_div(numerator: u64, denominator: u64) -> u64 {
+    assert(denominator > 0);
+    if numerator == 0 {
+        0
+    } else {
+        (numerator - 1) / denominator + 1
+    }
+}
+
+fn total_mm_fee(trading_fee: u64, mm_amount_in: u64, total_amount_in: u64) -> u64 {
+    assert(total_amount_in > 0);
+    assert(mm_amount_in <= total_amount_in);
+    ceil_div(trading_fee * mm_amount_in, total_amount_in)
+}
+
+fn total_limit_order_fee(trading_fee: u64, mm_amount_in: u64, total_amount_in: u64) -> u64 {
+    trading_fee - total_mm_fee(trading_fee, mm_amount_in, total_amount_in)
+}
+
+fn limit_order_participant_fee(limit_order_fee: u64) -> u64 {
+    limit_order_fee * 5000 / 10000
+}
+
+fn limit_order_protocol_fee(limit_order_fee: u64) -> u64 {
+    limit_order_fee - limit_order_participant_fee(limit_order_fee)
+}
+
+fn host_fee_on_limit_order(limit_order_fee: u64, protocol_share_bps: u64) -> u64 {
+    assert(protocol_share_bps <= 2500);
+    let capped_base = limit_order_fee * protocol_share_bps / 10000;
+    let uncapped = capped_base * 2000 / 10000;
+    let cap = limit_order_protocol_fee(limit_order_fee);
+    if uncapped < cap {
+        uncapped
+    } else {
+        cap
+    }
+}
+
+fn mixed_host_fee(mm_protocol_fee: u64, limit_order_fee: u64, protocol_share_bps: u64) -> u64 {
+    host_fee(mm_protocol_fee)
+        + host_fee_on_limit_order(limit_order_fee, protocol_share_bps)
+}
+
+fn mixed_protocol_remainder(mm_protocol_fee: u64, limit_order_fee: u64, protocol_share_bps: u64) -> u64 {
+    mm_protocol_fee + limit_order_protocol_fee(limit_order_fee)
+        - mixed_host_fee(mm_protocol_fee, limit_order_fee, protocol_share_bps)
+}
+
+// Generic proportional credit for one fictional position, rounded down
+// when credited (the documented per-position rounding direction).
+// Conservation across positions is checked by compare.py as
+// sum(position credits) + undistributed dust == total, with the dust
+// reported explicitly rather than silently assigned.
+fn position_fee_floor(total: u64, weight: u64, weight_sum: u64) -> u64 {
+    assert(weight_sum > 0);
+    assert(weight <= weight_sum);
+    total * weight / weight_sum
+}

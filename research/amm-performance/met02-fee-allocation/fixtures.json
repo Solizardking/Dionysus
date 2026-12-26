@@ -1,0 +1,2978 @@
+{
+ "schema": "met02-fixtures-1",
+ "issue": 653,
+ "seed": 65320261226,
+ "note": "Deterministic harmless fictional integers only. No real accounts, pools, or amounts.",
+ "mm_split": [
+  {
+   "trading_fee": 0,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 0,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 0,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 0,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 0,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 0,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 1,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 1,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 1,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 1,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 2,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 2,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 2,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 2,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 2,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 2,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 3,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 3,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 3,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 3,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 3,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 3,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 9,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 9,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 9,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 9,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 9,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 9,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 10,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 10,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 10,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 10,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 10,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 10,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 11,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 11,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 11,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 11,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 11,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 11,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 49,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 49,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 49,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 49,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 49,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 49,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 50,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 50,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 50,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 50,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 50,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 50,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 99,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 99,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 99,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 99,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 99,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 99,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 100,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 100,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 100,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 100,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 101,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 101,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 101,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 101,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 101,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 101,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 999,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 999,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 999,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 999,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 999,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 999,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 1000,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 1000,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 1000,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 1000,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1000,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1000,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 1001,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 1001,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 1001,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 1001,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1001,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1001,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 12345,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 12345,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 12345,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 12345,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 12345,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 12345,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 999999,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 999999,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 999999,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 999999,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 999999,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 999999,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 1000000,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 1000000,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 1000000,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 1000000,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1000000,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1000000,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 1000001,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 1000001,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 1000001,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 1000001,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1000001,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1000001,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 1000000007,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 1000000007,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 1000000007,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 1000000007,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1000000007,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1000000007,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 1000000000039,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 1000000000039,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 1000000000039,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 1000000000039,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1000000000039,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1000000000039,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 3689348814741910,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 3689348814741910,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 3689348814741910,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 3689348814741910,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 3689348814741910,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 3689348814741910,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 7378697629483820,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 7378697629483820,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 7378697629483820,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 7378697629483820,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 7378697629483820,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 7378697629483820,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 397179592953901,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 7886262762016,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 898978786618130,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 591069798437434,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 302849264368170,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 406285290054153,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 589768161426725,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 679744748041706,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 752015784686359,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 419582273380551,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 864179982404348,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 964848966859648,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 498961379023369,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 873258300014287,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 680286433441297,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 525958689261640,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 876317639545674,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 913334067795406,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 498214977352654,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 337292052344401,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 350209849031393,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 188808364869623,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 565724001016855,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 744908963160444,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 592712967860948,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 338249347222144,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 431188315244545,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 684202878301422,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 555845951499041,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 991812887781210,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 910889877914529,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 973688014689385,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 279313365785870,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 782238635012122,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 338444243117769,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 573007179964698,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 62429678799775,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 369236713080717,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 949585368452127,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 32412153032618,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 600804155395604,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 451849136935382,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 680407124362564,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 575489376057474,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 695610231142271,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 512185494676982,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 850274181718945,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 444866296207873,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 274494050694696,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 642788292759749,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 3795987373714,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 58769079450519,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 231563453287926,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 570611768134207,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 843110554917665,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 788797925961524,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 868942384198815,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 609882274974025,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 168523781133260,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 965318065472170,
+   "protocol_share_bps": 2500
+  }
+ ],
+ "host_split": [
+  {
+   "protocol_fee": 0
+  },
+  {
+   "protocol_fee": 1
+  },
+  {
+   "protocol_fee": 2
+  },
+  {
+   "protocol_fee": 3
+  },
+  {
+   "protocol_fee": 9
+  },
+  {
+   "protocol_fee": 10
+  },
+  {
+   "protocol_fee": 11
+  },
+  {
+   "protocol_fee": 49
+  },
+  {
+   "protocol_fee": 50
+  },
+  {
+   "protocol_fee": 99
+  },
+  {
+   "protocol_fee": 100
+  },
+  {
+   "protocol_fee": 101
+  },
+  {
+   "protocol_fee": 999
+  },
+  {
+   "protocol_fee": 1000
+  },
+  {
+   "protocol_fee": 1001
+  },
+  {
+   "protocol_fee": 12345
+  },
+  {
+   "protocol_fee": 999999
+  },
+  {
+   "protocol_fee": 1000000
+  },
+  {
+   "protocol_fee": 1000001
+  },
+  {
+   "protocol_fee": 1000000007
+  },
+  {
+   "protocol_fee": 1000000000039
+  },
+  {
+   "protocol_fee": 3689348814741910
+  },
+  {
+   "protocol_fee": 7378697629483820
+  },
+  {
+   "protocol_fee": 423284690368423
+  },
+  {
+   "protocol_fee": 789155216943639
+  },
+  {
+   "protocol_fee": 545052245918762
+  },
+  {
+   "protocol_fee": 356702369499247
+  },
+  {
+   "protocol_fee": 486989832359070
+  },
+  {
+   "protocol_fee": 602138073981974
+  },
+  {
+   "protocol_fee": 31460242128374
+  },
+  {
+   "protocol_fee": 502911445481316
+  },
+  {
+   "protocol_fee": 133239952731963
+  },
+  {
+   "protocol_fee": 866270766700935
+  },
+  {
+   "protocol_fee": 643571564682563
+  },
+  {
+   "protocol_fee": 551818546026916
+  },
+  {
+   "protocol_fee": 589422537828735
+  },
+  {
+   "protocol_fee": 259335014973642
+  },
+  {
+   "protocol_fee": 322443876406918
+  },
+  {
+   "protocol_fee": 160265722581908
+  },
+  {
+   "protocol_fee": 260081396295636
+  },
+  {
+   "protocol_fee": 794954245416033
+  },
+  {
+   "protocol_fee": 566194364780198
+  },
+  {
+   "protocol_fee": 241616661124837
+  },
+  {
+   "protocol_fee": 190181412548691
+  },
+  {
+   "protocol_fee": 302714211615478
+  },
+  {
+   "protocol_fee": 687963545235054
+  },
+  {
+   "protocol_fee": 233052309044713
+  },
+  {
+   "protocol_fee": 356700640239039
+  },
+  {
+   "protocol_fee": 443379122610533
+  },
+  {
+   "protocol_fee": 968200495105175
+  },
+  {
+   "protocol_fee": 699512246359245
+  },
+  {
+   "protocol_fee": 826431864313928
+  },
+  {
+   "protocol_fee": 378897736192856
+  }
+ ],
+ "mixed_split": [
+  {
+   "trading_fee": 0,
+   "mm_amount_in": 0,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 0,
+   "mm_amount_in": 0,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 0,
+   "mm_amount_in": 1,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 0,
+   "mm_amount_in": 1,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 0,
+   "mm_amount_in": 33,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 0,
+   "mm_amount_in": 33,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 0,
+   "mm_amount_in": 50,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 0,
+   "mm_amount_in": 50,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 0,
+   "mm_amount_in": 99,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 0,
+   "mm_amount_in": 99,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 0,
+   "mm_amount_in": 100,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 0,
+   "mm_amount_in": 100,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 0,
+   "mm_amount_in": 1,
+   "total_amount_in": 3,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 0,
+   "mm_amount_in": 1,
+   "total_amount_in": 3,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 0,
+   "mm_amount_in": 2,
+   "total_amount_in": 3,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 0,
+   "mm_amount_in": 2,
+   "total_amount_in": 3,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 0,
+   "mm_amount_in": 7,
+   "total_amount_in": 9,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 0,
+   "mm_amount_in": 7,
+   "total_amount_in": 9,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1,
+   "mm_amount_in": 0,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1,
+   "mm_amount_in": 0,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1,
+   "mm_amount_in": 1,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1,
+   "mm_amount_in": 1,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1,
+   "mm_amount_in": 33,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1,
+   "mm_amount_in": 33,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1,
+   "mm_amount_in": 50,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1,
+   "mm_amount_in": 50,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1,
+   "mm_amount_in": 99,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1,
+   "mm_amount_in": 99,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1,
+   "mm_amount_in": 100,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1,
+   "mm_amount_in": 100,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1,
+   "mm_amount_in": 1,
+   "total_amount_in": 3,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1,
+   "mm_amount_in": 1,
+   "total_amount_in": 3,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1,
+   "mm_amount_in": 2,
+   "total_amount_in": 3,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1,
+   "mm_amount_in": 2,
+   "total_amount_in": 3,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1,
+   "mm_amount_in": 7,
+   "total_amount_in": 9,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1,
+   "mm_amount_in": 7,
+   "total_amount_in": 9,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 3,
+   "mm_amount_in": 0,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 3,
+   "mm_amount_in": 0,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 3,
+   "mm_amount_in": 1,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 3,
+   "mm_amount_in": 1,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 3,
+   "mm_amount_in": 33,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 3,
+   "mm_amount_in": 33,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 3,
+   "mm_amount_in": 50,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 3,
+   "mm_amount_in": 50,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 3,
+   "mm_amount_in": 99,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 3,
+   "mm_amount_in": 99,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 3,
+   "mm_amount_in": 100,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 3,
+   "mm_amount_in": 100,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 3,
+   "mm_amount_in": 1,
+   "total_amount_in": 3,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 3,
+   "mm_amount_in": 1,
+   "total_amount_in": 3,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 3,
+   "mm_amount_in": 2,
+   "total_amount_in": 3,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 3,
+   "mm_amount_in": 2,
+   "total_amount_in": 3,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 3,
+   "mm_amount_in": 7,
+   "total_amount_in": 9,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 3,
+   "mm_amount_in": 7,
+   "total_amount_in": 9,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 10,
+   "mm_amount_in": 0,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 10,
+   "mm_amount_in": 0,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 10,
+   "mm_amount_in": 1,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 10,
+   "mm_amount_in": 1,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 10,
+   "mm_amount_in": 33,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 10,
+   "mm_amount_in": 33,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 10,
+   "mm_amount_in": 50,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 10,
+   "mm_amount_in": 50,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 10,
+   "mm_amount_in": 99,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 10,
+   "mm_amount_in": 99,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 10,
+   "mm_amount_in": 100,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 10,
+   "mm_amount_in": 100,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 10,
+   "mm_amount_in": 1,
+   "total_amount_in": 3,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 10,
+   "mm_amount_in": 1,
+   "total_amount_in": 3,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 10,
+   "mm_amount_in": 2,
+   "total_amount_in": 3,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 10,
+   "mm_amount_in": 2,
+   "total_amount_in": 3,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 10,
+   "mm_amount_in": 7,
+   "total_amount_in": 9,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 10,
+   "mm_amount_in": 7,
+   "total_amount_in": 9,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 99,
+   "mm_amount_in": 0,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 99,
+   "mm_amount_in": 0,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 99,
+   "mm_amount_in": 1,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 99,
+   "mm_amount_in": 1,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 99,
+   "mm_amount_in": 33,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 99,
+   "mm_amount_in": 33,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 99,
+   "mm_amount_in": 50,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 99,
+   "mm_amount_in": 50,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 99,
+   "mm_amount_in": 99,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 99,
+   "mm_amount_in": 99,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 99,
+   "mm_amount_in": 100,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 99,
+   "mm_amount_in": 100,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 99,
+   "mm_amount_in": 1,
+   "total_amount_in": 3,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 99,
+   "mm_amount_in": 1,
+   "total_amount_in": 3,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 99,
+   "mm_amount_in": 2,
+   "total_amount_in": 3,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 99,
+   "mm_amount_in": 2,
+   "total_amount_in": 3,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 99,
+   "mm_amount_in": 7,
+   "total_amount_in": 9,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 99,
+   "mm_amount_in": 7,
+   "total_amount_in": 9,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 100,
+   "mm_amount_in": 0,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 100,
+   "mm_amount_in": 0,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 100,
+   "mm_amount_in": 1,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 100,
+   "mm_amount_in": 1,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 100,
+   "mm_amount_in": 33,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 100,
+   "mm_amount_in": 33,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 100,
+   "mm_amount_in": 50,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 100,
+   "mm_amount_in": 50,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 100,
+   "mm_amount_in": 99,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 100,
+   "mm_amount_in": 99,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 100,
+   "mm_amount_in": 100,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 100,
+   "mm_amount_in": 100,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 100,
+   "mm_amount_in": 1,
+   "total_amount_in": 3,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 100,
+   "mm_amount_in": 1,
+   "total_amount_in": 3,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 100,
+   "mm_amount_in": 2,
+   "total_amount_in": 3,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 100,
+   "mm_amount_in": 2,
+   "total_amount_in": 3,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 100,
+   "mm_amount_in": 7,
+   "total_amount_in": 9,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 100,
+   "mm_amount_in": 7,
+   "total_amount_in": 9,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 101,
+   "mm_amount_in": 0,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 101,
+   "mm_amount_in": 0,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 101,
+   "mm_amount_in": 1,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 101,
+   "mm_amount_in": 1,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 101,
+   "mm_amount_in": 33,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 101,
+   "mm_amount_in": 33,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 101,
+   "mm_amount_in": 50,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 101,
+   "mm_amount_in": 50,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 101,
+   "mm_amount_in": 99,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 101,
+   "mm_amount_in": 99,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 101,
+   "mm_amount_in": 100,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 101,
+   "mm_amount_in": 100,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 101,
+   "mm_amount_in": 1,
+   "total_amount_in": 3,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 101,
+   "mm_amount_in": 1,
+   "total_amount_in": 3,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 101,
+   "mm_amount_in": 2,
+   "total_amount_in": 3,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 101,
+   "mm_amount_in": 2,
+   "total_amount_in": 3,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 101,
+   "mm_amount_in": 7,
+   "total_amount_in": 9,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 101,
+   "mm_amount_in": 7,
+   "total_amount_in": 9,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1000,
+   "mm_amount_in": 0,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1000,
+   "mm_amount_in": 0,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1000,
+   "mm_amount_in": 1,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1000,
+   "mm_amount_in": 1,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1000,
+   "mm_amount_in": 33,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1000,
+   "mm_amount_in": 33,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1000,
+   "mm_amount_in": 50,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1000,
+   "mm_amount_in": 50,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1000,
+   "mm_amount_in": 99,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1000,
+   "mm_amount_in": 99,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1000,
+   "mm_amount_in": 100,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1000,
+   "mm_amount_in": 100,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1000,
+   "mm_amount_in": 1,
+   "total_amount_in": 3,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1000,
+   "mm_amount_in": 1,
+   "total_amount_in": 3,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1000,
+   "mm_amount_in": 2,
+   "total_amount_in": 3,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1000,
+   "mm_amount_in": 2,
+   "total_amount_in": 3,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1000,
+   "mm_amount_in": 7,
+   "total_amount_in": 9,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1000,
+   "mm_amount_in": 7,
+   "total_amount_in": 9,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 12345,
+   "mm_amount_in": 0,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 12345,
+   "mm_amount_in": 0,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 12345,
+   "mm_amount_in": 1,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 12345,
+   "mm_amount_in": 1,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 12345,
+   "mm_amount_in": 33,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 12345,
+   "mm_amount_in": 33,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 12345,
+   "mm_amount_in": 50,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 12345,
+   "mm_amount_in": 50,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 12345,
+   "mm_amount_in": 99,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 12345,
+   "mm_amount_in": 99,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 12345,
+   "mm_amount_in": 100,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 12345,
+   "mm_amount_in": 100,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 12345,
+   "mm_amount_in": 1,
+   "total_amount_in": 3,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 12345,
+   "mm_amount_in": 1,
+   "total_amount_in": 3,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 12345,
+   "mm_amount_in": 2,
+   "total_amount_in": 3,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 12345,
+   "mm_amount_in": 2,
+   "total_amount_in": 3,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 12345,
+   "mm_amount_in": 7,
+   "total_amount_in": 9,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 12345,
+   "mm_amount_in": 7,
+   "total_amount_in": 9,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1000003,
+   "mm_amount_in": 0,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1000003,
+   "mm_amount_in": 0,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1000003,
+   "mm_amount_in": 1,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1000003,
+   "mm_amount_in": 1,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1000003,
+   "mm_amount_in": 33,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1000003,
+   "mm_amount_in": 33,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1000003,
+   "mm_amount_in": 50,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1000003,
+   "mm_amount_in": 50,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1000003,
+   "mm_amount_in": 99,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1000003,
+   "mm_amount_in": 99,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1000003,
+   "mm_amount_in": 100,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1000003,
+   "mm_amount_in": 100,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1000003,
+   "mm_amount_in": 1,
+   "total_amount_in": 3,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1000003,
+   "mm_amount_in": 1,
+   "total_amount_in": 3,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1000003,
+   "mm_amount_in": 2,
+   "total_amount_in": 3,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1000003,
+   "mm_amount_in": 2,
+   "total_amount_in": 3,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1000003,
+   "mm_amount_in": 7,
+   "total_amount_in": 9,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1000003,
+   "mm_amount_in": 7,
+   "total_amount_in": 9,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1000000000039,
+   "mm_amount_in": 0,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1000000000039,
+   "mm_amount_in": 0,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1000000000039,
+   "mm_amount_in": 1,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1000000000039,
+   "mm_amount_in": 1,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1000000000039,
+   "mm_amount_in": 33,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1000000000039,
+   "mm_amount_in": 33,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1000000000039,
+   "mm_amount_in": 50,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1000000000039,
+   "mm_amount_in": 50,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1000000000039,
+   "mm_amount_in": 99,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1000000000039,
+   "mm_amount_in": 99,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1000000000039,
+   "mm_amount_in": 100,
+   "total_amount_in": 100,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1000000000039,
+   "mm_amount_in": 100,
+   "total_amount_in": 100,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1000000000039,
+   "mm_amount_in": 1,
+   "total_amount_in": 3,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1000000000039,
+   "mm_amount_in": 1,
+   "total_amount_in": 3,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1000000000039,
+   "mm_amount_in": 2,
+   "total_amount_in": 3,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1000000000039,
+   "mm_amount_in": 2,
+   "total_amount_in": 3,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 1000000000039,
+   "mm_amount_in": 7,
+   "total_amount_in": 9,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 1000000000039,
+   "mm_amount_in": 7,
+   "total_amount_in": 9,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 219792814344,
+   "mm_amount_in": 697,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 939337739588,
+   "mm_amount_in": 132,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 801877534814,
+   "mm_amount_in": 643,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 368971600131,
+   "mm_amount_in": 488,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 810946373290,
+   "mm_amount_in": 185,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 451109255664,
+   "mm_amount_in": 643,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 313008268045,
+   "mm_amount_in": 898,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 65041423193,
+   "mm_amount_in": 648,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 339089199877,
+   "mm_amount_in": 147,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 69626376753,
+   "mm_amount_in": 605,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 898386447587,
+   "mm_amount_in": 708,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 985731684151,
+   "mm_amount_in": 575,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 663125789538,
+   "mm_amount_in": 206,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 551225323051,
+   "mm_amount_in": 374,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 929161505110,
+   "mm_amount_in": 562,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 522538848564,
+   "mm_amount_in": 812,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 613362336263,
+   "mm_amount_in": 927,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 545187005925,
+   "mm_amount_in": 25,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 54057286338,
+   "mm_amount_in": 224,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 621061058447,
+   "mm_amount_in": 833,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 915466388326,
+   "mm_amount_in": 883,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 66781024535,
+   "mm_amount_in": 731,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 682452764892,
+   "mm_amount_in": 570,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 471881671460,
+   "mm_amount_in": 810,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 714150695466,
+   "mm_amount_in": 751,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 446676656604,
+   "mm_amount_in": 724,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 838951861900,
+   "mm_amount_in": 586,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 943597806436,
+   "mm_amount_in": 884,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 19215319202,
+   "mm_amount_in": 272,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 301500778980,
+   "mm_amount_in": 106,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 101364221266,
+   "mm_amount_in": 546,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 939490156882,
+   "mm_amount_in": 698,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 891195560151,
+   "mm_amount_in": 42,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 344141120984,
+   "mm_amount_in": 299,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 581592315337,
+   "mm_amount_in": 161,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 50711750311,
+   "mm_amount_in": 38,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 236223761838,
+   "mm_amount_in": 595,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 872464599089,
+   "mm_amount_in": 486,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 601714413786,
+   "mm_amount_in": 245,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 820504287447,
+   "mm_amount_in": 702,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 986321732738,
+   "mm_amount_in": 727,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 681367387081,
+   "mm_amount_in": 548,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 502294416988,
+   "mm_amount_in": 777,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 260000725868,
+   "mm_amount_in": 228,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 873192662650,
+   "mm_amount_in": 216,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 825322389988,
+   "mm_amount_in": 557,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 1
+  },
+  {
+   "trading_fee": 754050055760,
+   "mm_amount_in": 639,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 551973135913,
+   "mm_amount_in": 487,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 536043821783,
+   "mm_amount_in": 113,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 299213326774,
+   "mm_amount_in": 375,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 618742499770,
+   "mm_amount_in": 106,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 900001904239,
+   "mm_amount_in": 936,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 100
+  },
+  {
+   "trading_fee": 505455315307,
+   "mm_amount_in": 1,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 707731413938,
+   "mm_amount_in": 907,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 851448450343,
+   "mm_amount_in": 506,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 2500
+  },
+  {
+   "trading_fee": 1782916793,
+   "mm_amount_in": 562,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 1000
+  },
+  {
+   "trading_fee": 368615238880,
+   "mm_amount_in": 340,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 20873636415,
+   "mm_amount_in": 297,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 2000
+  },
+  {
+   "trading_fee": 556725516688,
+   "mm_amount_in": 399,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 0
+  },
+  {
+   "trading_fee": 354849291016,
+   "mm_amount_in": 716,
+   "total_amount_in": 1000,
+   "protocol_share_bps": 100
+  }
+ ],
+ "positions": [
+  {
+   "total": 0,
+   "weights": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "total": 1,
+   "weights": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "total": 2,
+   "weights": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "total": 100,
+   "weights": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "total": 101,
+   "weights": [
+    50,
+    30,
+    20
+   ]
+  },
+  {
+   "total": 1000,
+   "weights": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "total": 999,
+   "weights": [
+    7,
+    11,
+    13,
+    17
+   ]
+  },
+  {
+   "total": 1000000000039,
+   "weights": [
+    123456,
+    654321,
+    999
+   ]
+  },
+  {
+   "total": 5,
+   "weights": [
+    1000000,
+    1
+   ]
+  },
+  {
+   "total": 1000003,
+   "weights": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "total": 615567984805,
+   "weights": [
+    3612,
+    7314
+   ]
+  },
+  {
+   "total": 868787458093,
+   "weights": [
+    781,
+    5356,
+    3560
+   ]
+  },
+  {
+   "total": 440775291487,
+   "weights": [
+    3939,
+    2305,
+    5342,
+    2667,
+    6405,
+    8283
+   ]
+  },
+  {
+   "total": 35872317260,
+   "weights": [
+    4539,
+    3694,
+    2874,
+    7757,
+    5034
+   ]
+  },
+  {
+   "total": 183104000357,
+   "weights": [
+    2960,
+    3235,
+    1266,
+    9710,
+    7932,
+    7106
+   ]
+  },
+  {
+   "total": 83844229825,
+   "weights": [
+    5719,
+    1250,
+    1818,
+    7453
+   ]
+  },
+  {
+   "total": 687484786589,
+   "weights": [
+    1093,
+    5281,
+    4031,
+    1446,
+    4394,
+    9630
+   ]
+  },
+  {
+   "total": 926866784182,
+   "weights": [
+    4961,
+    4069,
+    8319,
+    9183,
+    368,
+    3636
+   ]
+  },
+  {
+   "total": 136046374400,
+   "weights": [
+    2939,
+    1437
+   ]
+  },
+  {
+   "total": 411735609835,
+   "weights": [
+    9263
+   ]
+  },
+  {
+   "total": 836681553249,
+   "weights": [
+    172,
+    6837,
+    4146,
+    5734,
+    8420
+   ]
+  },
+  {
+   "total": 509241787924,
+   "weights": [
+    230
+   ]
+  },
+  {
+   "total": 814502235924,
+   "weights": [
+    529,
+    8287
+   ]
+  },
+  {
+   "total": 648455377759,
+   "weights": [
+    1131,
+    6565,
+    5422,
+    7186
+   ]
+  },
+  {
+   "total": 898240665340,
+   "weights": [
+    4063,
+    6108
+   ]
+  },
+  {
+   "total": 703805627912,
+   "weights": [
+    5497,
+    9265,
+    2826,
+    813
+   ]
+  },
+  {
+   "total": 989119947259,
+   "weights": [
+    5761,
+    2977,
+    533
+   ]
+  },
+  {
+   "total": 293318844257,
+   "weights": [
+    846,
+    8068,
+    9690,
+    4061,
+    5966,
+    7154
+   ]
+  },
+  {
+   "total": 961816278233,
+   "weights": [
+    3502,
+    1931,
+    1326,
+    6007
+   ]
+  },
+  {
+   "total": 389792925096,
+   "weights": [
+    8410
+   ]
+  },
+  {
+   "total": 548963443875,
+   "weights": [
+    3197,
+    7498,
+    4377
+   ]
+  },
+  {
+   "total": 574257972790,
+   "weights": [
+    4947,
+    8099,
+    5577,
+    1568,
+    7305
+   ]
+  },
+  {
+   "total": 33381778207,
+   "weights": [
+    4745
+   ]
+  },
+  {
+   "total": 868862118090,
+   "weights": [
+    9948,
+    6952,
+    3792,
+    6027
+   ]
+  },
+  {
+   "total": 482343745086,
+   "weights": [
+    9960,
+    6732,
+    9750,
+    9338
+   ]
+  },
+  {
+   "total": 376737478062,
+   "weights": [
+    7004,
+    4897
+   ]
+  },
+  {
+   "total": 264585748651,
+   "weights": [
+    7096,
+    8132,
+    2413,
+    924,
+    1048
+   ]
+  },
+  {
+   "total": 484133753940,
+   "weights": [
+    9870
+   ]
+  },
+  {
+   "total": 767254382748,
+   "weights": [
+    8921,
+    1813,
+    1068,
+    7744,
+    9608,
+    2564
+   ]
+  },
+  {
+   "total": 189431048906,
+   "weights": [
+    5098,
+    587,
+    5138
+   ]
+  },
+  {
+   "total": 139590609926,
+   "weights": [
+    698,
+    3833,
+    4150
+   ]
+  },
+  {
+   "total": 643046904443,
+   "weights": [
+    2747,
+    1238
+   ]
+  },
+  {
+   "total": 767905984122,
+   "weights": [
+    3410,
+    701,
+    5153,
+    2905,
+    4318,
+    275
+   ]
+  },
+  {
+   "total": 103213819291,
+   "weights": [
+    4569,
+    3119
+   ]
+  },
+  {
+   "total": 750615874446,
+   "weights": [
+    3436
+   ]
+  },
+  {
+   "total": 592420044994,
+   "weights": [
+    6471,
+    2856,
+    6230,
+    6211,
+    4397
+   ]
+  },
+  {
+   "total": 195471905520,
+   "weights": [
+    5305,
+    3031,
+    7042,
+    4795
+   ]
+  },
+  {
+   "total": 37321912138,
+   "weights": [
+    8826,
+    7888,
+    3795,
+    6830,
+    2758,
+    8013
+   ]
+  },
+  {
+   "total": 34100584104,
+   "weights": [
+    2725,
+    1638,
+    3724,
+    4645
+   ]
+  },
+  {
+   "total": 848657813508,
+   "weights": [
+    9713,
+    5713,
+    9281,
+    9859,
+    8617
+   ]
+  }
+ ],
+ "expected_traps": [
+  {
+   "function": "protocol_fee",
+   "args": [
+    7378697629483821,
+    2500
+   ],
+   "reason": "product exceeds u64 (checked arithmetic traps, no wrap)"
+  },
+  {
+   "function": "protocol_fee",
+   "args": [
+    1000,
+    2501
+   ],
+   "reason": "protocol share above documented 2500 bps maximum"
+  },
+  {
+   "function": "position_fee_floor",
+   "args": [
+    100,
+    1,
+    0
+   ],
+   "reason": "zero weight sum"
+  },
+  {
+   "function": "total_mm_fee",
+   "args": [
+    100,
+    101,
+    100
+   ],
+   "reason": "MM amount exceeds total amount in"
+  }
+ ]
+}

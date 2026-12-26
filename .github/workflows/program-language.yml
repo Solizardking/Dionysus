@@ -13,6 +13,8 @@ on:
       - 'lean-toolchain'
       - 'examples/programs/**'
       - 'examples/launchpad/**'
+      - 'examples/receipt-registry/**'
+      - 'scripts/build_receipt.py'
       - 'native/launchpad_*.py'
       - 'site/launchpad.*'
       - 'site/competition.*'
@@ -20,6 +22,7 @@ on:
       - 'fixtures/programs/**'
       - 'tests/test_program*.py'
       - 'tests/test_launchpad.py'
+      - 'tests/test_receipt_registry.py'
       - '.github/workflows/program-language.yml'
   workflow_dispatch:
 
@@ -46,6 +49,10 @@ jobs:
           ./crust program "$RUNNER_TEMP/my_program.crust" --out-dir "$RUNNER_TEMP/build"
       - name: Language, compiler and prover tests
         run: python -m unittest -v tests.test_program tests.test_program_proofs tests.test_program_opt tests.test_program_fast tests.test_program_tight
+      - name: Prove and attack the receipt registry
+        run: |
+          ./crust program examples/receipt-registry/receipt_registry.crust
+          python -m unittest -v tests.test_receipt_registry
       - name: The launchpad against the mainnet curve
         run: python -m unittest -v tests.test_launchpad
       - name: Prove the launchpad

@@ -1,0 +1,31 @@
+// Records the digest of a build receipt (docs/build-receipt.md) under the wallet that signed.
+// A record says who published a digest. It does not say that the receipt is true.
+program receipt_registry;
+
+account Record {
+    publisher: key,
+    digest: key,
+    revoked: u64,
+
+    always publisher == old(publisher);
+    always digest == old(digest);
+    always revoked <= 1;
+    always revoked >= old(revoked);
+}
+
+instruction publish(record: new Record, publisher: signer, digest: key) {
+    record.publisher = publisher;
+    record.digest = digest;
+    ensure record.publisher == publisher;
+    ensure record.digest == digest;
+    ensure record.revoked == 0;
+}
+
+// The record stays readable. Only its publisher can mark it, once, for good.
+instruction revoke(record: mut Record, publisher: signer) {
+    require publisher == record.publisher;
+    require record.revoked == 0;
+    record.revoked = 1;
+    ensure publisher == old(record.publisher);
+    ensure record.revoked == 1;
+}

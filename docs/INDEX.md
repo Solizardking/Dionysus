@@ -84,6 +84,7 @@ Agents onboarding to this preview should fetch [CRUST.md](../CRUST.md)
 | [release-preview.md](release-preview.md) | Preview CLI packages and the VS Code extension |
 | [github-action.md](github-action.md) | Local GitHub Action for check / compile / gate / verify-artifact / receipt |
 | [build-receipt.md](build-receipt.md) | Record and compare a program build in any Solana repository, with no wallet |
+| [Receipt registry](../examples/receipt-registry/README.md) | A proved Crust program that records receipt digests. Not deployed |
 | [../CONTRIBUTING.md](../CONTRIBUTING.md) | How to contribute, under Apache 2.0 with a sign-off |
 | [notebook.md](notebook.md) | Guided tour of the language, proofs, and Pinocchio comparison |
 

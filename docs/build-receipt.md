@@ -105,4 +105,5 @@ compares hashes with trailing zero bytes removed (`trimmed_sha256`).
   differ between machines, so a different hash isn't always a bad sign.
 - **It does not say a program is safe, audited or deployed.**
 
-Nothing is published on-chain. `authorization` is always `false`.
+The action publishes nothing on-chain. A [receipt registry](../examples/receipt-registry/README.md) for
+devnet is in the repository, but not deployed. `authorization` is always `false`.

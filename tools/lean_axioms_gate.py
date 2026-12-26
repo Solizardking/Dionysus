@@ -35,7 +35,8 @@ with no lakefile and no sibling imports, all on the root toolchain:
     already gated by nat-equality-model.yml, but nothing checked its
     axioms before);
   * examples/checked-u64/Margin.lean,
-    examples/evidence-set/AgentBudget.lean;
+    examples/evidence-set/AgentBudget.lean,
+    research/quantum-olympics/Rotation.lean;
   * svm-notes/notes/svmn-0002-pq-signature-sizes/lean/Note.lean
     (its build is covered by the svm-notes note check; its axioms
     were not checked).
@@ -89,6 +90,7 @@ FILES = (
     "conformance/nat_equality/Expansion.lean",
     "examples/checked-u64/Margin.lean",
     "examples/evidence-set/AgentBudget.lean",
+    "research/quantum-olympics/Rotation.lean",
     "svm-notes/notes/svmn-0002-pq-signature-sizes/lean/Note.lean",
 )
 

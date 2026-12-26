@@ -15,6 +15,7 @@
 - [Solana protocols in Crust](https://github.com/Solizardking/Crust/blob/main/docs/solana-protocols.md): Percolator, Raydium, Token-2022 and Metaplex replays, with what is proved and what is only tested
 - [Post-quantum work](https://github.com/Solizardking/Crust/blob/main/docs/pq-crust.md): local research. It does not make a wallet quantum-safe
 - [Evidence catalog](https://crust.trade/evidence-catalog.json): every recorded result as versioned JSON, with who checked it. `reproduced` means someone other than the author got the same result. Don't cite `recorded` or `prototype` results as independently checked. Also at https://crust.trade/evidence, https://crust.trade/research.html and in the MCP tool `crust_evidence`
+- [Quantum Olympics](https://crust.trade/quantum): post-quantum research on Solana test networks. Official board figures and Crust's own readings are separate tables. Not run or endorsed by the Solana Foundation, unaudited, and no claim of quantum security
 - [Bounties](https://bounty.crust.trade): open slots. Wait for maintainer activation before starting
 - [Language guide](https://github.com/Solizardking/Crust/blob/main/docs/language.md)
 - [Launchpad](https://crust.trade/launchpad): a bonding curve in Crust, replayed against a live mainnet program. Has only run on EdgeNet, a test network

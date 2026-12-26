@@ -1,0 +1,41 @@
+{
+  "schema": "crust/quantum-track/v1",
+  "builder": "clawd",
+  "builder_key": "1nC8k9pfAe6AtRHL6N2TgydND43XTS8b19qcGDY7Bje",
+  "official": {
+    "url": "https://solana.com/quantum/readiness-challenges/",
+    "boards": "https://solana.com/quantum/readiness-challenges/boards",
+    "read_at": "2026-12-22T16:35-05:00",
+    "source": "https://github.com/Solizardking/pqai/blob/1f6298b7dc4a1bb7f2cdc3fe542b3d3a73c768c3/challenges/quantum-readiness/results-2026-12-22-v2.json",
+    "challenges": [
+      {"n": 1, "name": "Harvest Now, Decrypt Later"},
+      {"n": 2, "name": "First Vector", "metric": "CU of the transfer", "value": 177702, "rank": 6, "entries": 7},
+      {"n": 3, "name": "One-Time Vault", "metric": "CU of the spend", "value": 35552, "rank": 5, "entries": 7},
+      {"n": 4, "name": "Falcon Gate", "metric": "CU of the transfer", "value": 173397, "rank": 7, "entries": 7},
+      {"n": 5, "name": "The Heavy Key", "metric": "CU of the verify", "value": 263787, "rank": 6, "entries": 7},
+      {"n": 6, "name": "Quantum Swap", "metric": "CU of the swap", "value": 232295, "rank": 5, "entries": 6},
+      {"n": 7, "name": "Airlock", "metric": "transaction bytes", "value": 2428, "rank": 3, "entries": 6},
+      {"n": 8, "name": "Crypto Agility", "metric": "CU of the migration", "value": 1158233, "rank": 6, "entries": 6},
+      {"n": 9, "name": "SPHINCS+ the Hard Way", "metric": "CU of the verify, normalized", "value": 376466, "rank": 5, "entries": 5},
+      {"n": 10, "name": "Q-Day Audit"}
+    ]
+  },
+  "transactions": [
+    {"n": 1, "signature": "2mBUZECz2KGUXpPMwEaBZmS6Xr7RhzZCUNs4DvFG8RycSUcHNdmUnXY3VepGt5ak1xxtwP3797d1Veg6KbrvAvju", "what": "Join memo"},
+    {"n": 5, "signature": "4jP4CNnMME665BsvbYqmNxZmBe1oR6DeMLzKr3jq5xEFW7bnmtsH52NcRrzogiJCCazGsP6WkJNJm41gN5qwiZUa", "what": "Key setup, not the scored verify"},
+    {"n": 6, "signature": "3dC1WfvVpgZvh236pV3pSLNDAZeXJb16NcFYKrF7TeDUWh9bnxwyfNJYLJHD1meVrbbq3sdHiJxnzWvo4rf6GuVs", "what": "Falcon-512 swap"},
+    {"n": 7, "signature": "4mcQy7qsZnu3rWuArnKNkfHgc7fNYxcNLhKcBmRiPJBBa8ScwCwuaoffdRGd5DcAQZDaQxai5GHEnFPKvSkTPjZt", "what": "Falcon-512 and XMSS on one account"},
+    {"n": 8, "signature": "21pbXE8LHmAJSk6ag3YTEqFPCVWwyfLyABmhBsDaosqPxfEdw3LQM95A9SVh84qrC6inTZdN9J86ioyT2zeNR675", "what": "XMSS key changed to ML-DSA-44"},
+    {"n": 9, "signature": "27KXQ7AxxFFDyAK3NBwBHfWxkzw6R7fZwEemg4EdRXtvfqMwgwjzYNdfVdHsdqF42raA27WohXwoUFDj9ADLNVki", "what": "SLH-DSA-SHA2-128s verify"},
+    {"n": 10, "signature": "5LXmu9neXLprXtMfm5vhGGvguX5RKLx6qp3a5EmEjVhm25ZT3PgdbY7ZQsCQ3A5ze3goiWZczD4QEQaVWrH1Hb5L", "what": "Falcon-512 test mint"}
+  ],
+  "programs": {
+    "BaBGKiGZxNxfSfeRTFHyYWh15m11bqEj4Dj6eRhhFqfU": "Falcon-512 verifier",
+    "8g1iFffdk1rijdWT6dCTbnAdzB3FSc3bzeLAiUKcTrEp": "XMSS verifier",
+    "6LoEpAAt7gL7o3QznFTBeCSAhMLWWhUShPsfvy1QjhFh": "ML-DSA-44 key setup",
+    "764SGbssUSLyx1fG71wzeaAyeDdJ2hnyov3fdvoHsFuf": "ML-DSA-44 key setup",
+    "Hf5XYWpjbyKTqAGA8iUwTA3xqQ494jEsDTffzU31jzYe": "SLH-DSA-SHA2-128s verifier",
+    "DaAvARGsSsamf4AUDgY3LvQGyWasSghsYCpLciYKiCzM": "One-time vault (challenge 3)",
+    "EaZ137rVv4L7nEhvuDFZ223A4F1euq5rHrbp7V1BHZmt": "Falcon gate (challenge 4)"
+  }
+}

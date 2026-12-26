@@ -21,6 +21,7 @@ on:
       - 'conformance/nat_equality/Expansion.lean'
       - 'examples/checked-u64/Margin.lean'
       - 'examples/evidence-set/AgentBudget.lean'
+      - 'research/quantum-olympics/Rotation.lean'
       - 'svm-notes/notes/svmn-0002-pq-signature-sizes/lean/Note.lean'
       - 'tools/lean_axioms_gate.py'
       - 'tests/test_lean_axioms_gate.py'

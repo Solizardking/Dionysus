@@ -1,0 +1,11 @@
+test_conservation_floor_favors_pool (__main__.Met01Tests.test_conservation_floor_favors_pool) ... ok
+test_matches_reference (__main__.Met01Tests.test_matches_reference) ... ok
+test_negative_controls (__main__.Met01Tests.test_negative_controls) ... ok
+test_two_positions_share_one_bin (__main__.Met01Tests.test_two_positions_share_one_bin) ... ok
+test_typechecks (__main__.Met01Tests.test_typechecks) ... ok
+test_u64_overflow_boundary (__main__.Met01Tests.test_u64_overflow_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in Ts
+
+OK

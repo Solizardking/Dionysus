@@ -1,0 +1,24 @@
+{
+  "slot": "MET-01",
+  "issue": 652,
+  "activation_comment": "https://github.com/Solizardking/Crust/issues/652#issuecomment-8084469724",
+  "crust_pin": "6e7068db9862c57ecee50b96dd6b78a6b672e5bb",
+  "meteora_docs": [
+    "https://docs.meteora.ag/core-products/dlmm/formulas",
+    "https://docs.meteora.ag/core-products/dlmm/dynamic-positions"
+  ],
+  "docs_accessed": "2026-12-26",
+  "program_release_described": "0.13.1",
+  "fixtures": 50,
+  "tests": 6,
+  "test_result": "OK (two identical runs)",
+  "sha256": {
+    "position_bookkeeping.crust": "5189ba9f386a34af6ad16d02a601fd162ec82b9e70ab1167774ffc4ec8a7f222",
+    "reference.py": "d9534b12c1f29760ed4cebb8ec8cfac780f4009b0514edd036457919ffac8c2b",
+    "test_met01.py": "c3fffff7c9848888d0ac72c8d38192581e6aeaefa7edb0dc9f6cc6b973796714",
+    "results.txt": "2a862bf77ca3862978d37ecc2bd45d6b50ee39acac4a270be63ddcc7f0a7fb6e",
+    "test-run1.txt": "8a74ed7fa286b65da3a1e1c64629c74e544ae045d7b0ce1a8dcafb93a7849fd9",
+    "test-run2.txt": "8a74ed7fa286b65da3a1e1c64629c74e544ae045d7b0ce1a8dcafb93a7849fd9",
+    "README.md": "a34f439585ec31c3297420c9388640f65408927fc0743ecf9d1e2e189ac9db63"
+  }
+}

@@ -1,0 +1,51 @@
+// MET-01 (#652): synthetic Meteora DLMM liquidity-position bookkeeping model.
+// Original native Crust model of the ordinary accounting formulas in the
+// pinned public Meteora documentation (see README.md for pin + limitations).
+// Fictional positions only. No accounts, transactions, signing or funds.
+//
+// Units: all values are bounded u64 model units. Real DLMM shares and the
+// Q64.64 price / 2^64 minimum-liquidity scale exceed u64, so fixtures use
+// scaled-down units (documented in README.md); the integer formulas and
+// floor-rounding direction are preserved exactly.
+
+// L = P * x + y, with bin price P given as the exact rational p_num/p_den.
+// The x term floors, matching output-rounds-down integer arithmetic.
+fn liquidity_value(p_num: u64, p_den: u64, x: u64, y: u64) -> u64 {
+    if p_den == 0 { y } else { p_num * x / p_den + y }
+}
+
+// Deposit share minting: empty bin (no supply) -> share = L_in;
+// otherwise share = floor(L_in * existing_supply / L_bin).
+// L_bin == 0 with nonzero supply is not a documented state; returns 0.
+fn mint_shares(l_in: u64, l_bin: u64, existing_supply: u64) -> u64 {
+    if existing_supply == 0 { l_in } else { if l_bin == 0 { 0 } else { l_in * existing_supply / l_bin } }
+}
+
+// Pro-rata withdrawal of one token: floor(share_removed * bin_amount / supply).
+fn withdraw_amount(share_removed: u64, bin_amount: u64, supply: u64) -> u64 {
+    if supply == 0 { 0 } else { share_removed * bin_amount / supply }
+}
+
+// Pending fee in scaled units: floor(scaled_share * accumulator_delta / scale),
+// the scaled analogue of floor(floor(share/2^64) * delta / 2^64).
+fn pending_fee(scaled_share: u64, accumulator_delta: u64, scale: u64) -> u64 {
+    if scale == 0 { 0 } else { scaled_share * accumulator_delta / scale }
+}
+
+// Minimum-liquidity rule (0.13.1): a position share in a bin is 0 or at
+// least the minimum. Whole-share withdrawal (remaining == 0) always allowed.
+fn minimum_liquidity_ok(share: u64, minimum: u64) -> bool {
+    if share == 0 { true } else { share >= minimum }
+}
+
+// Inclusive position width in bins: upper - lower + 1 (offset-encoded ids).
+fn position_width(lower_offset: u64, upper_offset: u64) -> u64 {
+    if upper_offset < lower_offset { 0 } else { upper_offset - lower_offset + 1 }
+}
+
+// Bin-array slot within its 70-bin array for an offset-encoded bin id:
+// slot = offset mod 70. (Array index floor(bin_id/70) needs signed ids;
+// see limitations.)
+fn bin_array_slot(bin_offset: u64) -> u64 {
+    bin_offset - bin_offset / 70 * 70
+}

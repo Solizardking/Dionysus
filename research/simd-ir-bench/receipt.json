@@ -1,0 +1,110 @@
+{
+  "checksums_identical_all_rounds": true,
+  "emitted_llvm_ir_sha256": {
+    "ir_split_avx2_u1": "dc36a7c5bdee0bb3753c231a944d17393741c6998c8b6ae0d2914b0a3b749ffb",
+    "ir_split_avx2_u2": "ad65376f7a425fbe56d18052aba81ff8832faaa4e234c5e3f62d922ea1d9499d",
+    "ir_split_avx512_u1": "2b9fa53967c0b5b80cf9206400e9032b388f6de27c1876abe2eccb4f2b883fb5",
+    "ir_split_avx512_u2": "a560f405f4e13df498864bee5aa92b879f6dd3ca2e2417e84557a521e25222af",
+    "ir_widen_avx2_u1": "7ad7a73e5bacbbcc7b20b9d152bab6817ce16ca88a9f0c7177ddb513bf054103",
+    "ir_widen_avx2_u2": "c746596c8001e8177442621e82dab3e934e36a478694fb8f1b5ca701ac69e8a7",
+    "ir_widen_avx512_u1": "b9eef8f9c36f493132b9d9ce8bafcb9f671cc40a062993f1cdc3f4a6b91daa9d",
+    "ir_widen_avx512_u2": "a5f94324828cbb8e4c20a63a8d06534f0ceb4f824eb0cbb43b7926d016cafdc4"
+  },
+  "host": {
+    "arch": "x86_64",
+    "cpu_model": "Intel(R) Xeon(R) Processor",
+    "kernel": "6.12.115+"
+  },
+  "median_cpu_us_per_4m_elems": {
+    "1024": {
+      "clang_auto_avx2": 339.774,
+      "clang_auto_avx512": 203.256,
+      "clang_widen_avx2": 338.787,
+      "clang_widen_avx2_u2": 337.523,
+      "clang_widen_avx512": 201.896,
+      "gcc_auto_avx2": 508.875,
+      "gcc_widen_avx2": 508.872,
+      "ir_split_avx2_u1": 256.844,
+      "ir_split_avx2_u2": 267.019,
+      "ir_split_avx512_u1": 193.075,
+      "ir_split_avx512_u2": 197.61,
+      "ir_widen_avx2_u1": 385.196,
+      "ir_widen_avx2_u2": 339.751,
+      "ir_widen_avx512_u1": 236.368,
+      "ir_widen_avx512_u2": 201.243
+    },
+    "1048576": {
+      "clang_auto_avx2": 489.92,
+      "clang_auto_avx512": 523.708,
+      "clang_widen_avx2": 493.414,
+      "clang_widen_avx2_u2": 492.228,
+      "clang_widen_avx512": 515.974,
+      "gcc_auto_avx2": 552.031,
+      "gcc_widen_avx2": 551.448,
+      "ir_split_avx2_u1": 482.679,
+      "ir_split_avx2_u2": 482.3,
+      "ir_split_avx512_u1": 514.596,
+      "ir_split_avx512_u2": 516.293,
+      "ir_widen_avx2_u1": 511.445,
+      "ir_widen_avx2_u2": 491.208,
+      "ir_widen_avx512_u1": 514.907,
+      "ir_widen_avx512_u2": 515.387
+    },
+    "4194304": {
+      "clang_auto_avx2": 639.069,
+      "clang_auto_avx512": 602.649,
+      "clang_widen_avx2": 643.926,
+      "clang_widen_avx2_u2": 639.667,
+      "clang_widen_avx512": 603.196,
+      "gcc_auto_avx2": 677.644,
+      "gcc_widen_avx2": 687.92,
+      "ir_split_avx2_u1": 614.822,
+      "ir_split_avx2_u2": 619.746,
+      "ir_split_avx512_u1": 590.654,
+      "ir_split_avx512_u2": 591.379,
+      "ir_widen_avx2_u1": 671.065,
+      "ir_widen_avx2_u2": 647.95,
+      "ir_widen_avx512_u1": 609.884,
+      "ir_widen_avx512_u2": 605.56
+    },
+    "65536": {
+      "clang_auto_avx2": 340.315,
+      "clang_auto_avx512": 197.01,
+      "clang_widen_avx2": 340.444,
+      "clang_widen_avx2_u2": 340.472,
+      "clang_widen_avx512": 196.606,
+      "gcc_auto_avx2": 508.955,
+      "gcc_widen_avx2": 507.757,
+      "ir_split_avx2_u1": 294.412,
+      "ir_split_avx2_u2": 284.237,
+      "ir_split_avx512_u1": 186.948,
+      "ir_split_avx512_u2": 177.647,
+      "ir_widen_avx2_u1": 385.085,
+      "ir_widen_avx2_u2": 340.271,
+      "ir_widen_avx512_u1": 281.708,
+      "ir_widen_avx512_u2": 204.68
+    }
+  },
+  "notes": [
+    "Direct Crust IR -> LLVM IR -> opt -O3 -> llc -O3 (no C SIMD template).",
+    "Clang 22.1.2-rust-dev controls share the same LLVM 22 backend; GCC 14.2.0 controls included for comparison with PR #677.",
+    "AArch64 NEON verified via llvm-as/opt/llc assembly only (not executed on x86_64 host).",
+    "Local timing variance applies; losses are preserved alongside wins."
+  ],
+  "rounds_per_size": 21,
+  "schema": "crust/simd-ir-bench/v1",
+  "source_sha256": {
+    "bench_main.c": "c43b16346fbf39f1351da172d9eb6ba2e43d394fdd1f8702350b47e4a99063c4",
+    "controls.c": "87aaf6948abdab6b230472f7c259b55af1647162ee36bb00cf6d9bb86d4f07d4",
+    "raw.csv": "dffae60d4bbc74a5b19fc80c10767f6be42488834f0cc128391734af35c95069",
+    "sum.crust": "120feff4971edfee2c0fbc9afebb69d9a46ff4b97f225e1b4ac7e112d34229be"
+  },
+  "toolchains": {
+    "clang": "clang version 22.1.2-rust-dev (https://github.com/anza-xyz/llvm-project.git a8f6f80015a15cc519ad152779000fb8406be9c4)",
+    "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+    "llvm_llc": "LLVM (http://llvm.org/):",
+    "llvm_opt": "LLVM (http://llvm.org/):",
+    "python": "3.13.5"
+  },
+  "verify_cases": 85
+}

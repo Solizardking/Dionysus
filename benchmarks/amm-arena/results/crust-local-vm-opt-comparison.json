@@ -1,0 +1,317 @@
+{
+  "schema": "crust.amm-arena.comparison/v1",
+  "evidence_badge": "locally_measured_and_litesvm_0_18_4_candidate_reproduction_only",
+  "note": "NOT a 5-way matched upstream win: upstream Rattle/Pinocchio/Rust/Anchor programs were NOT rebuilt or re-run in this environment due to missing platform-tools v1.57, anchor crates, and RattleSolana/rattlec pinned snapshots.",
+  "baseline_commit": "a480bbcb5ba6d688808f3305da1282405cc40cb4",
+  "source_sha256": "aefeb4a0942b119295ab37f6b01971feba078905deb4ad7c054be1df73a16728",
+  "corpus_sha256": "6128492b942d720f9c206fd5e3338a2c7be656c914c6121833515c2be66695d6",
+  "correctness": {
+    "corpus_passed": 105,
+    "corpus_total": 105,
+    "fixtures_passed": 19,
+    "fixtures_total": 19,
+    "differential_fuzz_passed": 2016,
+    "differential_fuzz_total": 2016,
+    "log_string_parity": true,
+    "generic_ast_fallback_verified": true
+  },
+  "solders_0_29_0_litesvm": {
+    "baseline": {
+      "elf_bytes": 5424,
+      "elf_sha256": "052fec90400b4fe094b243e0648cbe7b62e322a4a53f45b44354639ce4fd922f",
+      "init_cu": 261,
+      "swap_cu": {
+        "count": 100,
+        "mean": 401.84,
+        "median": 399.5,
+        "min": 384,
+        "p95": 411,
+        "max": 414
+      },
+      "swap_cu_without_log_syscalls": {
+        "count": 100,
+        "mean": 201.84,
+        "median": 199.5,
+        "min": 184,
+        "p95": 211,
+        "max": 214
+      }
+    },
+    "optimized": {
+      "elf_bytes": 3288,
+      "elf_sha256": "519adb22ae86b62f2479e4402e86918ecb4a19bdeba06787de82cdd7aeeeb381",
+      "init_cu": 247,
+      "swap_cu": {
+        "count": 100,
+        "mean": 295.5,
+        "median": 295.5,
+        "min": 295,
+        "p95": 296,
+        "max": 296
+      },
+      "swap_cu_without_log_syscalls": {
+        "count": 100,
+        "mean": 95.5,
+        "median": 95.5,
+        "min": 95,
+        "p95": 96,
+        "max": 96
+      }
+    },
+    "delta": {
+      "elf_bytes": -2136,
+      "init_cu": -14,
+      "swap_mean_cu": -106.34,
+      "swap_mean_nolog_cu": -106.34
+    },
+    "scripted_calls_cu": [
+      {
+        "name": "swap before init",
+        "baseline_cu": 41,
+        "optimized_cu": 32,
+        "delta": -9
+      },
+      {
+        "name": "init",
+        "baseline_cu": 261,
+        "optimized_cu": 247,
+        "delta": -14
+      },
+      {
+        "name": "init twice",
+        "baseline_cu": 41,
+        "optimized_cu": 32,
+        "delta": -9
+      },
+      {
+        "name": "zero swap",
+        "baseline_cu": 45,
+        "optimized_cu": 36,
+        "delta": -9
+      },
+      {
+        "name": "slippage",
+        "baseline_cu": 294,
+        "optimized_cu": 285,
+        "delta": -9
+      }
+    ],
+    "boundary_fixtures_cu": [
+      {
+        "name": "fixture: wrong owner",
+        "baseline_cu": 20,
+        "optimized_cu": 16,
+        "delta": -4
+      },
+      {
+        "name": "fixture: read-only pool",
+        "baseline_cu": 7,
+        "optimized_cu": 6,
+        "delta": -1
+      },
+      {
+        "name": "fixture: two accounts",
+        "baseline_cu": 5,
+        "optimized_cu": 4,
+        "delta": -1
+      },
+      {
+        "name": "fixture: zero accounts",
+        "baseline_cu": 5,
+        "optimized_cu": 4,
+        "delta": -1
+      },
+      {
+        "name": "fixture: short instruction",
+        "baseline_cu": 17,
+        "optimized_cu": 13,
+        "delta": -4
+      },
+      {
+        "name": "fixture: long instruction",
+        "baseline_cu": 17,
+        "optimized_cu": 13,
+        "delta": -4
+      },
+      {
+        "name": "fixture: short pool data",
+        "baseline_cu": 31,
+        "optimized_cu": 26,
+        "delta": -5
+      },
+      {
+        "name": "fixture: pool data 25 bytes",
+        "baseline_cu": 261,
+        "optimized_cu": 247,
+        "delta": -14
+      },
+      {
+        "name": "fixture: pool data 32 bytes",
+        "baseline_cu": 261,
+        "optimized_cu": 247,
+        "delta": -14
+      },
+      {
+        "name": "fixture: unknown tag, no pool",
+        "baseline_cu": 41,
+        "optimized_cu": 32,
+        "delta": -9
+      },
+      {
+        "name": "fixture: swap y before init",
+        "baseline_cu": 41,
+        "optimized_cu": 32,
+        "delta": -9
+      },
+      {
+        "name": "fixture: init with a = 0",
+        "baseline_cu": 43,
+        "optimized_cu": 33,
+        "delta": -10
+      },
+      {
+        "name": "fixture: init with b = 0",
+        "baseline_cu": 45,
+        "optimized_cu": 34,
+        "delta": -11
+      },
+      {
+        "name": "fixture: unknown tag, live pool",
+        "baseline_cu": 45,
+        "optimized_cu": 34,
+        "delta": -11
+      },
+      {
+        "name": "fixture: quote rounds to zero",
+        "baseline_cu": 72,
+        "optimized_cu": 73,
+        "delta": 1
+      },
+      {
+        "name": "fixture: min_out equal to quote",
+        "baseline_cu": 301,
+        "optimized_cu": 295,
+        "delta": -6
+      },
+      {
+        "name": "fixture: min_out one above quote",
+        "baseline_cu": 286,
+        "optimized_cu": 285,
+        "delta": -1
+      },
+      {
+        "name": "fixture: u64max amount aborts",
+        "baseline_cu": 259,
+        "optimized_cu": 294,
+        "delta": 35
+      },
+      {
+        "name": "fixture: nonzero flag is initialized",
+        "baseline_cu": 41,
+        "optimized_cu": 32,
+        "delta": -9
+      }
+    ]
+  },
+  "litesvm_0_18_4_offline_mainnet_features": {
+    "baseline": {
+      "label": "baseline",
+      "runtime": "litesvm 0.18.4 with_mainnet_features",
+      "elf_bytes": 5424,
+      "passed": 105,
+      "init_cu": 261,
+      "swap_mean_cu": 401.84,
+      "swap_median_cu": 399.5,
+      "swap_p95_cu": 411,
+      "swap_min_cu": 384,
+      "swap_max_cu": 414,
+      "swap_mean_nolog_cu": 201.84,
+      "scripted_cu": [
+        41,
+        261,
+        41,
+        45,
+        294
+      ]
+    },
+    "optimized": {
+      "label": "optimized",
+      "runtime": "litesvm 0.18.4 with_mainnet_features",
+      "elf_bytes": 3288,
+      "passed": 105,
+      "init_cu": 247,
+      "swap_mean_cu": 295.5,
+      "swap_median_cu": 295.5,
+      "swap_p95_cu": 296,
+      "swap_min_cu": 295,
+      "swap_max_cu": 296,
+      "swap_mean_nolog_cu": 95.5,
+      "scripted_cu": [
+        32,
+        247,
+        32,
+        36,
+        285
+      ]
+    }
+  },
+  "published_upstream_baselines_not_rebuilt": [
+    {
+      "implementation": "Rattle earlier (35110d3)",
+      "swap_mean_cu": 545,
+      "nolog_cu": 345,
+      "elf_bytes": 7992,
+      "evidence": "published_upstream_not_rebuilt"
+    },
+    {
+      "implementation": "Rattle later (f3051535)",
+      "swap_mean_cu": 512,
+      "nolog_cu": 312,
+      "elf_bytes": 7480,
+      "evidence": "published_upstream_not_rebuilt"
+    },
+    {
+      "implementation": "Pinocchio",
+      "swap_mean_cu": 743,
+      "nolog_cu": 543,
+      "elf_bytes": 12104,
+      "evidence": "published_upstream_not_rebuilt"
+    },
+    {
+      "implementation": "Standard Solana Rust",
+      "swap_mean_cu": 1111,
+      "nolog_cu": 911,
+      "elf_bytes": 19344,
+      "evidence": "published_upstream_not_rebuilt"
+    },
+    {
+      "implementation": "Anchor",
+      "swap_mean_cu": 2100,
+      "nolog_cu": 1800,
+      "elf_bytes": 102616,
+      "evidence": "published_upstream_not_rebuilt"
+    }
+  ],
+  "five_way_toolchain_audit": {
+    "status": "blocked_missing_upstream_artifacts_and_v1_57",
+    "present": [
+      "litesvm 0.18.4 (offline crate cache)",
+      "solana-sbpf 0.23.0 (offline crate cache)",
+      "pinocchio 0.11.2 (offline crate cache)",
+      "solana-program 2.2.1 (offline crate cache)",
+      "cargo-build-sbf 4.4.0",
+      "platform-tools v1.58 (cached at ~/.cache/solana/v1.58/platform-tools)",
+      "rustc 1.95.0-dev (1e20dd0d5 2026-10-05) inside platform-tools v1.58",
+      "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+      "rustc 1.100.1 (stable)",
+      "solders 0.29.0 (python3)",
+      "lean 4.36.0 (~/.elan/toolchains)",
+      "z3 (/workspace/crust-rootbit-17/z3env/bin/z3; python z3-solver missing)"
+    ],
+    "missing_blockers": [
+      "platform-tools v1.57 (only v1.58 is cached on disk; cargo-build-sbf 4.4.0 defaults to v1.57)",
+      "anchor-* crates (not in offline Cargo cache)",
+      "RattleSolana/rattlec pinned snapshots 35110d3c13d1686f3be198c75ee42656a5c41c5f and f30515352763d2b5f4cd2679c99a8e0f5185b220 (not on disk)"
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "crust/quantum-escrow-wire-budget/v1",
+  "basis": "Crust sdk/web3-experimental/src/v2wire.ts",
+  "reference_reported_wire_bytes": 8036,
+  "reference_reported_headroom": 156,
+  "reference_two_ml_dsa_signature_bytes": 7468,
+  "reported_max_wire_bytes": 8192,
+  "candidate_addresses": 11,
+  "candidate_instruction_data_bytes": [
+    120,
+    8
+  ],
+  "candidate_instruction_account_counts": [
+    5,
+    9
+  ],
+  "assumed_config_bytes": 8,
+  "current_three_signer_subset": {
+    "message_bytes": 552,
+    "estimated_wire_bytes": 8085,
+    "headroom": 107,
+    "ml_dsa_signers": 2,
+    "extra_ed25519_signers": 1,
+    "fits_reported_cap": true
+  },
+  "counterfactual_remove_deal_signature_only": {
+    "message_bytes": 552,
+    "estimated_wire_bytes": 8020,
+    "headroom": 172,
+    "ml_dsa_signers": 2,
+    "extra_ed25519_signers": 0,
+    "fits_reported_cap": true
+  },
+  "eligible_for_matched_two_signer_comparison": false,
+  "limits": "Size formula only; not serialization, verified signature, simulation, PDA implementation, or live capacity result. Fee configuration adds 8 bytes if included. Additional account creation or rent instructions change the estimate."
+}

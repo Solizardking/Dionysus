@@ -1,0 +1,64 @@
+// Synthetic research candidate: pre-created SPL Token accounts and program state.
+// Validator signer flags are inputs; no PQ implementation.
+// Not Anchor ABI equivalent: no ATA initialization or vault account close.
+program quantum_swap;
+
+account Quote {
+    maker: key,
+    taker: key,
+    mint_a: key,
+    mint_b: key,
+    vault: key,
+    receive: u64,
+    always maker == old(maker) && taker == old(taker);
+    always mint_a == old(mint_a) && mint_b == old(mint_b) && vault == old(vault);
+    always receive == old(receive);
+}
+
+instruction make(deal: new Quote, maker: signer, taker: key,
+                 deposit: u64, receive: u64, mint_a: key, mint_b: key,
+                 source: mut tokens of maker, vault: mut tokens of deal) {
+    require deposit > 0 && receive > 0;
+    require mint_a != mint_b;
+    require source.mint == mint_a && vault.mint == mint_a;
+    require vault.amount == 0;
+    deal.maker = maker;
+    deal.taker = taker;
+    deal.mint_a = mint_a;
+    deal.mint_b = mint_b;
+    deal.vault = vault.address;
+    deal.receive = receive;
+    send deposit from source to vault;
+    ensure vault.amount == old(vault.amount) + deposit;
+    ensure source.amount == old(source.amount) - deposit;
+}
+
+instruction take(deal: mut Quote, taker: signer, maker: mut wallet,
+                 vault: mut tokens of deal, taker_a: mut tokens of taker,
+                 taker_b: mut tokens of taker, maker_b: mut tokens of maker) {
+    require taker == deal.taker && maker == deal.maker;
+    require vault.address == deal.vault;
+    require vault.mint == deal.mint_a && taker_a.mint == deal.mint_a;
+    require taker_b.mint == deal.mint_b && maker_b.mint == deal.mint_b;
+    let amount = vault.amount;
+    require amount > 0 && deal.receive > 0;
+    send deal.receive from taker_b to maker_b;
+    send amount from vault to taker_a;
+    ensure maker_b.amount == old(maker_b.amount) + old(deal.receive);
+    ensure taker_b.amount == old(taker_b.amount) - old(deal.receive);
+    ensure taker_a.amount == old(taker_a.amount) + old(vault.amount);
+    ensure vault.amount == 0;
+    close deal to maker;
+}
+
+instruction refund(deal: mut Quote, maker: mut signer,
+                   vault: mut tokens of deal, maker_a: mut tokens of maker) {
+    require maker == deal.maker;
+    require vault.address == deal.vault;
+    require vault.mint == deal.mint_a && maker_a.mint == deal.mint_a;
+    let amount = vault.amount;
+    send amount from vault to maker_a;
+    ensure maker_a.amount == old(maker_a.amount) + old(vault.amount);
+    ensure vault.amount == 0;
+    close deal to maker;
+}

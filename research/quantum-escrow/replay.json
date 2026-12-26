@@ -1,0 +1,53 @@
+{
+  "schema": "crust/quantum-swap-subset/v1",
+  "elf_bytes": 13480,
+  "elf_sha256": "c1e1868b92c66acdc258d155fea70e86cf0c99dcd47f7cb7eb4dafa7eb4efa52",
+  "source_sha256": "fef3ce976539a096bcd9be3aa3742a80df6ffc86f0289f66d30ec6f6cb759ec4",
+  "cases": {
+    "take": {
+      "code": 0,
+      "compute_units": 4290,
+      "setup_make_compute_units": 2943
+    },
+    "unsigned_taker": {
+      "code": 1,
+      "compute_units": 98,
+      "setup_make_compute_units": 2943
+    },
+    "wrong_taker": {
+      "code": 1,
+      "compute_units": 1758,
+      "setup_make_compute_units": 2943
+    },
+    "wrong_mint": {
+      "code": 6007,
+      "compute_units": 1906,
+      "setup_make_compute_units": 2943
+    },
+    "insufficient_taker_balance": {
+      "code": 4,
+      "compute_units": 1982,
+      "setup_make_compute_units": 2943
+    },
+    "refund": {
+      "code": 0,
+      "compute_units": 2927,
+      "setup_make_compute_units": 2943
+    },
+    "wrong_refunder": {
+      "code": 1,
+      "compute_units": 1672,
+      "setup_make_compute_units": 2943
+    },
+    "unsigned_refunder": {
+      "code": 1,
+      "compute_units": 76,
+      "setup_make_compute_units": 2943
+    }
+  },
+  "passed": 8,
+  "runtime": "LiteSVM via solders 0.29.0; signature verification disabled; synthetic account setup",
+  "edge_net": "not run",
+  "anchor_matched": "not run",
+  "limits": "Pre-created account subset; no ATA initialization, vault close, v2 PQ signature verification or equal signer count."
+}

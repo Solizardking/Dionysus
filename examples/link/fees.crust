@@ -1,0 +1,13 @@
+// Fee rules other programs can reuse.
+fn fee(amount: u64, bps: u64) -> u64 {
+    muldiv(amount, bps, 10000)
+}
+
+fn after_fee(amount: u64, bps: u64) -> u64 {
+    amount - fee(amount, bps)
+}
+
+// Nothing calls this one, so the linker leaves it out.
+fn with_fee(amount: u64, bps: u64) -> u64 {
+    amount + fee(amount, bps)
+}

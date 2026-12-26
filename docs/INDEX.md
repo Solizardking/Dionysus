@@ -67,6 +67,7 @@ Agents onboarding to this preview should fetch [CRUST.md](../CRUST.md)
 | [crust-bench.md](crust-bench.md) | `crust bench`: same-ABI LiteSVM comparison receipts |
 | [verify-artifact.md](verify-artifact.md) | `crust verify-artifact`: offline sBPF ELF replay and symbolic check |
 | [cu-report.md](cu-report.md) | `crust cu-report`: static sBPF ELF size, path CU bounds, spills, and calls |
+| [linker.md](linker.md) | `crust link`: link Crust modules into one native program, with a proof and receipt for the final bytes (prototype) |
 | [size-gate.md](size-gate.md) | `tools/size_gate.py`: CI size-regression gate over the example programs and chain specs |
 | [rootbit-bridge.md](rootbit-bridge.md) | Rootbit source/IR to Crust sBPF, audit, peephole, frozen LiteSVM compare, gzip pack |
 | [../fixtures/rootbit-abi-1/v1/ABI-SUBSET.md](../fixtures/rootbit-abi-1/v1/ABI-SUBSET.md) | `rootbit-abi-1` adapter subset and the hand-written v1 fixture |

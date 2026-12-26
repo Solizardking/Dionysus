@@ -1,0 +1,40 @@
+{
+  "schema": "crust/link-comparison/v1",
+  "entry": "payout",
+  "cases": 1120,
+  "accepted": 695,
+  "native": {
+    "elf_sha256": "23d0c4ccde9c20501710835ad7d0d47bbcce94e539531402463812ecdf7fbbe9",
+    "elf_bytes": 2000,
+    "accepted_cu": {
+      "min": 109,
+      "median": 118,
+      "max": 204
+    }
+  },
+  "saved_bytes": {
+    "merged": 104,
+    "left_out": 120
+  },
+  "one_function": {
+    "elf_sha256": "d133ab7589ec64418f14bb459ed42cd1f4514fa4bab14f2dd492ecb03d4ab93b",
+    "elf_bytes": 1784,
+    "accepted_cu": {
+      "min": 59,
+      "median": 62,
+      "max": 162
+    }
+  },
+  "reference": {
+    "linker": "sbpf-linker 0.3.0",
+    "toolchain": "nightly-2026-12-24",
+    "solana_compiler_builtins": "0.4.0",
+    "elf_sha256": "09372464c9796b69825da57e82044089d4e6894a4039ad07a8b740cd1d913275",
+    "elf_bytes": 5480,
+    "accepted_cu": {
+      "min": 211,
+      "median": 211,
+      "max": 285
+    }
+  }
+}

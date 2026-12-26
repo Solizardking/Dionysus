@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1140" role="img" aria-labelledby="t d" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif"><title id="t">How crust link works</title><desc id="d">Two Crust modules are compiled separately, linked into one 2,000-byte program with duplicate and unused functions removed, then proved, compared with sbpf-linker and given a receipt.</desc><style>.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}</style><rect width="1200" height="1140" fill="#090b12"/>
+<text x="50" y="66" font-size="38" fill="#f5f7ff" font-weight="700" text-anchor="start">Build a Solana program from reusable parts</text>
+<text x="50" y="102" font-size="21" fill="#afb7c8" font-weight="400" text-anchor="start">crust link joins separate Crust modules, then proves the finished file against their source.</text>
+<text x="50" y="158" font-size="22" fill="#f5f7ff" font-weight="700" text-anchor="start">1. Two modules, compiled on their own</text>
+<rect x="50" y="176" width="540" height="152" rx="12" fill="#121723" stroke="#30384b"/>
+<text x="74" y="212" font-size="20" fill="#f5f7ff" font-weight="600" text-anchor="start" class="m">payout.crust</text>
+<text x="74" y="238" font-size="18" fill="#afb7c8" font-weight="400" text-anchor="start">what a seller receives</text>
+<rect x="74" y="260" width="150" height="46" rx="8" fill="#0d111b" stroke="#199e70" stroke-width="2"/>
+<text x="149.0" y="290" font-size="20" fill="#f5f7ff" font-weight="400" text-anchor="middle" class="m">payout</text>
+<rect x="240" y="260" width="150" height="46" rx="8" fill="#0d111b" stroke="#199e70" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="315.0" y="290" font-size="20" fill="#afb7c8" font-weight="400" text-anchor="middle" class="m">referral</text>
+<rect x="610" y="176" width="540" height="152" rx="12" fill="#121723" stroke="#30384b"/>
+<text x="634" y="212" font-size="20" fill="#f5f7ff" font-weight="600" text-anchor="start" class="m">fees.crust</text>
+<text x="634" y="238" font-size="18" fill="#afb7c8" font-weight="400" text-anchor="start">fee rules other programs can reuse</text>
+<rect x="634" y="260" width="120" height="46" rx="8" fill="#0d111b" stroke="#9085e9" stroke-width="2"/>
+<text x="694.0" y="290" font-size="20" fill="#f5f7ff" font-weight="400" text-anchor="middle" class="m">fee</text>
+<rect x="770" y="260" width="160" height="46" rx="8" fill="#0d111b" stroke="#9085e9" stroke-width="2"/>
+<text x="850.0" y="290" font-size="20" fill="#f5f7ff" font-weight="400" text-anchor="middle" class="m">after_fee</text>
+<rect x="946" y="260" width="150" height="46" rx="8" fill="#0d111b" stroke="#9085e9" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="1021.0" y="290" font-size="20" fill="#afb7c8" font-weight="400" text-anchor="middle" class="m">with_fee</text>
+<text x="50" y="384" font-size="22" fill="#f5f7ff" font-weight="700" text-anchor="start">2. The linker drops what it does not need</text>
+<text x="50" y="418" font-size="20" fill="#afb7c8" font-weight="400" text-anchor="start"><tspan class="m" fill="#f5f7ff">referral</tspan> is the same code as <tspan class="m" fill="#f5f7ff">fee</tspan>, so one copy stays.  <tspan class="m" fill="#f5f7ff">with_fee</tspan> is never called, so it goes.  Saved: 224 bytes.</text>
+<text x="50" y="474" font-size="22" fill="#f5f7ff" font-weight="700" text-anchor="start">3. One program, 2,000 bytes, drawn to scale</text>
+<rect x="51.0" y="496" width="64.0" height="74" rx="4" fill="#566074"/>
+<rect x="117.0" y="496" width="138.8" height="74" rx="4" fill="#566074"/>
+<rect x="257.8" y="496" width="125.6" height="74" rx="4" fill="#199e70"/>
+<rect x="385.4" y="496" width="64.0" height="74" rx="4" fill="#9085e9"/>
+<rect x="451.4" y="496" width="55.2" height="74" rx="4" fill="#9085e9"/>
+<rect x="508.6" y="496" width="640.4" height="74" rx="4" fill="#566074"/>
+<line x1="83.0" y1="572" x2="83.0" y2="614" stroke="#566074"/>
+<text x="50" y="632" font-size="17" fill="#f5f7ff" font-weight="400" text-anchor="start">header 120</text>
+<text x="186.4" y="596" font-size="17" fill="#f5f7ff" font-weight="400" text-anchor="middle">input checks 256</text>
+<line x1="320.6" y1="572" x2="320.6" y2="614" stroke="#566074"/>
+<text x="320.6" y="632" font-size="17" fill="#f5f7ff" font-weight="400" text-anchor="middle">payout 232</text>
+<text x="407.4" y="596" font-size="17" fill="#f5f7ff" font-weight="400" text-anchor="middle">after_fee 120</text>
+<line x1="479.0" y1="572" x2="479.0" y2="614" stroke="#566074"/>
+<text x="479.0" y="632" font-size="17" fill="#f5f7ff" font-weight="400" text-anchor="middle">fee 104</text>
+<text x="828.8" y="596" font-size="17" fill="#f5f7ff" font-weight="400" text-anchor="middle">exact 128-bit multiply and divide, shared 1,168</text>
+<rect x="50" y="654" width="16" height="16" rx="4" fill="#199e70"/>
+<text x="76" y="668" font-size="18" fill="#afb7c8" font-weight="400" text-anchor="start">from payout.crust</text>
+<rect x="263" y="654" width="16" height="16" rx="4" fill="#9085e9"/>
+<text x="289" y="668" font-size="18" fill="#afb7c8" font-weight="400" text-anchor="start">from fees.crust</text>
+<rect x="458" y="654" width="16" height="16" rx="4" fill="#566074"/>
+<text x="484" y="668" font-size="18" fill="#afb7c8" font-weight="400" text-anchor="start">added by Crust</text>
+<text x="50" y="726" font-size="22" fill="#f5f7ff" font-weight="700" text-anchor="start">4. Checked three ways</text>
+<rect x="50" y="744" width="352" height="128" rx="12" fill="#121723" stroke="#30384b"/>
+<text x="72" y="782" font-size="24" fill="#14f195" font-weight="700" text-anchor="start">✓ Proved</text>
+<text x="72" y="816" font-size="19" fill="#f5f7ff" font-weight="400" text-anchor="start">The finished bytes match the</text>
+<text x="72" y="844" font-size="19" fill="#f5f7ff" font-weight="400" text-anchor="start">source for every modelled input.</text>
+<rect x="424" y="744" width="352" height="128" rx="12" fill="#121723" stroke="#30384b"/>
+<text x="446" y="782" font-size="24" fill="#14f195" font-weight="700" text-anchor="start">✓ Compared</text>
+<text x="446" y="816" font-size="19" fill="#f5f7ff" font-weight="400" text-anchor="start">Blueshift’s linker gave the same</text>
+<text x="446" y="844" font-size="19" fill="#f5f7ff" font-weight="400" text-anchor="start">answer on all 1,120 test inputs.</text>
+<rect x="798" y="744" width="352" height="128" rx="12" fill="#121723" stroke="#30384b"/>
+<text x="820" y="782" font-size="24" fill="#14f195" font-weight="700" text-anchor="start">✓ Receipt</text>
+<text x="820" y="816" font-size="19" fill="#f5f7ff" font-weight="400" text-anchor="start">Ties the file to its sources.</text>
+<text x="820" y="844" font-size="19" fill="#f5f7ff" font-weight="400" text-anchor="start">sha256 23d0c4ccde9c…</text>
+<text x="50" y="930" font-size="22" fill="#f5f7ff" font-weight="700" text-anchor="start">What it costs to run</text>
+<text x="290" y="930" font-size="18" fill="#afb7c8" font-weight="400" text-anchor="start">compute units, median run, lower is better</text>
+<text x="50" y="973" font-size="19" fill="#f5f7ff" font-weight="400" text-anchor="start">One hand-written function</text>
+<path d="M320 955h194.4a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4h-194.4z" fill="#7c879c"/>
+<text x="530.4" y="974" font-size="20" fill="#f5f7ff" font-weight="600" text-anchor="start">62</text>
+<text x="50" y="1015" font-size="19" fill="#f5f7ff" font-weight="400" text-anchor="start">Two modules, crust link</text>
+<path d="M320 997h373.6a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4h-373.6z" fill="#7c879c"/>
+<text x="709.6" y="1016" font-size="20" fill="#f5f7ff" font-weight="600" text-anchor="start">118</text>
+<text x="50" y="1057" font-size="19" fill="#f5f7ff" font-weight="400" text-anchor="start">Rust, sbpf-linker</text>
+<path d="M320 1039h671.2a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4h-671.2z" fill="#7c879c"/>
+<text x="1007.2" y="1058" font-size="20" fill="#f5f7ff" font-weight="600" text-anchor="start">211</text>
+<text x="50" y="1116" font-size="17" fill="#afb7c8" font-weight="400" text-anchor="start">Prototype. Local VM only, one small example, not a ranking of linkers. The 128-bit helper is tested, not proved.</text>
+</svg>

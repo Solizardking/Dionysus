@@ -1,0 +1,9 @@
+// What a seller receives: price times count, less the platform fee, less a referral share.
+fn referral(amount: u64, bps: u64) -> u64 {
+    muldiv(amount, bps, 10000)
+}
+
+fn payout(price: u64, count: u64, fee_bps: u64, referral_bps: u64) -> u64 {
+    let total = price * count;
+    after_fee(total, fee_bps) - referral(total, referral_bps)
+}

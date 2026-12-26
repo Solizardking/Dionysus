@@ -378,6 +378,65 @@ def _cmd_program(args) -> int:
     return 0 if proved else 1
 
 
+def _cmd_link(args) -> int:
+    """Link Crust modules into one native program, prove it, and write it only if the proof holds."""
+    from compiler.link import LinkError, build_receipt, compile_modules, link
+    modules, names = [], set()
+    for path in args.sources:
+        if path.stem in names:
+            print(f"crust: two modules are named {path.stem}", file=sys.stderr)
+            return 2
+        names.add(path.stem)
+        try:
+            modules.append((path.stem, path.read_text(encoding="utf-8")))
+        except (OSError, UnicodeError) as exc:
+            print(f"crust: cannot read {path}: {exc}", file=sys.stderr)
+            return 3
+    try:
+        objects = compile_modules(modules)
+        linked = link(objects, args.entry)
+    except (CompileError, LinkError) as exc:
+        print(f"crust: {exc}", file=sys.stderr)
+        return 2
+    try:
+        from verify.linked import prove
+        from verify.wide_expr import Unproved
+    except ImportError:
+        print(NEEDS_Z3, file=sys.stderr)
+        return 3
+    try:
+        proof = prove([source for _, source in modules], args.entry, linked.elf)
+    except Unproved as exc:
+        print(f"crust: NOT PROVED: {exc}. Nothing was written.", file=sys.stderr)
+        return 1
+    # Path counts can differ between solver versions, so they stay out of the receipt.
+    receipt = build_receipt(modules, objects, linked, {k: v for k, v in proof.items() if k != "paths"})
+    text = json.dumps(receipt, indent=2) + "\n"
+    try:
+        if args.check and json.loads(args.check.read_text(encoding="utf-8")) != receipt:
+            print(f"crust: this build does not match {args.check}. Nothing was written.", file=sys.stderr)
+            return 1
+        for path, data in ((args.out, linked.elf), (args.receipt, text.encode())):
+            if path:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(data)
+    except (OSError, ValueError) as exc:
+        print(f"crust: {exc}", file=sys.stderr)
+        return 3
+    if args.json:
+        print(text, end="")
+        return 0
+    print(f"PROVED {args.entry}: {len(linked.elf)} bytes, sha256 {receipt['elf_sha256']}")
+    for part in linked.layout:
+        also = f" (also {', '.join(part['merged'])})" if part["merged"] else ""
+        print(f"  {part['offset']:6} {part['bytes']:6}  {part['symbol']}{also}")
+    if linked.dropped:
+        print(f"  left out: {', '.join(linked.dropped)}")
+    if args.check:
+        print(f"Matches {args.check}")
+    return 0
+
+
 def _cmd_bitcoin(args) -> int:
     """Compile a spending policy to a Bitcoin script, prove it, and write the results only if the proof holds."""
     from bitcoin.prove import prove
@@ -1181,6 +1240,14 @@ def main(argv=None) -> int:
     p.add_argument("--optimize", action="store_true",
                    help="keep values in registers for fewer compute units; the proof covers the optimized bytes")
     p.set_defaults(func=_cmd_program)
+    p = sub.add_parser("link", help="link Crust modules into one native program and prove the final bytes")
+    p.add_argument("sources", nargs="+", type=Path, metavar="MODULE")
+    p.add_argument("--entry", required=True, help="the function the program runs")
+    p.add_argument("--out", type=Path, help="write the program here")
+    p.add_argument("--receipt", type=Path, help="write the linking receipt here")
+    p.add_argument("--check", type=Path, metavar="RECEIPT", help="fail unless this build matches a saved receipt")
+    p.add_argument("--json", action="store_true", help="print the receipt")
+    p.set_defaults(func=_cmd_link)
     p = sub.add_parser("bitcoin", help="compile a spending policy to a Bitcoin script and prove it (prototype, test network only)")
     p.add_argument("source", type=Path)
     p.add_argument("--key", action="append", default=[], metavar="NAME=PUBLIC_KEY", help="the public key for each key in the policy")

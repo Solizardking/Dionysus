@@ -1,0 +1,72 @@
+{
+  "schema": "crust/link-receipt/v1",
+  "entry": "payout",
+  "elf_sha256": "23d0c4ccde9c20501710835ad7d0d47bbcce94e539531402463812ecdf7fbbe9",
+  "elf_bytes": 2000,
+  "modules": [
+    {
+      "module": "payout",
+      "source_sha256": "eb30a3b513f5c7fae02ebbcb5413665f64e3217efd08d357fa200f5bacfc7f4b",
+      "object_sha256": "9362b8d938cbca724d89ad1bb31080a2d016d1c676f51aae9204496b01c8fca2"
+    },
+    {
+      "module": "fees",
+      "source_sha256": "7dafeed2694f95039b5def9c954c3ed4bba93741f55639ffb393182e1fc609a1",
+      "object_sha256": "14e24d7ab8452ca423a43f1396d8a6016f9aa4eaf6eb2c3862d97f00f15823b3"
+    }
+  ],
+  "layout": [
+    {
+      "symbol": "crust.start",
+      "offset": 0,
+      "bytes": 256,
+      "sha256": "4bfacf4eb223af58c7e7dbdac3fe9f39657ef3d580461a17e48ba867d486ba4e",
+      "merged": []
+    },
+    {
+      "symbol": "payout",
+      "offset": 256,
+      "bytes": 232,
+      "sha256": "cf2f355b1187b4f6a797896547067ae35a46995ef845e73a6d58d10ebccc9f6d",
+      "merged": []
+    },
+    {
+      "symbol": "after_fee",
+      "offset": 488,
+      "bytes": 120,
+      "sha256": "07dcc717ed0ebcd7a4e8f78c516b583a16ca8e0e923a0dd414566c9f65a2aa98",
+      "merged": []
+    },
+    {
+      "symbol": "fee",
+      "offset": 608,
+      "bytes": 104,
+      "sha256": "0bacf4605782462a1e6546b43bb3637447e3c285dee7bcca5f2e4b8323a52cf4",
+      "merged": [
+        "referral"
+      ]
+    },
+    {
+      "symbol": "crust.muldiv",
+      "offset": 712,
+      "bytes": 1168,
+      "sha256": "f2c46f40cbd747de5e11e8e62a558dea8a4d5b944f746cc67a5098d46a7298a5",
+      "merged": []
+    }
+  ],
+  "dropped": [
+    "with_fee"
+  ],
+  "proof": {
+    "schema": "crust/linked-proof/v1",
+    "status": "proved",
+    "entry": "payout",
+    "elf_sha256": "23d0c4ccde9c20501710835ad7d0d47bbcce94e539531402463812ecdf7fbbe9",
+    "claim": "no modelled input exists on which these final bytes and the Crust modules disagree",
+    "assumes": [
+      "the sBPF semantics in verify/linked.py",
+      "the loader and the account serialization",
+      "the 128-bit helper returns the exact quotient or its failure flag"
+    ]
+  }
+}
